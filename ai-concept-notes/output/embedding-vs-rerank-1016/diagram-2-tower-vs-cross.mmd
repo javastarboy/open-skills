@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph L["Embedding 相似度（双塔）—— 分区员扫目录"]
+        direction TB
+        Q1["用户问题"] --> E1["编码器 A"]
+        D1["文档（百万篇）"] --> E2["编码器 B（离线预计算）"]
+        E1 --> V1["向量 q"]
+        E2 --> V2["向量 d"]
+        V1 --> S1["余弦相似度<br/>毫秒级 · 可建索引 · 追求 Recall"]
+        V2 --> S1
+    end
+
+    subgraph R["Rerank 相似度（交叉编码器）—— 管理员读正文"]
+        direction TB
+        P1["用户问题 + 候选文档<br/>拼成一个序列"] --> X1["同一个编码器<br/>做一次完整前向"]
+        X1 --> S2["相关性分值<br/>百毫秒级 · 无法预计算 · 追求 Precision"]
+    end

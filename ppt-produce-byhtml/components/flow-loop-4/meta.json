@@ -1,0 +1,22 @@
+{
+  "slug": "flow-loop-4",
+  "name": "四步闭环流程图",
+  "when": "四步/五个环节的横向流程、闭环工作机制、实施步骤（节点含步骤号、要点列表、底部运行要点横幅）",
+  "keywords": [
+    "流程图",
+    "闭环",
+    "工作机制",
+    "四步",
+    "步骤",
+    "流程",
+    "实施流程"
+  ],
+  "note": "flow-row.fill 横向排布，节点之间用 56×22 的 flow-svg 流动箭头（f-glow + f-edge + f-flow）；节点内留 c-top 放 tag；底部可加 1 条 banner。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 四步完成一份可放映的 HTML PPT",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/flow-loop-4/slide.html",
+    "preview": "components/flow-loop-4/preview.html"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  自定义图型外壳模板
+
+  用途：当 flow / layers / compare / matrix 四种图型覆盖不了你的场景
+        （网络拓扑、时序图、树形分类、带分组的复杂架构）时，
+        复制这个文件，只替换 <div class="body"> 里的内容。
+
+  为什么要有这个文件：笔记里的图必须看起来像一套。字体、圆角、边框、
+  配色变量都在这里固定好了，自定义图沿用它就不会跑偏。
+
+  用法：
+    1. 复制本文件为 diagram-N-<名称>.html
+    2. 改 <title> 和 .title / .subtitle / .caption 的文字
+    3. 在 .body 里写你的图（用下面的 CSS 变量，不要写死颜色）
+    4. Chrome 打开 → F12 → 右键 .canvas → Capture node screenshot
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图示标题</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#8a8f98; }
+  body { padding:0; }
+
+  .canvas {
+    /* 画布宽度：默认 1200，太宽的图改这里，高度自适应 */
+    width:1200px;
+    background:var(--bg);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:var(--text);
+    padding:34px 40px 26px;
+    -webkit-font-smoothing:antialiased;
+
+    /* ---- 配色变量：换主题只改这一段 ----
+       light 主题（笔记正文默认） */
+    --bg:#ffffff;
+    --panel:#f8fafc;
+    --panel2:#f1f5f9;
+    --border:#e2e8f0;
+    --text:#0f172a;
+    --muted:#64748b;
+    --accent:#2563eb;
+    --accent-bg:#eff6ff;
+    --accent-border:#bfdbfe;
+    --accent-text:#1d4ed8;
+
+    /* ink 主题（深底浅字，用于章节封面图）
+    --bg:#0f172a; --panel:#1e293b; --panel2:#172033; --border:#334155;
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8;
+    --accent-bg:#0c4a6e; --accent-border:#075985; --accent-text:#7dd3fc;
+    */
+  }
+
+  /* ---- 头部：标题 + 副标题，与四种内置图型完全一致 ---- */
+  .head { border-bottom:2px solid var(--border); padding-bottom:16px; margin-bottom:26px; }
+  .title { font-size:26px; font-weight:800; letter-spacing:.01em; }
+  .subtitle { margin-top:7px; font-size:14px; color:var(--muted); letter-spacing:.03em; }
+
+  /* ---- 底部图注 ---- */
+  .caption {
+    margin-top:24px; padding-top:14px; border-top:1px dashed var(--border);
+    font-size:13px; color:var(--muted); letter-spacing:.03em;
+  }
+
+  /* ---- 可复用的原子样式 ---- */
+  .box {
+    background:var(--panel); border:1.5px solid var(--border);
+    border-radius:12px; padding:16px 22px;
+  }
+  .box.accent { background:var(--accent-bg); border-color:var(--accent-border); }
+  .pill {
+    display:inline-block; background:var(--panel2); border:1px solid var(--border);
+    border-radius:999px; padding:5px 14px; font-size:13.5px; white-space:nowrap;
+  }
+  .label { font-size:17px; font-weight:700; }
+  .desc { margin-top:5px; font-size:13.5px; color:var(--muted); line-height:1.5; }
+
+  /* ---- 换成你自己的布局 ---- */
+  .body { display:block; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="head">
+      <div class="title">图示标题</div>
+      <div class="subtitle">一句话副标题</div>
+    </div>
+
+    <div class="body">
+      <!-- 在这里写你的图。例如：
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div class="box"><div class="label">组件 A</div><div class="desc">说明</div></div>
+        <div class="box accent"><div class="label">组件 B</div><div class="desc">说明</div></div>
+        <div class="box"><div class="label">组件 C</div><div class="desc">说明</div></div>
+      </div>
+      -->
+    </div>
+
+    <div class="caption">图 N · 图注写「该看哪里」，不要只重复标题</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一次 RAG 检索的完整链路</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  /* 页面底色跟画布一致，这样即使截图范围略大于画布也不会有灰色边框。
+     要精确边界就用 DevTools 的 Capture node screenshot。 */
+  html, body { background:#ffffff; }
+  body { padding:0; }
+  .canvas {
+    width:1200px; background:#ffffff; font-family:"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+    color:#0f172a; padding:34px 40px 26px; -webkit-font-smoothing:antialiased;
+    --panel:#f8fafc; --panel2:#f1f5f9; --border:#e2e8f0;
+    --text:#0f172a; --muted:#64748b; --accent:#2563eb;
+    --accent-bg:#eff6ff; --accent-border:#bfdbfe;
+    --accent-text:#1d4ed8;
+  }
+  .head { border-bottom:2px solid var(--border); padding-bottom:16px; margin-bottom:26px; }
+  .title { font-size:26px; font-weight:800; letter-spacing:.01em; }
+  .subtitle { margin-top:7px; font-size:14px; color:var(--muted); letter-spacing:.03em; }
+  .caption {
+    margin-top:24px; padding-top:14px; border-top:1px dashed var(--border);
+    font-size:13px; color:var(--muted); letter-spacing:.03em;
+  }
+
+  .col { display:flex; flex-direction:column; }
+  .row { display:flex; align-items:stretch; gap:0; }
+
+  /* flow · 纵向 */
+  .node {
+    background:var(--panel); border:1.5px solid var(--border); border-radius:12px;
+    padding:16px 24px; max-width:660px; width:100%; margin:0 auto;
+  }
+  .node.accent { background:var(--accent-bg); border-color:var(--accent-border); }
+  .n-label { font-size:17px; font-weight:700; }
+  .node.accent .n-label { color:var(--accent-text); }
+  .n-desc { margin-top:5px; font-size:13.5px; color:var(--muted); line-height:1.5; }
+  .arrow-d { width:2px; height:26px; background:var(--border); margin:0 auto; position:relative; }
+  .arrow-d::after {
+    content:''; position:absolute; bottom:-1px; left:50%; transform:translateX(-50%);
+    border-left:5px solid transparent; border-right:5px solid transparent;
+    border-top:7px solid var(--border);
+  }
+
+  /* flow · 横向 */
+  .node.h { flex:1; min-width:0; margin:0; text-align:center; padding:16px 12px; }
+  .arrow-r { width:34px; flex-shrink:0; position:relative; align-self:center; }
+  .arrow-r::before {
+    content:''; position:absolute; top:50%; left:0; right:8px; height:2px; background:var(--border);
+  }
+  .arrow-r::after {
+    content:''; position:absolute; top:50%; right:3px; transform:translateY(-50%);
+    border-top:5px solid transparent; border-bottom:5px solid transparent;
+    border-left:7px solid var(--border);
+  }
+
+  /* layers */
+  .layers { gap:12px; }
+  .layer {
+    display:flex; align-items:center; gap:18px;
+    background:var(--panel); border:1.5px solid var(--border);
+    border-radius:12px; padding:14px 20px;
+  }
+  .layer.accent { background:var(--accent-bg); border-color:var(--accent-border); }
+  .l-name {
+    flex-shrink:0; width:104px; font-size:15.5px; font-weight:700;
+  }
+  .layer.accent .l-name { color:var(--accent-text); }
+  .l-items { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .l-desc { font-size:13px; color:var(--muted); margin-left:4px; }
+  .pill {
+    background:var(--panel2); border:1px solid var(--border); border-radius:999px;
+    padding:5px 14px; font-size:13.5px; white-space:nowrap;
+  }
+  .layer.accent .pill { background:rgba(255,255,255,.55); }
+
+  /* compare */
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .cmp-col {
+    background:var(--panel); border:1.5px solid var(--border);
+    border-radius:14px; padding:22px 24px;
+  }
+  .cmp-col.tone-accent { background:var(--accent-bg); border-color:var(--accent-border); }
+  .cmp-col.tone-warn { background:#fff7ed; border-color:#fed7aa; }
+  .c-title { font-size:18px; font-weight:800; }
+  .cmp-col.tone-accent .c-title { color:var(--accent-text); }
+  .c-sub { margin-top:6px; font-size:13px; color:var(--muted); font-style:italic; }
+  .c-list { margin-top:16px; padding-left:0; list-style:none; }
+  .c-list li {
+    font-size:14.5px; line-height:1.55; padding:9px 0 9px 22px; position:relative;
+    border-top:1px solid var(--border);
+  }
+  .c-list li:first-child { border-top:none; }
+  .c-list li::before {
+    content:''; position:absolute; left:4px; top:16px;
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+  }
+
+  /* matrix */
+  .matrix { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .quad {
+    background:var(--panel); border:1.5px solid var(--border);
+    border-radius:12px; padding:18px 20px; min-height:120px;
+  }
+  .quad:nth-child(2) { background:var(--accent-bg); border-color:var(--accent-border); }
+  .q-title { font-size:15px; font-weight:700; margin-bottom:11px; }
+  .quad:nth-child(2) .q-title { color:var(--accent-text); }
+  .q-items { display:flex; flex-wrap:wrap; gap:7px; }
+  /* 轴标签横排放在网格上方/下方。之前用 writing-mode 竖排，
+     中文在两字宽里会被压得几乎读不出来，横排反而更清楚。 */
+  .axis-y { font-size:13px; color:var(--muted); letter-spacing:.08em; margin-bottom:10px; }
+  .axis-x { margin-top:12px; text-align:center; font-size:13px; color:var(--muted); letter-spacing:.08em; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="head">
+      <div class="title">一次 RAG 检索的完整链路</div>
+      <div class="subtitle">两种相似度各自站在哪一环</div>
+    </div>
+    <div class="col">
+<div class="node"><div class="n-label">用户提问</div><div class="n-desc">「2023 年公司营收是多少？」自然语言输入，没有关键词</div></div>
+<div class="arrow-d"></div>
+<div class="node accent"><div class="n-label">① Embedding 相似度 · 召回</div><div class="n-desc">问题单独编码成向量，与预计算好的文档向量算余弦，百万级语料里捞出 top 100 —— 毫秒级</div></div>
+<div class="arrow-d"></div>
+<div class="node accent"><div class="n-label">② Rerank 相似度 · 精排</div><div class="n-desc">问题与 100 篇文档逐一拼成一个序列，过交叉编码器，重新打分排序 —— 百毫秒级</div></div>
+<div class="arrow-d"></div>
+<div class="node"><div class="n-label">截取 top-k</div><div class="n-desc">取前 3~5 篇，送进大模型的上下文窗口</div></div>
+<div class="arrow-d"></div>
+<div class="node"><div class="n-label">大模型生成答案</div><div class="n-desc">只读这几篇，所以「喂进去的排第几」直接决定答案对不对</div></div>
+</div>
+    <div class="caption">图 1 · 检索链路。第 ① 步追求「别漏」，第 ② 步追求「排对」——两者不是替代关系，是接力关系。</div>
+  </div>
+</body>
+</html>

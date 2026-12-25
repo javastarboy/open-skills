@@ -1,0 +1,23 @@
+{
+  "slug": "compare-before-after",
+  "name": "现状与目标对比页",
+  "when": "改造前后、现状与目标、传统与新型模式的左右对比（左虚线现状卡 + VS + 右强调目标卡 + 结论横幅）",
+  "keywords": [
+    "对比",
+    "对比页",
+    "前后对比",
+    "现状与目标",
+    "改造前",
+    "转型",
+    "VS",
+    "差异分析"
+  ],
+  "note": "compare 左右两卡：左 card--outline + tag--bad，右 card--accent card--tint + tag--solid；中间 .vs；两侧都配 c-metric 与 c-top 保持底部对齐。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 从自由生成到按技能生产",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/compare-before-after/slide.html",
+    "preview": "components/compare-before-after/preview.html"
+  }
+}

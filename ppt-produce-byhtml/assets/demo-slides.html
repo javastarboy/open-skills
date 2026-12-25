@@ -1,0 +1,630 @@
+<!-- 演示页片段：介绍 ppt-produce-byhtml 技能，覆盖全部版式与组件
+     封面 / 目录 / 章节页 / 卡片网格 + 价值条 / 对比 / 流程图 / 可交互泳道流程图 /
+     分层架构图 / 关系图 / 面板 + 图标条目 / 矩阵 / 辅助版式 / KPI + 表格 / 时间轴 / 结束页 -->
+<section class="slide slide--cover" data-title="封面" data-toc="hide">
+  <div class="cv-inner">
+    <div class="cv-brand"><span class="cv-mark"></span><span>中科软 · 金融保险五部</span></div>
+    <div class="cv-main">
+      <div class="cv-kicker">技能介绍与使用说明</div>
+      <h1 class="cv-title">ppt-produce-byhtml<br>HTML 版 PPT <span class="cv-em">制作技能</span></h1>
+      <div class="cv-rule"></div>
+      <p class="cv-sub">固定版式 · 统一风格 · 一键放映</p>
+    </div>
+    <div class="cv-meta"><span>汇报单位：中科软·金融保险五部</span><span>2027年1月</span></div>
+  </div>
+</section>
+
+<section class="slide slide--agenda" data-title="汇报目录" data-toc="hide">
+  <header class="s-head">
+    <div class="s-kicker">CONTENTS</div>
+    <h2 class="s-title">汇报<span class="hl">目录</span></h2>
+    <p class="s-sub">四章依次回答：是什么、怎么做、有哪些组件、怎么交付</p>
+  </header>
+  <div class="s-body">
+    <div class="agenda">
+      <div class="ag-item">
+        <span class="ag-badge"><span class="ag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span class="ag-label">第一章</span></span>
+        <div class="ag-body"><h3>技能定位</h3><p>解决什么问题、与自由生成的区别</p></div>
+      </div>
+      <div class="ag-item">
+        <span class="ag-badge ag-badge--acc"><span class="ag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ag-label">第二章</span></span>
+        <div class="ag-body"><h3>制作流程</h3><p>四步完成与一次生成的完整链路</p></div>
+      </div>
+      <div class="ag-item">
+        <span class="ag-badge ag-badge--soft"><span class="ag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><span class="ag-label">第三章</span></span>
+        <div class="ag-body"><h3>组件库</h3><p>内置版式、图示与选型建议</p></div>
+      </div>
+      <div class="ag-item">
+        <span class="ag-badge"><span class="ag-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span><span class="ag-label">第四章</span></span>
+        <div class="ag-body"><h3>交付与沉淀</h3><p>规格约束、演进路线与组件沉淀</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--section" data-title="技能定位" data-chapter="01 技能定位">
+  <div class="sec-wrap">
+    <div class="sec-kicker">PART 01</div>
+    <h2 class="sec-title">技能定位</h2>
+    <p class="sec-sub">把版式、配色与交互固定在技能里，让每次生成只关注内容本身。</p>
+  </div>
+  <div class="sec-num">01</div>
+</section>
+
+<section class="slide" data-title="技能把 PPT 制作收敛为三件事" data-chapter="01 技能定位">
+  <header class="s-head">
+    <div class="s-kicker">01 技能定位</div>
+    <h2 class="s-title">技能把 PPT 制作收敛为<span class="hl">三件事</span></h2>
+    <p class="s-sub">外壳固定、内容片段、一键构建，三者各管一段</p>
+  </header>
+  <div class="s-body">
+    <div class="grid cols-3 fill">
+      <div class="card card--accent">
+        <h3><span class="c-idx">01</span>固定外壳</h3>
+        <p>画布、导航、主题与组件样式全部内置，所有 PPT 共用同一套运行时。</p>
+        <ul>
+          <li>1280×720 画布与固定内容区</li>
+          <li>缩略图、目录、播放与打印</li>
+          <li>蓝白、紫金两套主题</li>
+        </ul>
+        <div class="c-metric"><b>1<span class="u">套</span></b><span>运行时外壳，所有 PPT 共用</span></div>
+        <div class="c-top"><span class="tag">固定资产</span><span>外壳层</span></div>
+      </div>
+      <div class="card card--accent card--gold">
+        <h3><span class="c-idx c-idx--gold">02</span>只写内容</h3>
+        <p>每次任务只写页面片段，组件类名直接复用，不碰样式与脚本。</p>
+        <ul>
+          <li>每页一个 section.slide</li>
+          <li>组件类名与图标即取即用</li>
+          <li>不写 style、id 与色值</li>
+        </ul>
+        <div class="c-metric"><b>18<span class="u">页</span></b><span>示例片段，覆盖全部版式</span></div>
+        <div class="c-top"><span class="tag tag--gold">内容为主</span><span>页面层</span></div>
+      </div>
+      <div class="card card--accent card--teal">
+        <h3><span class="c-idx c-idx--teal">03</span>一键构建</h3>
+        <p>脚本把片段注入外壳并做基础校验，输出自包含的单文件。</p>
+        <ul>
+          <li>标签闭合与 data-title 校验</li>
+          <li>重复 id 检测</li>
+          <li>溢出与截断自动标红</li>
+        </ul>
+        <div class="c-metric"><b>1<span class="u">条</span></b><span>命令生成成品</span></div>
+        <div class="c-top"><span class="tag tag--teal">自动组装</span><span>脚本层</span></div>
+      </div>
+    </div>
+    <div class="value-bar">
+      <div class="vb-item"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg></span><b>统一</b></div>
+      <div class="vb-item vb-item--gold"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>快速</b></div>
+      <div class="vb-item vb-item--teal"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>可放映</b></div>
+      <div class="vb-item vb-item--violet"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>可沉淀</b></div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">核心判断</span>
+      <span>技能的价值不在“生成 HTML”，而在把<span class="hl">版式与交互固定下来</span>，让每次生成只关注内容。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="从自由生成到按技能生产" data-chapter="01 技能定位">
+  <header class="s-head">
+    <div class="s-kicker">01 技能定位</div>
+    <h2 class="s-title">从<span class="hl">自由生成</span>到<span class="hl">按技能生产</span></h2>
+    <p class="s-sub">同一份材料，两种做法的差别</p>
+  </header>
+  <div class="s-body">
+    <div class="compare">
+      <div class="card card--outline">
+        <h3><span class="tag tag--bad">现状</span>自由生成</h3>
+        <ul>
+          <li>布局、配色、字号每次重新设计</li>
+          <li>导航与播放要单独开发</li>
+          <li>提示词反复调整，风格仍不稳定</li>
+          <li>换人换模型，结果不可预期</li>
+        </ul>
+        <div class="c-metric"><b>N<span class="u">套</span></b><span>每次一套临时样式</span></div>
+        <div class="c-top"><span class="note">靠提示词维持 · 难复用</span></div>
+      </div>
+      <div class="vs"><span>VS</span></div>
+      <div class="card card--accent card--tint">
+        <h3><span class="tag tag--solid">目标</span>按技能生产</h3>
+        <ul>
+          <li>版式、主题、交互由外壳固定</li>
+          <li>缩略图、目录、播放、打印开箱即用</li>
+          <li>组件类名直接复用，历史组件可查</li>
+          <li>任何模型生成，结果保持一致</li>
+        </ul>
+        <div class="c-metric"><b>1<span class="u">套</span></b><span>统一外壳与组件库</span></div>
+        <div class="c-top"><span class="note">靠结构保证 · 可沉淀</span></div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">转型关键</span>
+      <span>把<b>“设计”</b>沉淀到技能里，把<span class="hl">“内容”</span>留给每次任务。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--section" data-title="制作流程" data-chapter="02 制作流程">
+  <div class="sec-wrap">
+    <div class="sec-kicker">PART 02</div>
+    <h2 class="sec-title">制作流程</h2>
+    <p class="sec-sub">四步完成一份成品，每一步都有可检查的产物。</p>
+  </div>
+  <div class="sec-num">02</div>
+</section>
+
+<section class="slide" data-title="四步完成一份可放映的 HTML PPT" data-chapter="02 制作流程">
+  <header class="s-head">
+    <div class="s-kicker">02 制作流程</div>
+    <h2 class="s-title">四步完成一份<span class="hl">可放映</span>的 HTML PPT</h2>
+    <p class="s-sub">确认输入、页级规划、写页面片段、构建与自检</p>
+  </header>
+  <div class="s-body">
+    <div class="flow-row fill">
+      <div class="flow-node">
+        <div class="fn-step">STEP 01</div>
+        <h4>确认输入</h4>
+        <p>明确汇报主题、受众、配色与内容来源，缺项一次性问清。</p>
+        <ul>
+          <li>主题、受众与页数</li>
+          <li>蓝白或紫金</li>
+        </ul>
+        <div class="c-top"><span class="tag">输入清单</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 02</div>
+        <h4>页级规划</h4>
+        <p>按“一个观点一页”拆页，并为每页选定版式与组件。</p>
+        <ul>
+          <li>版式轮换，重点页 2–3 页</li>
+          <li>先查历史组件库</li>
+        </ul>
+        <div class="c-top"><span class="tag">页面清单</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 03</div>
+        <h4>写页面片段</h4>
+        <p>只写一连串 section.slide，复用组件类名与图标。</p>
+        <ul>
+          <li>图示用流动箭头</li>
+          <li>不写样式、脚本与色值</li>
+        </ul>
+        <div class="c-top"><span class="tag">slides.html</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 04</div>
+        <h4>构建自检</h4>
+        <p>脚本组装成单文件，再逐页检查溢出、交互与两套主题。</p>
+        <ul>
+          <li>溢出与截断自动标红</li>
+          <li>翻页、目录、播放实测</li>
+        </ul>
+        <div class="c-top"><span class="tag tag--accent">单文件 HTML</span></div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">运行要点</span>
+      <span>每一步都留下产物（清单、片段、成品），出问题能定位到<span class="hl">具体一步</span>。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="一次生成：四阶段泳道流程" data-chapter="02 制作流程">
+  <header class="s-head">
+    <div class="s-kicker">02 制作流程</div>
+    <h2 class="s-title">一次生成：四阶段<span class="hl">泳道流程</span></h2>
+    <p class="s-sub">点击任意节点、阶段或泳道，高亮与它相关的元素</p>
+  </header>
+  <div class="s-body">
+    <div class="ix-flow">
+      <div class="ix-top">
+        <span class="ix-hint">点击节点 / 阶段 / 泳道高亮关联元素，Esc 或点空白处取消</span>
+        <span class="ix-keys">
+          <span class="ix-key"><i class="k-auto"></i>脚本处理</span>
+          <span class="ix-key"><i class="k-store"></i>成品</span>
+          <span class="ix-key"><i class="k-note"></i>提醒</span>
+        </span>
+      </div>
+      <svg class="ix-svg dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="四阶段泳道流程图">
+        <!-- 泳道 -->
+        <g class="ix-lane" data-lane="in"><rect class="ix-lane-bg" x="0" y="52" width="1168" height="144" rx="12"/><rect class="ix-lane-tag" x="8" y="96" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="124">输入</text></g>
+        <g class="ix-lane" data-lane="make"><rect class="ix-lane-bg" x="0" y="204" width="1168" height="144" rx="12"/><rect class="ix-lane-tag" x="8" y="248" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="276">制作</text></g>
+        <g class="ix-lane" data-lane="out"><rect class="ix-lane-bg" x="0" y="356" width="1168" height="176" rx="12"/><rect class="ix-lane-tag" x="8" y="416" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="444">产出</text></g>
+
+        <!-- 阶段列底 + 阶段标题 -->
+        <g class="ix-col" data-stage="s1"><rect x="116" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s2"><rect x="364" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s3"><rect x="612" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s4"><rect x="860" y="46" width="296" height="486"/></g>
+        <g class="ix-stage" data-stage="s1"><circle class="ix-sh-dot" cx="128" cy="22" r="10"/><text class="ix-sh-num" x="128" y="22">1</text><text class="ix-sh-txt" x="146" y="22">确认输入</text><path class="ix-sh-line" d="M116 40 H352"/></g>
+        <g class="ix-stage" data-stage="s2"><circle class="ix-sh-dot" cx="376" cy="22" r="10"/><text class="ix-sh-num" x="376" y="22">2</text><text class="ix-sh-txt" x="394" y="22">页级规划</text><path class="ix-sh-line" d="M364 40 H600"/></g>
+        <g class="ix-stage" data-stage="s3"><circle class="ix-sh-dot" cx="624" cy="22" r="10"/><text class="ix-sh-num" x="624" y="22">3</text><text class="ix-sh-txt" x="642" y="22">写页面片段</text><path class="ix-sh-line" d="M612 40 H848"/></g>
+        <g class="ix-stage" data-stage="s4"><circle class="ix-sh-dot" cx="872" cy="22" r="10"/><text class="ix-sh-num" x="872" y="22">4</text><text class="ix-sh-txt" x="890" y="22">构建与自检</text><path class="ix-sh-line" d="M860 40 H1156"/></g>
+
+        <!-- 连线：光晕 + 底轨 + 流动虚线 + 起点锚点 -->
+        <g class="ix-edge" data-from="a1" data-to="b1"><path class="f-glow" d="M234 154 V244"/><path class="f-edge" d="M234 154 V244"/><path class="f-flow" d="M234 154 V244" marker-end="url(#arr)"/><circle class="ix-anchor" cx="234" cy="154" r="2.5"/></g>
+        <g class="ix-edge" data-from="a1" data-to="n0"><path class="f-glow" d="M338 124 H376"/><path class="f-edge" d="M338 124 H376"/><path class="f-flow" d="M338 124 H376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="338" cy="124" r="2.5"/></g>
+        <g class="ix-edge" data-from="n0" data-to="b2"><path class="f-glow" d="M482 154 V244"/><path class="f-edge" d="M482 154 V244"/><path class="f-flow" d="M482 154 V244" marker-end="url(#arr)"/><circle class="ix-anchor" cx="482" cy="154" r="2.5"/></g>
+        <g class="ix-edge" data-from="b1" data-to="b2"><path class="f-glow" d="M338 276 H376"/><path class="f-edge" d="M338 276 H376"/><path class="f-flow" d="M338 276 H376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="338" cy="276" r="2.5"/></g>
+        <g class="ix-edge" data-from="b2" data-to="c1"><path class="f-glow" d="M482 306 V412"/><path class="f-edge" d="M482 306 V412"/><path class="f-flow" d="M482 306 V412" marker-end="url(#arr)"/><circle class="ix-anchor" cx="482" cy="306" r="2.5"/></g>
+        <g class="ix-edge" data-from="b2" data-to="b4"><path class="f-glow" d="M586 276 H624"/><path class="f-edge" d="M586 276 H624"/><path class="f-flow" d="M586 276 H624" marker-end="url(#arr)"/><circle class="ix-anchor" cx="586" cy="276" r="2.5"/></g>
+        <g class="ix-edge" data-from="c1" data-to="b4"><path class="f-glow" d="M586 444 H606 V276 H624"/><path class="f-edge" d="M586 444 H606 V276 H624"/><path class="f-flow" d="M586 444 H606 V276 H624" marker-end="url(#arr)"/><circle class="ix-anchor" cx="586" cy="444" r="2.5"/></g>
+        <g class="ix-edge" data-from="b4" data-to="c2"><path class="f-glow" d="M730 306 V412"/><path class="f-edge" d="M730 306 V412"/><path class="f-flow" d="M730 306 V412" marker-end="url(#arr)"/><circle class="ix-anchor" cx="730" cy="306" r="2.5"/></g>
+        <g class="ix-edge" data-from="c2" data-to="b5"><path class="f-glow" d="M834 444 H876 V264 H902"/><path class="f-edge" d="M834 444 H876 V264 H902"/><path class="f-flow" d="M834 444 H876 V264 H902" marker-end="url(#arr)"/><circle class="ix-anchor" cx="834" cy="444" r="2.5"/></g>
+        <g class="ix-edge" data-from="b5" data-to="c3"><path class="f-glow" d="M1008 294 V376"/><path class="f-edge" d="M1008 294 V376"/><path class="f-flow" d="M1008 294 V376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="1008" cy="294" r="2.5"/></g>
+        <g class="ix-edge" data-from="c3" data-to="c4"><path class="f-glow" d="M1008 438 V468"/><path class="f-edge" d="M1008 438 V468"/><path class="f-flow" d="M1008 438 V468" marker-end="url(#arr)"/><circle class="ix-anchor" cx="1008" cy="438" r="2.5"/></g>
+
+        <!-- 节点 -->
+        <g class="ix-node" data-id="a1" data-lane="in" data-stage="s1"><rect class="ix-box" x="134" y="98" width="200" height="52" rx="10"/><text class="ix-n" x="234" y="116">汇报要点与素材</text><text class="ix-s" x="234" y="135">文档 · 纪要 · 口头要求</text></g>
+        <g class="ix-node" data-id="n0" data-lane="in" data-stage="s2" data-kind="note"><rect class="ix-box" x="382" y="98" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="116">缺项一次性问清</text><text class="ix-s" x="482" y="135">不反复追问</text></g>
+        <g class="ix-node" data-id="b1" data-lane="make" data-stage="s1"><rect class="ix-box" x="134" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="234" y="268">确认受众与主题</text><text class="ix-s" x="234" y="287">蓝白 / 紫金 · 页数</text></g>
+        <g class="ix-node" data-id="b2" data-lane="make" data-stage="s2" data-kind="auto"><rect class="ix-box" x="382" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="268">页级规划</text><text class="ix-s" x="482" y="287">拆页 · 匹配历史组件</text></g>
+        <g class="ix-node" data-id="c1" data-lane="out" data-stage="s2"><rect class="ix-box" x="382" y="418" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="436">页面清单</text><text class="ix-s" x="482" y="455">每页一个结论</text></g>
+        <g class="ix-node" data-id="b4" data-lane="make" data-stage="s3"><rect class="ix-box" x="630" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="730" y="268">写 slides 片段</text><text class="ix-s" x="730" y="287">只换文案与数据</text></g>
+        <g class="ix-node" data-id="c2" data-lane="out" data-stage="s3"><rect class="ix-box" x="630" y="418" width="200" height="52" rx="10"/><text class="ix-n" x="730" y="436">slides.html</text><text class="ix-s" x="730" y="455">纯 section 片段</text></g>
+        <g class="ix-node" data-id="b5" data-lane="make" data-stage="s4" data-kind="auto"><rect class="ix-box" x="908" y="238" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="256">build_deck.py</text><text class="ix-s" x="1008" y="275">注入外壳 · 基础校验</text></g>
+        <g class="ix-node" data-id="c3" data-lane="out" data-stage="s4" data-kind="store"><rect class="ix-box" x="908" y="382" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="400">单文件 HTML</text><text class="ix-s" x="1008" y="419">双击即可放映</text></g>
+        <g class="ix-node" data-id="c4" data-lane="out" data-stage="s4" data-kind="auto"><rect class="ix-box" x="908" y="474" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="492">自检结果</text><text class="ix-s" x="1008" y="511">溢出 · 交互 · 双主题</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--section" data-title="组件库" data-chapter="03 组件库">
+  <div class="sec-wrap">
+    <div class="sec-kicker">PART 03</div>
+    <h2 class="sec-title">组件库</h2>
+    <p class="sec-sub">版式、图示与点缀色都由外壳内置，写页面时只做选择与组合。</p>
+  </div>
+  <div class="sec-num">03</div>
+</section>
+
+<section class="slide" data-title="技能分层架构：四层各司其职" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">技能<span class="hl">分层架构</span>：四层各司其职</h2>
+    <p class="s-sub">页面层组织内容，组件层提供版式，外壳层固定画布与交互</p>
+  </header>
+  <div class="s-body">
+    <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="技能分层架构图">
+      <!-- 成品层 -->
+      <rect class="layer-bg" x="0" y="0" width="1168" height="104" rx="14"/>
+      <rect x="14" y="22" width="84" height="60" rx="10" fill="url(#g-pri)"/>
+      <text class="n-title n-w" x="56" y="52" text-anchor="middle" dominant-baseline="central">成品层</text>
+      <g class="dg-node dg-node--soft"><rect x="112" y="26" width="244" height="52" rx="10"/><text class="n-title" x="234" y="52" text-anchor="middle" dominant-baseline="central">工作汇报</text></g>
+      <g class="dg-node dg-node--soft"><rect x="372" y="26" width="244" height="52" rx="10"/><text class="n-title" x="494" y="52" text-anchor="middle" dominant-baseline="central">方案汇报</text></g>
+      <g class="dg-node dg-node--soft"><rect x="632" y="26" width="244" height="52" rx="10"/><text class="n-title" x="754" y="52" text-anchor="middle" dominant-baseline="central">领导汇报</text></g>
+      <g class="dg-node dg-node--soft"><rect x="892" y="26" width="244" height="52" rx="10"/><text class="n-title" x="1014" y="52" text-anchor="middle" dominant-baseline="central">宣讲材料</text></g>
+
+      <!-- 页面层 -->
+      <rect class="layer-bg" x="0" y="148" width="1168" height="104" rx="14"/>
+      <rect x="14" y="170" width="84" height="60" rx="10" fill="url(#g-pri)"/>
+      <text class="n-title n-w" x="56" y="196" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">页面层</text>
+      <g class="dg-node dg-node--soft"><rect x="112" y="174" width="244" height="52" rx="10"/><text class="n-title" x="234" y="200" text-anchor="middle" dominant-baseline="central">封面与目录</text></g>
+      <g class="dg-node dg-node--soft"><rect x="372" y="174" width="244" height="52" rx="10"/><text class="n-title" x="494" y="200" text-anchor="middle" dominant-baseline="central">章节过渡页</text></g>
+      <g class="dg-node dg-node--soft"><rect x="632" y="174" width="244" height="52" rx="10"/><text class="n-title" x="754" y="200" text-anchor="middle" dominant-baseline="central">内容页</text></g>
+      <g class="dg-node dg-node--soft"><rect x="892" y="174" width="244" height="52" rx="10"/><text class="n-title" x="1014" y="200" text-anchor="middle" dominant-baseline="central">结束页</text></g>
+
+      <!-- 组件层（核心层高亮） -->
+      <rect class="layer-bg layer-bg--pri" x="0" y="296" width="1168" height="104" rx="14"/>
+      <rect x="14" y="318" width="84" height="60" rx="10" fill="url(#g-acc)"/>
+      <text class="n-title n-w" x="56" y="344" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">组件层</text>
+      <g class="dg-node dg-node--soft"><rect x="112" y="322" width="244" height="52" rx="10"/><text class="n-title" x="234" y="348" text-anchor="middle" dominant-baseline="central">卡片与指标</text></g>
+      <g class="dg-node dg-node--soft"><rect x="372" y="322" width="244" height="52" rx="10"/><text class="n-title" x="494" y="348" text-anchor="middle" dominant-baseline="central">流程与架构</text></g>
+      <g class="dg-node dg-node--soft"><rect x="632" y="322" width="244" height="52" rx="10"/><text class="n-title" x="754" y="348" text-anchor="middle" dominant-baseline="central">矩阵与对比</text></g>
+      <g class="dg-node dg-node--soft"><rect x="892" y="322" width="244" height="52" rx="10"/><text class="n-title" x="1014" y="348" text-anchor="middle" dominant-baseline="central">时间轴与面板</text></g>
+
+      <!-- 外壳层 -->
+      <rect class="layer-bg" x="0" y="444" width="1168" height="104" rx="14"/>
+      <rect x="14" y="466" width="84" height="60" rx="10" fill="url(#g-pri)"/>
+      <text class="n-title n-w" x="56" y="492" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px">外壳层</text>
+      <g class="dg-node dg-node--soft"><rect x="112" y="470" width="244" height="52" rx="10"/><text class="n-title" x="234" y="496" text-anchor="middle" dominant-baseline="central">画布与版式</text></g>
+      <g class="dg-node dg-node--soft"><rect x="372" y="470" width="244" height="52" rx="10"/><text class="n-title" x="494" y="496" text-anchor="middle" dominant-baseline="central">主题与点缀色</text></g>
+      <g class="dg-node dg-node--soft"><rect x="632" y="470" width="244" height="52" rx="10"/><text class="n-title" x="754" y="496" text-anchor="middle" dominant-baseline="central">导航与播放</text></g>
+      <g class="dg-node dg-node--soft"><rect x="892" y="470" width="244" height="52" rx="10"/><text class="n-title" x="1014" y="496" text-anchor="middle" dominant-baseline="central">构建与自检</text></g>
+
+      <!-- 自下而上的动态流 -->
+      <path class="f-edge" d="M234 440 V408"/><path class="f-flow" d="M234 440 V408" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M494 440 V408"/><path class="f-flow" d="M494 440 V408" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M754 440 V408"/><path class="f-flow" d="M754 440 V408" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M1014 440 V408"/><path class="f-flow" d="M1014 440 V408" marker-end="url(#arr)"/>
+
+      <path class="f-edge" d="M234 292 V260"/><path class="f-flow" d="M234 292 V260" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M494 292 V260"/><path class="f-flow" d="M494 292 V260" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M754 292 V260"/><path class="f-flow" d="M754 292 V260" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M1014 292 V260"/><path class="f-flow" d="M1014 292 V260" marker-end="url(#arr)"/>
+
+      <path class="f-edge" d="M234 144 V112"/><path class="f-flow" d="M234 144 V112" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M494 144 V112"/><path class="f-flow" d="M494 144 V112" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M754 144 V112"/><path class="f-flow" d="M754 144 V112" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M1014 144 V112"/><path class="f-flow" d="M1014 144 V112" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" data-title="组件关系图" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">所有组件都围绕<span class="hl">运行时外壳</span>组装</h2>
+    <p class="s-sub">输入与组件从四周汇入外壳，成品与自检从外壳流出</p>
+  </header>
+  <div class="s-body">
+    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点标记关键链路</span></div>
+    <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="组件关系图">
+      <!-- 连线：先画线，后画节点 -->
+      <path class="f-edge" d="M260 126 C 380 126, 400 274, 474 274"/>
+      <path class="f-flow" d="M260 126 C 380 126, 400 274, 474 274" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M260 422 C 380 422, 400 274, 474 274"/>
+      <path class="f-flow" d="M260 422 C 380 422, 400 274, 474 274" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M584 112 V236"/>
+      <path class="f-flow" d="M584 112 V236" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M584 312 V444"/>
+      <path class="f-flow" d="M584 312 V444" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M694 274 C 768 274, 788 126, 908 126"/>
+      <path class="f-flow" d="M694 274 C 768 274, 788 126, 908 126" marker-end="url(#arr)"/>
+      <path class="f-edge" d="M694 274 C 768 274, 788 422, 908 422"/>
+      <path class="f-flow" d="M694 274 C 768 274, 788 422, 908 422" marker-end="url(#arr)"/>
+
+      <!-- 关键链路光点 -->
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 126 C 380 126, 400 274, 474 274"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 126, 908 126"/></circle>
+
+      <!-- 外围节点 -->
+      <g class="dg-node dg-node--tint"><rect x="30" y="90" width="230" height="72" rx="12"/><text class="n-title" x="145" y="116" text-anchor="middle" dominant-baseline="central">输入材料</text><text class="n-sub" x="145" y="140" text-anchor="middle" dominant-baseline="central">要点 · 纪要 · 数据</text></g>
+      <g class="dg-node dg-node--tint"><rect x="30" y="386" width="230" height="72" rx="12"/><text class="n-title" x="145" y="412" text-anchor="middle" dominant-baseline="central">页面片段</text><text class="n-sub" x="145" y="436" text-anchor="middle" dominant-baseline="central">section.slide</text></g>
+      <g class="dg-node dg-node--dash"><rect x="474" y="40" width="220" height="72" rx="12"/><text class="n-title" x="584" y="66" text-anchor="middle" dominant-baseline="central">组件库</text><text class="n-sub" x="584" y="90" text-anchor="middle" dominant-baseline="central">版式 · 图示 · 历史组件</text></g>
+      <g class="dg-node dg-node--dash"><rect x="474" y="444" width="220" height="72" rx="12"/><text class="n-title" x="584" y="470" text-anchor="middle" dominant-baseline="central">主题</text><text class="n-sub" x="584" y="494" text-anchor="middle" dominant-baseline="central">蓝白 / 紫金</text></g>
+      <g class="dg-node dg-node--acc"><rect x="908" y="90" width="230" height="72" rx="12"/><text class="n-title n-w" x="1023" y="116" text-anchor="middle" dominant-baseline="central">单文件成品</text><text class="n-sub n-w-2" x="1023" y="140" text-anchor="middle" dominant-baseline="central">双击即可放映</text></g>
+      <g class="dg-node dg-node--soft"><rect x="908" y="386" width="230" height="72" rx="12"/><text class="n-title" x="1023" y="412" text-anchor="middle" dominant-baseline="central">自检结果</text><text class="n-sub" x="1023" y="436" text-anchor="middle" dominant-baseline="central">溢出 · 交互 · 主题</text></g>
+
+      <!-- 中心节点 -->
+      <g class="dg-node dg-node--pri"><rect x="474" y="236" width="220" height="76" rx="14"/><text class="n-title n-w" x="584" y="264" text-anchor="middle" dominant-baseline="central">运行时外壳</text><text class="n-sub n-w-2" x="584" y="288" text-anchor="middle" dominant-baseline="central">build_deck.py</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide" data-title="内置组件一览" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">内置组件<span class="hl">一览</span>：从输入到交付</h2>
+    <p class="s-sub">输入什么材料、调用哪些组件、最后交付什么，三栏一目了然</p>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="panel" style="flex:0 0 270px">
+        <div class="panel-head">输入<span class="ph-note">4 类</span></div>
+        <div class="panel-body">
+          <div class="chips">
+            <div class="chip"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span><b>汇报要点</b></div>
+            <div class="chip"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg></span><b>会议纪要</b></div>
+            <div class="chip"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>数据与指标</b></div>
+            <div class="chip"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.3 4.5 2.2 4.5 5.4"/></svg></span><b>口头要求</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="panel grow">
+        <div class="panel-head"><span class="n-circle">1</span>组件库<span class="ph-note">8 类</span></div>
+        <div class="panel-body center">
+          <div class="chips chips--row">
+            <div class="chip"><span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><b>卡片网格</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>指标表格</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5M16 12h5M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/></svg></span><b>流程图</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>架构图</b></div>
+          </div>
+          <div class="chips chips--row">
+            <div class="chip"><span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>矩阵图</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></span><b>对比页</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></svg></span><b>时间轴</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span><b>泳道流程</b></div>
+          </div>
+          <div class="card card--teal">
+            <h3><span class="n-circle n-circle--teal">2</span>只组合，不自造</h3>
+            <p>组件的尺寸、字号与配色都在外壳里，页面只决定用哪一个、放在哪。</p>
+            <div class="c-top"><span class="tag tag--teal">内置</span><span>组件层</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="panel" style="flex:0 0 270px">
+        <div class="panel-head">交付<span class="ph-note">4 项</span></div>
+        <div class="panel-body">
+          <div class="chips">
+            <div class="chip"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></svg></span><b>单文件 HTML</b></div>
+            <div class="chip"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4l13 8-13 8z"/></svg></span><b>全屏播放</b></div>
+            <div class="chip"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></span><b>打印 PDF</b></div>
+            <div class="chip"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>历史组件</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="版式选型矩阵" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">版式<span class="hl">选型矩阵</span>：按讲解效果与制作成本取舍</h2>
+    <p class="s-sub">先用低成本版式讲清结构，再把精力放在少数重点页</p>
+  </header>
+  <div class="s-body">
+    <div class="matrix-wrap">
+      <div class="mx-axis-y"><span>讲解效果 ▲</span></div>
+      <div class="matrix">
+        <div class="mx-q mx-q--star">
+          <div class="mx-k">高效果 · 低成本</div>
+          <h4>优先使用</h4>
+          <ul><li>卡片网格</li><li>指标表格</li><li>对比页</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">高效果 · 高成本</div>
+          <h4>重点页</h4>
+          <ul><li>泳道流程图</li><li>分层架构图</li><li>关系图</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">低效果 · 低成本</div>
+          <h4>简单页</h4>
+          <ul><li>结论横幅</li><li>进度条</li><li>纵向时间轴</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">低效果 · 高成本</div>
+          <h4>避免使用</h4>
+          <ul><li>自绘插画</li><li>复杂三维图</li><li>大量动效</li></ul>
+        </div>
+      </div>
+      <div class="mx-axis-x">制作成本 ▶</div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">推进策略</span>
+      <span>一份 10 页的汇报里，重点页控制在<span class="hl">2–3 页</span>，其余用低成本版式把结构讲清。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="辅助版式：进度条与纵向时间轴" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">辅助版式：<span class="hl">进度条</span>与<span class="hl hl--gold">纵向时间轴</span></h2>
+    <p class="s-sub">左边给比例，右边给步骤，适合作为内容页的补充</p>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="card grow">
+        <h3><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>进度条 · 版式配比建议</h3>
+        <p>一份 12 页的汇报，按这个比例分配页面类型，重点突出、节奏稳定。</p>
+        <div class="bars" style="margin-top:18px">
+          <div class="bar-row"><span>文字与卡片</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-val">40%</span></div>
+          <div class="bar-row"><span>图示页</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="bar-val">30%</span></div>
+          <div class="bar-row"><span>指标与表格</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-val">20%</span></div>
+          <div class="bar-row"><span>封面章节结束</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-val">10%</span></div>
+        </div>
+        <div class="c-top"><span class="tag">比例参考</span><span>按内容调整</span></div>
+      </div>
+      <div class="card grow">
+        <h3><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v18"/><circle cx="7" cy="6" r="2.4"/><circle cx="7" cy="12" r="2.4"/><circle cx="7" cy="18" r="2.4"/><path d="M12 6h9M12 12h9M12 18h9"/></svg></span>纵向时间轴 · 单页讲述节奏</h3>
+        <p>一页只讲一件事，按“结论—论据—收口”三步推进，听众容易跟上。</p>
+        <div class="timeline-v" style="margin-top:14px">
+          <div class="tv-item"><div class="tv-year">结论</div><div class="tv-body"><div class="card card--tint"><h4>先给结论句</h4><p>标题就是结论，让听众一眼知道这页要说什么。</p></div></div></div>
+          <div class="tv-item"><div class="tv-year">论据</div><div class="tv-body"><div class="card"><h4>3–5 个支撑点</h4><p>用卡片、指标或图示展开，不堆砌长段落。</p></div></div></div>
+          <div class="tv-item"><div class="tv-year">收口</div><div class="tv-body"><div class="card"><h4>一句横幅或价值条</h4><p>把本页结论再压一遍，承接下一页。</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--section" data-title="交付与沉淀" data-chapter="04 交付与沉淀">
+  <div class="sec-wrap">
+    <div class="sec-kicker">PART 04</div>
+    <h2 class="sec-title">交付与沉淀</h2>
+    <p class="sec-sub">规格固定、成品自包含；好的整页效果可以登记为组件，越用越厚。</p>
+  </div>
+  <div class="sec-num">04</div>
+</section>
+
+<section class="slide" data-title="技能规格与约束" data-chapter="04 交付与沉淀">
+  <header class="s-head">
+    <div class="s-kicker">04 交付与沉淀</div>
+    <h2 class="s-title">技能<span class="hl">规格</span>与约束</h2>
+    <p class="s-sub">画布、内容区、主题、组件与输出都是固定值</p>
+  </header>
+  <div class="s-body">
+    <div class="grid cols-4">
+      <div class="kpi kpi--hl"><div class="kpi-num">1280<span class="u">×720</span></div><div class="kpi-lbl">固定画布</div><div class="kpi-note">16:9 传统 PPT 比例</div></div>
+      <div class="kpi"><div class="kpi-num">1168<span class="u">×548</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
+      <div class="kpi"><div class="kpi-num">2<span class="u">套</span></div><div class="kpi-lbl">配色主题</div><div class="kpi-note">蓝白 / 紫金</div></div>
+      <div class="kpi"><div class="kpi-num">9<span class="u">个</span></div><div class="kpi-lbl">历史组件</div><div class="kpi-note">可复用的整页模板</div></div>
+    </div>
+    <div class="tbl-wrap fill">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:22%">约束项</th><th style="width:26%">取值</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>画布尺寸</td><td>1280×720</td><td>缩略图、播放与打印都按这个比例</td></tr>
+          <tr><td>内容区</td><td>1168×548</td><td>高度固定，超出会在缩略图上标红并告警</td></tr>
+          <tr><td>页面结构</td><td>封面—目录—章节—内容—结束</td><td>目录按章节自动分组，可随机跳页</td></tr>
+          <tr><td>页面样式</td><td>只用内置组件类</td><td>不写 style、id 与色值，颜色随主题切换</td></tr>
+          <tr><td>图示动效</td><td>连线流动</td><td>节点静止，箭头头部固定大小</td></tr>
+          <tr><td>输出</td><td>单文件 HTML</td><td>无外部依赖，双击即可放映，可打印 PDF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="banner">
+      <span class="b-tag">组件沉淀</span>
+      <span>效果好的整页可以登记为组件，索引自动更新，<span class="hl">下次直接复用</span>。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="技能演进与后续计划" data-chapter="04 交付与沉淀">
+  <header class="s-head">
+    <div class="s-kicker">04 交付与沉淀</div>
+    <h2 class="s-title">技能<span class="hl">演进</span>与后续计划</h2>
+    <p class="s-sub">从固定外壳到组件库，再到可交互图示</p>
+  </header>
+  <div class="s-body">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026.12 · 固定外壳</div>
+        <div class="card card--tint">
+          <h4>打基础、建机制</h4>
+          <ul>
+            <li>1280×720 画布与固定内容区</li>
+            <li>缩略图、目录、播放与打印</li>
+            <li>蓝白、紫金两套主题</li>
+          </ul>
+          <div class="c-metric"><b>2<span class="u">套</span></b><span>配色主题</span></div>
+          <div class="c-top"><span class="tag">基础版</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2027.01 · 组件库</div>
+        <div class="card">
+          <h4>扩版式、提效率</h4>
+          <ul>
+            <li>卡片、指标、对比、矩阵等版式</li>
+            <li>历史组件登记与自动索引</li>
+            <li>金、青、紫点缀色体系</li>
+          </ul>
+          <div class="c-metric"><b>9<span class="u">个</span></b><span>可复用历史组件</span></div>
+          <div class="c-top"><span class="tag tag--accent">当前版本</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2027.02 · 交互图示</div>
+        <div class="card">
+          <h4>强讲解、易沉淀</h4>
+          <ul>
+            <li>泳道流程图点击高亮关联元素</li>
+            <li>箭头与连线质感优化</li>
+            <li>沉淀更多行业版式</li>
+          </ul>
+          <div class="c-metric"><b>1<span class="u">张</span></b><span>可交互泳道流程图</span></div>
+          <div class="c-top"><span class="tag tag--ok">持续迭代</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">保障措施</span>
+      <span>每次新增效果都先在示例里验证，再登记为组件，保证<span class="hl">风格持续统一</span>。</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--end" data-title="结束页" data-toc="hide">
+  <div class="end-inner">
+    <div class="end-kicker">THANKS</div>
+    <h2 class="end-title">感谢聆听</h2>
+    <div class="end-rule"></div>
+    <p class="end-sub">用固定版式，把时间留给内容</p>
+    <div class="end-meta">中科软·金融保险五部 · 2027年1月</div>
+  </div>
+</section>

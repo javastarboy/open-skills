@@ -1,0 +1,22 @@
+{
+  "slug": "arch-layered-flow",
+  "name": "分层架构图",
+  "when": "技术/业务总体架构、平台分层、体系全景（3–5 层，重点层高亮，层间向上流动）",
+  "keywords": [
+    "架构图",
+    "总体架构",
+    "技术架构",
+    "平台架构",
+    "业务架构",
+    "分层",
+    "体系全景"
+  ],
+  "note": "四层固定坐标 y=0/148/296/444，每层高 104；模块 244×52（x=112/372/632/892）；层间 12 条向上 f-flow 箭头；核心层用 layer-bg--pri + g-acc 标签高亮。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 技能分层架构：四层各司其职",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/arch-layered-flow/slide.html",
+    "preview": "components/arch-layered-flow/preview.html"
+  }
+}

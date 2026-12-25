@@ -1,0 +1,23 @@
+{
+  "slug": "panel-three-col",
+  "name": "三栏面板页",
+  "when": "把一组并列清单分成三栏（输入/处理/输出、来源/能力/成果），每栏带渐变标题条与图标条目，栏间用流动箭头",
+  "keywords": [
+    "面板",
+    "三栏",
+    "分栏",
+    "图标条目",
+    "清单",
+    "输入输出",
+    "能力清单",
+    "一览"
+  ],
+  "note": "row.fill 内 3 个 .panel（两侧 flex:0 0 270px，中间 grow），栏间放 .flow-conn 流动箭头；.panel-body.center 垂直居中；.chips--row 放不下时自动换行。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 内置组件一览",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/panel-three-col/slide.html",
+    "preview": "components/panel-three-col/preview.html"
+  }
+}

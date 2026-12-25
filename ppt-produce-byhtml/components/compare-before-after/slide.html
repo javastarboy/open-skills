@@ -1,0 +1,43 @@
+<!-- 组件：现状与目标对比页（compare-before-after）
+     适用：改造前后、现状与目标、传统与新型模式的左右对比（左虚线现状卡 + VS + 右强调目标卡 + 结论横幅）
+     关键词：对比、对比页、前后对比、现状与目标、改造前、转型、VS、差异分析
+     要点：compare 左右两卡：左 card--outline + tag--bad，右 card--accent card--tint + tag--solid；中间 .vs；两侧都配 c-metric 与 c-top 保持底部对齐。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="从自由生成到按技能生产" data-chapter="01 技能定位">
+  <header class="s-head">
+    <div class="s-kicker">01 技能定位</div>
+    <h2 class="s-title">从<span class="hl">自由生成</span>到<span class="hl">按技能生产</span></h2>
+    <p class="s-sub">同一份材料，两种做法的差别</p>
+  </header>
+  <div class="s-body">
+    <div class="compare">
+      <div class="card card--outline">
+        <h3><span class="tag tag--bad">现状</span>自由生成</h3>
+        <ul>
+          <li>布局、配色、字号每次重新设计</li>
+          <li>导航与播放要单独开发</li>
+          <li>提示词反复调整，风格仍不稳定</li>
+          <li>换人换模型，结果不可预期</li>
+        </ul>
+        <div class="c-metric"><b>N<span class="u">套</span></b><span>每次一套临时样式</span></div>
+        <div class="c-top"><span class="note">靠提示词维持 · 难复用</span></div>
+      </div>
+      <div class="vs"><span>VS</span></div>
+      <div class="card card--accent card--tint">
+        <h3><span class="tag tag--solid">目标</span>按技能生产</h3>
+        <ul>
+          <li>版式、主题、交互由外壳固定</li>
+          <li>缩略图、目录、播放、打印开箱即用</li>
+          <li>组件类名直接复用，历史组件可查</li>
+          <li>任何模型生成，结果保持一致</li>
+        </ul>
+        <div class="c-metric"><b>1<span class="u">套</span></b><span>统一外壳与组件库</span></div>
+        <div class="c-top"><span class="note">靠结构保证 · 可沉淀</span></div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">转型关键</span>
+      <span>把<b>“设计”</b>沉淀到技能里，把<span class="hl">“内容”</span>留给每次任务。</span>
+    </div>
+  </div>
+</section>

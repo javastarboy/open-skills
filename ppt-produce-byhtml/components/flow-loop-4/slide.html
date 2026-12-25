@@ -1,0 +1,63 @@
+<!-- 组件：四步闭环流程图（flow-loop-4）
+     适用：四步/五个环节的横向流程、闭环工作机制、实施步骤（节点含步骤号、要点列表、底部运行要点横幅）
+     关键词：流程图、闭环、工作机制、四步、步骤、流程、实施流程
+     要点：flow-row.fill 横向排布，节点之间用 56×22 的 flow-svg 流动箭头（f-glow + f-edge + f-flow）；节点内留 c-top 放 tag；底部可加 1 条 banner。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="四步完成一份可放映的 HTML PPT" data-chapter="02 制作流程">
+  <header class="s-head">
+    <div class="s-kicker">02 制作流程</div>
+    <h2 class="s-title">四步完成一份<span class="hl">可放映</span>的 HTML PPT</h2>
+    <p class="s-sub">确认输入、页级规划、写页面片段、构建与自检</p>
+  </header>
+  <div class="s-body">
+    <div class="flow-row fill">
+      <div class="flow-node">
+        <div class="fn-step">STEP 01</div>
+        <h4>确认输入</h4>
+        <p>明确汇报主题、受众、配色与内容来源，缺项一次性问清。</p>
+        <ul>
+          <li>主题、受众与页数</li>
+          <li>蓝白或紫金</li>
+        </ul>
+        <div class="c-top"><span class="tag">输入清单</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 02</div>
+        <h4>页级规划</h4>
+        <p>按“一个观点一页”拆页，并为每页选定版式与组件。</p>
+        <ul>
+          <li>版式轮换，重点页 2–3 页</li>
+          <li>先查历史组件库</li>
+        </ul>
+        <div class="c-top"><span class="tag">页面清单</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 03</div>
+        <h4>写页面片段</h4>
+        <p>只写一连串 section.slide，复用组件类名与图标。</p>
+        <ul>
+          <li>图示用流动箭头</li>
+          <li>不写样式、脚本与色值</li>
+        </ul>
+        <div class="c-top"><span class="tag">slides.html</span></div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="flow-node">
+        <div class="fn-step">STEP 04</div>
+        <h4>构建自检</h4>
+        <p>脚本组装成单文件，再逐页检查溢出、交互与两套主题。</p>
+        <ul>
+          <li>溢出与截断自动标红</li>
+          <li>翻页、目录、播放实测</li>
+        </ul>
+        <div class="c-top"><span class="tag tag--accent">单文件 HTML</span></div>
+      </div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">运行要点</span>
+      <span>每一步都留下产物（清单、片段、成品），出问题能定位到<span class="hl">具体一步</span>。</span>
+    </div>
+  </div>
+</section>

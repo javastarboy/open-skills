@@ -1,0 +1,22 @@
+{
+  "slug": "ix-swimlane-flow",
+  "name": "可交互泳道流程图",
+  "when": "跨角色/跨阶段的流程讲解（泳道 × 阶段 × 节点），需要逐点讲解时点击高亮关联元素",
+  "keywords": [
+    "泳道图",
+    "泳道流程",
+    "跨部门流程",
+    "流程讲解",
+    "点击高亮",
+    "可交互流程",
+    "阶段流程"
+  ],
+  "note": "ix-flow 内放 .ix-svg（viewBox 0 0 1168 548）：.ix-lane[data-lane] 泳道、.ix-stage/.ix-col[data-stage] 阶段、.ix-node[data-id][data-lane][data-stage] 节点、.ix-edge[data-from][data-to] 连线；节点 data-kind 可选 auto/store/note。点击节点/阶段/泳道高亮关联元素，翻页自动清除。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 一次生成：四阶段泳道流程",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/ix-swimlane-flow/slide.html",
+    "preview": "components/ix-swimlane-flow/preview.html"
+  }
+}

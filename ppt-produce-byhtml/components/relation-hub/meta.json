@@ -1,0 +1,22 @@
+{
+  "slug": "relation-hub",
+  "name": "中心辐射关系图",
+  "when": "以一个核心对象为中心，展示它与周边要素的输入输出关系（中心→外围或外围→中心）",
+  "keywords": [
+    "关系图",
+    "中心辐射",
+    "辐射图",
+    "核心能力",
+    "生态",
+    "输入输出",
+    "枢纽"
+  ],
+  "note": "viewBox 0 0 1168 548；中心节点 dg-node--pri（474,236,220×76）；外围节点 230×72，位置 左上(30,90) 左下(30,386) 上(474,40) 下(474,444) 右上(908,90) 右下(908,386)；连线用三次贝塞尔，终点留 4–6px 给箭头；关键链路可加 f-packet 光点。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 组件关系图",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/relation-hub/slide.html",
+    "preview": "components/relation-hub/preview.html"
+  }
+}

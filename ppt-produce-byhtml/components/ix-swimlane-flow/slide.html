@@ -1,0 +1,65 @@
+<!-- 组件：可交互泳道流程图（ix-swimlane-flow）
+     适用：跨角色/跨阶段的流程讲解（泳道 × 阶段 × 节点），需要逐点讲解时点击高亮关联元素
+     关键词：泳道图、泳道流程、跨部门流程、流程讲解、点击高亮、可交互流程、阶段流程
+     要点：ix-flow 内放 .ix-svg（viewBox 0 0 1168 548）：.ix-lane[data-lane] 泳道、.ix-stage/.ix-col[data-stage] 阶段、.ix-node[data-id][data-lane][data-stage] 节点、.ix-edge[data-from][data-to] 连线；节点 data-kind 可选 auto/store/note。点击节点/阶段/泳道高亮关联元素，翻页自动清除。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="一次生成：四阶段泳道流程" data-chapter="02 制作流程">
+  <header class="s-head">
+    <div class="s-kicker">02 制作流程</div>
+    <h2 class="s-title">一次生成：四阶段<span class="hl">泳道流程</span></h2>
+    <p class="s-sub">点击任意节点、阶段或泳道，高亮与它相关的元素</p>
+  </header>
+  <div class="s-body">
+    <div class="ix-flow">
+      <div class="ix-top">
+        <span class="ix-hint">点击节点 / 阶段 / 泳道高亮关联元素，Esc 或点空白处取消</span>
+        <span class="ix-keys">
+          <span class="ix-key"><i class="k-auto"></i>脚本处理</span>
+          <span class="ix-key"><i class="k-store"></i>成品</span>
+          <span class="ix-key"><i class="k-note"></i>提醒</span>
+        </span>
+      </div>
+      <svg class="ix-svg dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="四阶段泳道流程图">
+        <!-- 泳道 -->
+        <g class="ix-lane" data-lane="in"><rect class="ix-lane-bg" x="0" y="52" width="1168" height="144" rx="12"/><rect class="ix-lane-tag" x="8" y="96" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="124">输入</text></g>
+        <g class="ix-lane" data-lane="make"><rect class="ix-lane-bg" x="0" y="204" width="1168" height="144" rx="12"/><rect class="ix-lane-tag" x="8" y="248" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="276">制作</text></g>
+        <g class="ix-lane" data-lane="out"><rect class="ix-lane-bg" x="0" y="356" width="1168" height="176" rx="12"/><rect class="ix-lane-tag" x="8" y="416" width="96" height="56" rx="10"/><text class="ix-lane-txt" x="56" y="444">产出</text></g>
+
+        <!-- 阶段列底 + 阶段标题 -->
+        <g class="ix-col" data-stage="s1"><rect x="116" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s2"><rect x="364" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s3"><rect x="612" y="46" width="236" height="486"/></g>
+        <g class="ix-col" data-stage="s4"><rect x="860" y="46" width="296" height="486"/></g>
+        <g class="ix-stage" data-stage="s1"><circle class="ix-sh-dot" cx="128" cy="22" r="10"/><text class="ix-sh-num" x="128" y="22">1</text><text class="ix-sh-txt" x="146" y="22">确认输入</text><path class="ix-sh-line" d="M116 40 H352"/></g>
+        <g class="ix-stage" data-stage="s2"><circle class="ix-sh-dot" cx="376" cy="22" r="10"/><text class="ix-sh-num" x="376" y="22">2</text><text class="ix-sh-txt" x="394" y="22">页级规划</text><path class="ix-sh-line" d="M364 40 H600"/></g>
+        <g class="ix-stage" data-stage="s3"><circle class="ix-sh-dot" cx="624" cy="22" r="10"/><text class="ix-sh-num" x="624" y="22">3</text><text class="ix-sh-txt" x="642" y="22">写页面片段</text><path class="ix-sh-line" d="M612 40 H848"/></g>
+        <g class="ix-stage" data-stage="s4"><circle class="ix-sh-dot" cx="872" cy="22" r="10"/><text class="ix-sh-num" x="872" y="22">4</text><text class="ix-sh-txt" x="890" y="22">构建与自检</text><path class="ix-sh-line" d="M860 40 H1156"/></g>
+
+        <!-- 连线：光晕 + 底轨 + 流动虚线 + 起点锚点 -->
+        <g class="ix-edge" data-from="a1" data-to="b1"><path class="f-glow" d="M234 154 V244"/><path class="f-edge" d="M234 154 V244"/><path class="f-flow" d="M234 154 V244" marker-end="url(#arr)"/><circle class="ix-anchor" cx="234" cy="154" r="2.5"/></g>
+        <g class="ix-edge" data-from="a1" data-to="n0"><path class="f-glow" d="M338 124 H376"/><path class="f-edge" d="M338 124 H376"/><path class="f-flow" d="M338 124 H376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="338" cy="124" r="2.5"/></g>
+        <g class="ix-edge" data-from="n0" data-to="b2"><path class="f-glow" d="M482 154 V244"/><path class="f-edge" d="M482 154 V244"/><path class="f-flow" d="M482 154 V244" marker-end="url(#arr)"/><circle class="ix-anchor" cx="482" cy="154" r="2.5"/></g>
+        <g class="ix-edge" data-from="b1" data-to="b2"><path class="f-glow" d="M338 276 H376"/><path class="f-edge" d="M338 276 H376"/><path class="f-flow" d="M338 276 H376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="338" cy="276" r="2.5"/></g>
+        <g class="ix-edge" data-from="b2" data-to="c1"><path class="f-glow" d="M482 306 V412"/><path class="f-edge" d="M482 306 V412"/><path class="f-flow" d="M482 306 V412" marker-end="url(#arr)"/><circle class="ix-anchor" cx="482" cy="306" r="2.5"/></g>
+        <g class="ix-edge" data-from="b2" data-to="b4"><path class="f-glow" d="M586 276 H624"/><path class="f-edge" d="M586 276 H624"/><path class="f-flow" d="M586 276 H624" marker-end="url(#arr)"/><circle class="ix-anchor" cx="586" cy="276" r="2.5"/></g>
+        <g class="ix-edge" data-from="c1" data-to="b4"><path class="f-glow" d="M586 444 H606 V276 H624"/><path class="f-edge" d="M586 444 H606 V276 H624"/><path class="f-flow" d="M586 444 H606 V276 H624" marker-end="url(#arr)"/><circle class="ix-anchor" cx="586" cy="444" r="2.5"/></g>
+        <g class="ix-edge" data-from="b4" data-to="c2"><path class="f-glow" d="M730 306 V412"/><path class="f-edge" d="M730 306 V412"/><path class="f-flow" d="M730 306 V412" marker-end="url(#arr)"/><circle class="ix-anchor" cx="730" cy="306" r="2.5"/></g>
+        <g class="ix-edge" data-from="c2" data-to="b5"><path class="f-glow" d="M834 444 H876 V264 H902"/><path class="f-edge" d="M834 444 H876 V264 H902"/><path class="f-flow" d="M834 444 H876 V264 H902" marker-end="url(#arr)"/><circle class="ix-anchor" cx="834" cy="444" r="2.5"/></g>
+        <g class="ix-edge" data-from="b5" data-to="c3"><path class="f-glow" d="M1008 294 V376"/><path class="f-edge" d="M1008 294 V376"/><path class="f-flow" d="M1008 294 V376" marker-end="url(#arr)"/><circle class="ix-anchor" cx="1008" cy="294" r="2.5"/></g>
+        <g class="ix-edge" data-from="c3" data-to="c4"><path class="f-glow" d="M1008 438 V468"/><path class="f-edge" d="M1008 438 V468"/><path class="f-flow" d="M1008 438 V468" marker-end="url(#arr)"/><circle class="ix-anchor" cx="1008" cy="438" r="2.5"/></g>
+
+        <!-- 节点 -->
+        <g class="ix-node" data-id="a1" data-lane="in" data-stage="s1"><rect class="ix-box" x="134" y="98" width="200" height="52" rx="10"/><text class="ix-n" x="234" y="116">汇报要点与素材</text><text class="ix-s" x="234" y="135">文档 · 纪要 · 口头要求</text></g>
+        <g class="ix-node" data-id="n0" data-lane="in" data-stage="s2" data-kind="note"><rect class="ix-box" x="382" y="98" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="116">缺项一次性问清</text><text class="ix-s" x="482" y="135">不反复追问</text></g>
+        <g class="ix-node" data-id="b1" data-lane="make" data-stage="s1"><rect class="ix-box" x="134" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="234" y="268">确认受众与主题</text><text class="ix-s" x="234" y="287">蓝白 / 紫金 · 页数</text></g>
+        <g class="ix-node" data-id="b2" data-lane="make" data-stage="s2" data-kind="auto"><rect class="ix-box" x="382" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="268">页级规划</text><text class="ix-s" x="482" y="287">拆页 · 匹配历史组件</text></g>
+        <g class="ix-node" data-id="c1" data-lane="out" data-stage="s2"><rect class="ix-box" x="382" y="418" width="200" height="52" rx="10"/><text class="ix-n" x="482" y="436">页面清单</text><text class="ix-s" x="482" y="455">每页一个结论</text></g>
+        <g class="ix-node" data-id="b4" data-lane="make" data-stage="s3"><rect class="ix-box" x="630" y="250" width="200" height="52" rx="10"/><text class="ix-n" x="730" y="268">写 slides 片段</text><text class="ix-s" x="730" y="287">只换文案与数据</text></g>
+        <g class="ix-node" data-id="c2" data-lane="out" data-stage="s3"><rect class="ix-box" x="630" y="418" width="200" height="52" rx="10"/><text class="ix-n" x="730" y="436">slides.html</text><text class="ix-s" x="730" y="455">纯 section 片段</text></g>
+        <g class="ix-node" data-id="b5" data-lane="make" data-stage="s4" data-kind="auto"><rect class="ix-box" x="908" y="238" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="256">build_deck.py</text><text class="ix-s" x="1008" y="275">注入外壳 · 基础校验</text></g>
+        <g class="ix-node" data-id="c3" data-lane="out" data-stage="s4" data-kind="store"><rect class="ix-box" x="908" y="382" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="400">单文件 HTML</text><text class="ix-s" x="1008" y="419">双击即可放映</text></g>
+        <g class="ix-node" data-id="c4" data-lane="out" data-stage="s4" data-kind="auto"><rect class="ix-box" x="908" y="474" width="200" height="52" rx="10"/><text class="ix-n" x="1008" y="492">自检结果</text><text class="ix-s" x="1008" y="511">溢出 · 交互 · 双主题</text></g>
+      </svg>
+    </div>
+  </div>
+</section>

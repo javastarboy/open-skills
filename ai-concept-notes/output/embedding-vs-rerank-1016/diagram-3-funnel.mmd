@@ -1,0 +1,14 @@
+flowchart TB
+    subgraph L1["第 1 层 · 召回 —— Embedding 相似度（双塔）"]
+        direction LR
+        A1["百万级语料"] --> A2["余弦相似度<br/>毫秒级"] --> A3["top 100<br/>追求 Recall：别漏"]
+    end
+    subgraph L2["第 2 层 · 精排 —— Rerank 相似度（交叉编码器）"]
+        direction LR
+        B1["100 条候选"] --> B2["逐词对照打分<br/>百毫秒级"] --> B3["top 3~5<br/>追求 Precision：排对"]
+    end
+    subgraph L3["第 3 层 · 生成"]
+        direction LR
+        C1["top 3~5 进上下文"] --> C2["大模型作答"]
+    end
+    L1 --> L2 --> L3

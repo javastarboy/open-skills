@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>公众号次图 383x383 - Embedding 和 Rerank 差在哪</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { background:#8a8f98; }
+  body { display:flex; align-items:flex-start; justify-content:flex-start; }
+  .canvas {
+    position:relative; width:383px; height:383px;
+    overflow:hidden; font-family:"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .deco { position:absolute; inset:0; }
+  .glow {
+    position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(129,140,248,0.45) 0%, rgba(129,140,248,0) 70%); left:50%; top:50%; transform:translate(-50%,-50%);
+  }
+  .grid {
+    position:absolute; inset:0; opacity:.14;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+    background-size:30px 30px;
+  }
+  .band { position:absolute; inset:0; background:linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4338ca 100%); }
+  .wrap {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center;
+    padding:44px 30px; gap:0;
+  }
+  .tag {
+    position:absolute; top:26px; left:50%; transform:translateX(-50%);
+    background:rgba(255,255,255,0.14); color:#e0e7ff;
+    padding:6px 14px; border-radius:999px;
+    font-size:12px; font-weight:600; letter-spacing:.06em; white-space:nowrap;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .rule { width:38px; height:3px; background:rgba(165,180,252,0.55); border-radius:2px; margin-bottom:18px; }
+  .title {
+    font-size:26px; font-weight:800; color:#ffffff;
+    line-height:1.32; text-shadow:0 2px 16px rgba(0,0,0,.22);
+    word-break:break-word; max-width:100%;
+  }
+  .subtitle {
+    margin-top:12px; font-size:14px; font-weight:500;
+    color:rgba(255,255,255,0.72); line-height:1.5; max-width:100%;
+  }
+  .footer {
+    position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+    font-size:12px; color:rgba(255,255,255,0.45); letter-spacing:.05em; white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="band"></div>
+
+    <div class="deco" style="width:383px;height:383px">
+      <div class="glow"></div>
+      <div class="grid"></div>
+    </div>
+    <div class="tag">AI 基础常识</div>
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="title">Embedding 和 Rerank 差在哪</div>
+      <div class="subtitle">两种相似度：一个管召回，一个管排序</div>
+    </div>
+    <div class="footer">2026-10-16</div>
+  </div>
+</body>
+</html>

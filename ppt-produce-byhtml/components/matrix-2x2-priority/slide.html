@@ -1,0 +1,44 @@
+<!-- 组件：2×2 优先级矩阵（matrix-2x2-priority）
+     适用：按两个维度给事项/任务/能力做优先级分类与推进节奏评估（四象限，左上象限星标高亮）
+     关键词：矩阵、矩阵图、四象限、优先级、优先级评估、价值难度、任务排序、推进策略、选型矩阵
+     要点：matrix-wrap 内 4 个 .mx-q 按 左上/右上/左下/右下 顺序书写；星标象限只放第 1 个（mx-q--star）；每象限 ≤ 3 条。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="版式选型矩阵" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">版式<span class="hl">选型矩阵</span>：按讲解效果与制作成本取舍</h2>
+    <p class="s-sub">先用低成本版式讲清结构，再把精力放在少数重点页</p>
+  </header>
+  <div class="s-body">
+    <div class="matrix-wrap">
+      <div class="mx-axis-y"><span>讲解效果 ▲</span></div>
+      <div class="matrix">
+        <div class="mx-q mx-q--star">
+          <div class="mx-k">高效果 · 低成本</div>
+          <h4>优先使用</h4>
+          <ul><li>卡片网格</li><li>指标表格</li><li>对比页</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">高效果 · 高成本</div>
+          <h4>重点页</h4>
+          <ul><li>泳道流程图</li><li>分层架构图</li><li>关系图</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">低效果 · 低成本</div>
+          <h4>简单页</h4>
+          <ul><li>结论横幅</li><li>进度条</li><li>纵向时间轴</li></ul>
+        </div>
+        <div class="mx-q">
+          <div class="mx-k">低效果 · 高成本</div>
+          <h4>避免使用</h4>
+          <ul><li>自绘插画</li><li>复杂三维图</li><li>大量动效</li></ul>
+        </div>
+      </div>
+      <div class="mx-axis-x">制作成本 ▶</div>
+    </div>
+    <div class="banner">
+      <span class="b-tag">推进策略</span>
+      <span>一份 10 页的汇报里，重点页控制在<span class="hl">2–3 页</span>，其余用低成本版式把结构讲清。</span>
+    </div>
+  </div>
+</section>

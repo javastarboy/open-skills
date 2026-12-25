@@ -1,0 +1,25 @@
+{
+  "slug": "kpi-table",
+  "name": "KPI 指标 + 明细表",
+  "when": "先用 4 个关键指标定调、再用明细表展开差距或现状（现状评估、目标完成情况、指标对标、规格约束）",
+  "keywords": [
+    "KPI",
+    "指标卡",
+    "数据表",
+    "表格",
+    "现状评估",
+    "指标对比",
+    "达标情况",
+    "基线评估",
+    "规格",
+    "约束"
+  ],
+  "note": "上方 grid.cols-4，其中 1 个 kpi--hl；下方 tbl-wrap.fill 让表格撑满剩余高度；表格 6 行×3 列，数值列可加 class=num。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 技能规格与约束",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/kpi-table/slide.html",
+    "preview": "components/kpi-table/preview.html"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "matrix-2x2-priority",
+  "name": "2×2 优先级矩阵",
+  "when": "按两个维度给事项/任务/能力做优先级分类与推进节奏评估（四象限，左上象限星标高亮）",
+  "keywords": [
+    "矩阵",
+    "矩阵图",
+    "四象限",
+    "优先级",
+    "优先级评估",
+    "价值难度",
+    "任务排序",
+    "推进策略",
+    "选型矩阵"
+  ],
+  "note": "matrix-wrap 内 4 个 .mx-q 按 左上/右上/左下/右下 顺序书写；星标象限只放第 1 个（mx-q--star）；每象限 ≤ 3 条。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 版式选型矩阵",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/matrix-2x2-priority/slide.html",
+    "preview": "components/matrix-2x2-priority/preview.html"
+  }
+}

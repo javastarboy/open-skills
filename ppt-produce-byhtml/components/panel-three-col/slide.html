@@ -1,0 +1,62 @@
+<!-- 组件：三栏面板页（panel-three-col）
+     适用：把一组并列清单分成三栏（输入/处理/输出、来源/能力/成果），每栏带渐变标题条与图标条目，栏间用流动箭头
+     关键词：面板、三栏、分栏、图标条目、清单、输入输出、能力清单、一览
+     要点：row.fill 内 3 个 .panel（两侧 flex:0 0 270px，中间 grow），栏间放 .flow-conn 流动箭头；.panel-body.center 垂直居中；.chips--row 放不下时自动换行。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="内置组件一览" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库</div>
+    <h2 class="s-title">内置组件<span class="hl">一览</span>：从输入到交付</h2>
+    <p class="s-sub">输入什么材料、调用哪些组件、最后交付什么，三栏一目了然</p>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="panel" style="flex:0 0 270px">
+        <div class="panel-head">输入<span class="ph-note">4 类</span></div>
+        <div class="panel-body">
+          <div class="chips">
+            <div class="chip"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span><b>汇报要点</b></div>
+            <div class="chip"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg></span><b>会议纪要</b></div>
+            <div class="chip"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>数据与指标</b></div>
+            <div class="chip"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.3 4.5 2.2 4.5 5.4"/></svg></span><b>口头要求</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="panel grow">
+        <div class="panel-head"><span class="n-circle">1</span>组件库<span class="ph-note">8 类</span></div>
+        <div class="panel-body center">
+          <div class="chips chips--row">
+            <div class="chip"><span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><b>卡片网格</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>指标表格</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5M16 12h5M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/></svg></span><b>流程图</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>架构图</b></div>
+          </div>
+          <div class="chips chips--row">
+            <div class="chip"><span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><b>矩阵图</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></span><b>对比页</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></svg></span><b>时间轴</b></div>
+            <div class="chip"><span class="c-icon c-icon--solid c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span><b>泳道流程</b></div>
+          </div>
+          <div class="card card--teal">
+            <h3><span class="n-circle n-circle--teal">2</span>只组合，不自造</h3>
+            <p>组件的尺寸、字号与配色都在外壳里，页面只决定用哪一个、放在哪。</p>
+            <div class="c-top"><span class="tag tag--teal">内置</span><span>组件层</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <div class="panel" style="flex:0 0 270px">
+        <div class="panel-head">交付<span class="ph-note">4 项</span></div>
+        <div class="panel-body">
+          <div class="chips">
+            <div class="chip"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></svg></span><b>单文件 HTML</b></div>
+            <div class="chip"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4l13 8-13 8z"/></svg></span><b>全屏播放</b></div>
+            <div class="chip"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></span><b>打印 PDF</b></div>
+            <div class="chip"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><b>历史组件</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

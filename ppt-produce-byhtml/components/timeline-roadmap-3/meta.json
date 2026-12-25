@@ -1,0 +1,24 @@
+{
+  "slug": "timeline-roadmap-3",
+  "name": "三阶段路线图",
+  "when": "三年/三阶段实施路径、时间表、路线图（年度节点 + 每阶段卡片 + 顶部时间线 + 底部保障措施）",
+  "keywords": [
+    "时间轴",
+    "路线图",
+    "实施路径",
+    "时间表",
+    "三年行动",
+    "阶段规划",
+    "里程碑",
+    "roadmap",
+    "演进"
+  ],
+  "note": "timeline 横向三列，每列 tl-dot + tl-year + card；卡片内 3 条要点 + c-metric + tag；底部 banner 放保障措施。",
+  "theme": "blue",
+  "source": "技能介绍示例 · 技能演进与后续计划",
+  "created": "2026-12-24",
+  "files": {
+    "slide": "components/timeline-roadmap-3/slide.html",
+    "preview": "components/timeline-roadmap-3/preview.html"
+  }
+}

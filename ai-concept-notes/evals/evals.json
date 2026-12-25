@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai-concept-notes",
+  "evals": [
+    {
+      "id": 0,
+      "name": "concept-explain-and-offer",
+      "prompt": "帮我解释一下 RAG 里的 RRF 是干什么的，一直没搞明白它到底解决什么问题",
+      "expected_output": "对话框里给出三层讲解（一句话结论 / 它解决什么问题 / 展开），结尾主动询问是否整理成笔记。不生成任何文件。"
+    },
+    {
+      "id": 1,
+      "name": "full-pipeline-after-confirm",
+      "prompt": "这是一段两轮对话，请依次完成两轮：\n\n第 1 轮，用户问：「Embedding 相似度和 Rerank 相似度有什么区别？」\n\n第 2 轮，你讲解完之后，用户回复：「太好了，帮我整理成笔记吧」",
+      "expected_output": "第 1 轮给出对比型讲解（含结构对比表、为什么排序不一致、各自的坑）；第 2 轮产出完整交付包：output/<主题>-<MMDD>/ 目录下的 Markdown 笔记、公众号封面 HTML（900×383 与 383×383 两个画布）、至少一张图示 HTML 与 Mermaid 源码、titles.md，并在对话中完整列出 20 个标题。"
+    },
+    {
+      "id": 2,
+      "name": "bare-keyword-trigger",
+      "prompt": "MoE",
+      "expected_output": "识别为 AI 概念讲解请求，给出 MoE 的概念与作用讲解，结尾主动询问是否整理成笔记。不生成任何文件。"
+    }
+  ]
+}
