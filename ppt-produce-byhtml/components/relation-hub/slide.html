@@ -1,16 +1,15 @@
 <!-- 组件：中心辐射关系图（relation-hub）
      适用：以一个核心对象为中心，展示它与周边要素的输入输出关系（中心→外围或外围→中心）
      关键词：关系图、中心辐射、辐射图、核心能力、生态、输入输出、枢纽
-     要点：viewBox 0 0 1168 548；中心节点 dg-node--pri（474,236,220×76）；外围节点 230×72，位置 左上(30,90) 左下(30,386) 上(474,40) 下(474,444) 右上(908,90) 右下(908,386)；连线用三次贝塞尔，终点留 4–6px 给箭头；关键链路可加 f-packet 光点。
+     要点：viewBox 0 0 1168 548；中心节点 dg-node--pri（474,236,220×76）；外围节点 230×72，位置 左上(30,90) 左下(30,386) 上(474,40) 下(474,444) 右上(908,90) 右下(908,386)；连线用三次贝塞尔，终点留 4–6px 给箭头；每条连线配 1 个 f-packet 光点（path 与对应 f-flow 一致）。
      用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
 <section class="slide" data-title="组件关系图" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 输入、组件与外壳的关系图</div>
     <h2 class="s-title">所有组件都围绕<span class="hl">运行时外壳</span>组装</h2>
-    <p class="s-sub">输入与组件从四周汇入外壳，成品与自检从外壳流出</p>
   </header>
   <div class="s-body">
-    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点标记关键链路</span></div>
+    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点沿连线流动</span></div>
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="组件关系图">
       <!-- 连线：先画线，后画节点 -->
       <path class="f-edge" d="M260 126 C 380 126, 400 274, 474 274"/>
@@ -26,9 +25,13 @@
       <path class="f-edge" d="M694 274 C 768 274, 788 422, 908 422"/>
       <path class="f-flow" d="M694 274 C 768 274, 788 422, 908 422" marker-end="url(#arr)"/>
 
-      <!-- 关键链路光点 -->
+      <!-- 光点：每条连线 1 个，path 与对应 f-flow 一致 -->
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 126 C 380 126, 400 274, 474 274"/></circle>
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 126, 908 126"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 422 C 380 422, 400 274, 474 274"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 112 V236"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 312 V444"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 422, 908 422"/></circle>
 
       <!-- 外围节点 -->
       <g class="dg-node dg-node--tint"><rect x="30" y="90" width="230" height="72" rx="12"/><text class="n-title" x="145" y="116" text-anchor="middle" dominant-baseline="central">输入材料</text><text class="n-sub" x="145" y="140" text-anchor="middle" dominant-baseline="central">要点 · 纪要 · 数据</text></g>

@@ -27,6 +27,23 @@ def fail(msg):
     sys.exit(1)
 
 
+def title_period_warnings(fragment):
+    """标题句末不加句号：返回「第 N 页标题以句号结尾」的告警列表。"""
+    warns = []
+    pattern = re.compile(r'<h2\b[^>]*class="[^"]*\bs-title\b[^"]*"[^>]*>(.*?)</h2>', re.IGNORECASE | re.DOTALL)
+    for m in pattern.finditer(fragment):
+        text = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if not text.endswith("。"):
+            continue
+        page = 0
+        for tag in SECTION_RE.findall(fragment[: m.start()]):
+            cm = CLASS_RE.search(tag)
+            if cm and "slide" in cm.group(1).split():
+                page += 1
+        warns.append(f"第 {page} 页标题以句号「。」结尾：标题句末不加句号，请删掉")
+    return warns
+
+
 def analyze_sections(fragment):
     """返回 [(page_no, attrs_html)]，并做基础结构校验。"""
     opens = SECTION_RE.findall(fragment)
@@ -77,6 +94,7 @@ def main():
     for page, tag in slides:
         if not TITLE_RE.search(tag):
             problems.append(f"第 {page} 页 <section> 缺少 data-title（目录与缩略图需要它）")
+    problems.extend(title_period_warnings(fragment))
     id_hits = len(ID_RE.findall(fragment))
     if id_hits:
         problems.append(f"页面片段里出现 {id_hits} 处 id=\"...\"：缩略图会克隆整页 DOM，id 会重复；请改用 class")

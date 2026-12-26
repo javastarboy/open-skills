@@ -53,9 +53,8 @@
 
 <section class="slide" data-title="技能把 PPT 制作收敛为三件事" data-chapter="01 技能定位">
   <header class="s-head">
-    <div class="s-kicker">01 技能定位</div>
+    <div class="s-kicker">01 技能定位 · 外壳、片段与一键构建的分工</div>
     <h2 class="s-title">技能把 PPT 制作收敛为<span class="hl">三件事</span></h2>
-    <p class="s-sub">外壳固定、内容片段、一键构建，三者各管一段</p>
   </header>
   <div class="s-body">
     <div class="grid cols-3 fill">
@@ -108,9 +107,8 @@
 
 <section class="slide" data-title="从自由生成到按技能生产" data-chapter="01 技能定位">
   <header class="s-head">
-    <div class="s-kicker">01 技能定位</div>
+    <div class="s-kicker">01 技能定位 · 同一份材料的两种做法对比</div>
     <h2 class="s-title">从<span class="hl">自由生成</span>到<span class="hl">按技能生产</span></h2>
-    <p class="s-sub">同一份材料，两种做法的差别</p>
   </header>
   <div class="s-body">
     <div class="compare">
@@ -156,9 +154,8 @@
 
 <section class="slide" data-title="四步完成一份可放映的 HTML PPT" data-chapter="02 制作流程">
   <header class="s-head">
-    <div class="s-kicker">02 制作流程</div>
+    <div class="s-kicker">02 制作流程 · 确认输入到构建自检的四步</div>
     <h2 class="s-title">四步完成一份<span class="hl">可放映</span>的 HTML PPT</h2>
-    <p class="s-sub">确认输入、页级规划、写页面片段、构建与自检</p>
   </header>
   <div class="s-body">
     <div class="flow-row fill">
@@ -215,9 +212,8 @@
 
 <section class="slide" data-title="一次生成：四阶段泳道流程" data-chapter="02 制作流程">
   <header class="s-head">
-    <div class="s-kicker">02 制作流程</div>
+    <div class="s-kicker">02 制作流程 · 制作流程四阶段与泳道交互</div>
     <h2 class="s-title">一次生成：四阶段<span class="hl">泳道流程</span></h2>
-    <p class="s-sub">点击任意节点、阶段或泳道，高亮与它相关的元素</p>
   </header>
   <div class="s-body">
     <div class="ix-flow">
@@ -285,9 +281,8 @@
 
 <section class="slide" data-title="技能分层架构：四层各司其职" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 成品、页面、组件与外壳四层</div>
     <h2 class="s-title">技能<span class="hl">分层架构</span>：四层各司其职</h2>
-    <p class="s-sub">页面层组织内容，组件层提供版式，外壳层固定画布与交互</p>
   </header>
   <div class="s-body">
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="技能分层架构图">
@@ -348,12 +343,11 @@
 
 <section class="slide" data-title="组件关系图" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 输入、组件与外壳的关系图</div>
     <h2 class="s-title">所有组件都围绕<span class="hl">运行时外壳</span>组装</h2>
-    <p class="s-sub">输入与组件从四周汇入外壳，成品与自检从外壳流出</p>
   </header>
   <div class="s-body">
-    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点标记关键链路</span></div>
+    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点沿连线流动</span></div>
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="组件关系图">
       <!-- 连线：先画线，后画节点 -->
       <path class="f-edge" d="M260 126 C 380 126, 400 274, 474 274"/>
@@ -369,9 +363,13 @@
       <path class="f-edge" d="M694 274 C 768 274, 788 422, 908 422"/>
       <path class="f-flow" d="M694 274 C 768 274, 788 422, 908 422" marker-end="url(#arr)"/>
 
-      <!-- 关键链路光点 -->
+      <!-- 光点：每条连线 1 个，path 与对应 f-flow 一致 -->
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 126 C 380 126, 400 274, 474 274"/></circle>
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 126, 908 126"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 422 C 380 422, 400 274, 474 274"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 112 V236"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 312 V444"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 422, 908 422"/></circle>
 
       <!-- 外围节点 -->
       <g class="dg-node dg-node--tint"><rect x="30" y="90" width="230" height="72" rx="12"/><text class="n-title" x="145" y="116" text-anchor="middle" dominant-baseline="central">输入材料</text><text class="n-sub" x="145" y="140" text-anchor="middle" dominant-baseline="central">要点 · 纪要 · 数据</text></g>
@@ -389,9 +387,8 @@
 
 <section class="slide" data-title="内置组件一览" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 输入、组件与交付的三栏对照</div>
     <h2 class="s-title">内置组件<span class="hl">一览</span>：从输入到交付</h2>
-    <p class="s-sub">输入什么材料、调用哪些组件、最后交付什么，三栏一目了然</p>
   </header>
   <div class="s-body">
     <div class="row fill">
@@ -447,9 +444,8 @@
 
 <section class="slide" data-title="版式选型矩阵" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 讲解效果与制作成本二维选型</div>
     <h2 class="s-title">版式<span class="hl">选型矩阵</span>：按讲解效果与制作成本取舍</h2>
-    <p class="s-sub">先用低成本版式讲清结构，再把精力放在少数重点页</p>
   </header>
   <div class="s-body">
     <div class="matrix-wrap">
@@ -487,9 +483,8 @@
 
 <section class="slide" data-title="辅助版式：进度条与纵向时间轴" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 比例与步骤的两种辅助版式</div>
     <h2 class="s-title">辅助版式：<span class="hl">进度条</span>与<span class="hl hl--gold">纵向时间轴</span></h2>
-    <p class="s-sub">左边给比例，右边给步骤，适合作为内容页的补充</p>
   </header>
   <div class="s-body">
     <div class="row fill">
@@ -528,14 +523,13 @@
 
 <section class="slide" data-title="技能规格与约束" data-chapter="04 交付与沉淀">
   <header class="s-head">
-    <div class="s-kicker">04 交付与沉淀</div>
+    <div class="s-kicker">04 交付与沉淀 · 画布、主题、组件与输出规格</div>
     <h2 class="s-title">技能<span class="hl">规格</span>与约束</h2>
-    <p class="s-sub">画布、内容区、主题、组件与输出都是固定值</p>
   </header>
   <div class="s-body">
     <div class="grid cols-4">
       <div class="kpi kpi--hl"><div class="kpi-num">1280<span class="u">×720</span></div><div class="kpi-lbl">固定画布</div><div class="kpi-note">16:9 传统 PPT 比例</div></div>
-      <div class="kpi"><div class="kpi-num">1168<span class="u">×548</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
+      <div class="kpi"><div class="kpi-num">1168<span class="u">×574</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
       <div class="kpi"><div class="kpi-num">2<span class="u">套</span></div><div class="kpi-lbl">配色主题</div><div class="kpi-note">蓝白 / 紫金</div></div>
       <div class="kpi"><div class="kpi-num">9<span class="u">个</span></div><div class="kpi-lbl">历史组件</div><div class="kpi-note">可复用的整页模板</div></div>
     </div>
@@ -546,7 +540,7 @@
         </thead>
         <tbody>
           <tr><td>画布尺寸</td><td>1280×720</td><td>缩略图、播放与打印都按这个比例</td></tr>
-          <tr><td>内容区</td><td>1168×548</td><td>高度固定，超出会在缩略图上标红并告警</td></tr>
+          <tr><td>内容区</td><td>1168×574</td><td>高度固定，超出会在缩略图上标红并告警</td></tr>
           <tr><td>页面结构</td><td>封面—目录—章节—内容—结束</td><td>目录按章节自动分组，可随机跳页</td></tr>
           <tr><td>页面样式</td><td>只用内置组件类</td><td>不写 style、id 与色值，颜色随主题切换</td></tr>
           <tr><td>图示动效</td><td>连线流动</td><td>节点静止，箭头头部固定大小</td></tr>
@@ -563,9 +557,8 @@
 
 <section class="slide" data-title="技能演进与后续计划" data-chapter="04 交付与沉淀">
   <header class="s-head">
-    <div class="s-kicker">04 交付与沉淀</div>
+    <div class="s-kicker">04 交付与沉淀 · 固定外壳、组件库到交互图示</div>
     <h2 class="s-title">技能<span class="hl">演进</span>与后续计划</h2>
-    <p class="s-sub">从固定外壳到组件库，再到可交互图示</p>
   </header>
   <div class="s-body">
     <div class="timeline">

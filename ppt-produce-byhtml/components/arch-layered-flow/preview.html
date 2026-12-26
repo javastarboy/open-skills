@@ -9,7 +9,8 @@
   占位符：DECK_TITLE / DECK_THEME / DECK_SLIDES
   结构约定：
     · 每页一个 section.slide，必须带 data-title；可选 data-chapter / data-toc="hide"
-    · 标准内容页内部：.s-head（90px）+ .s-body（548px，固定内容区）
+    · 标准内容页内部：.s-head（64px：kicker「章节 · 短主题」+ 标题，不写副标题行）+ .s-body（574px，固定内容区）
+    · 保留 .s-sub 说明行的页面（如目录页，或旧版页面）：.s-head 自动为 90px，.s-body 自动为 548px
     · 页面内不要使用 id 属性（缩略图会克隆整页 DOM）
 -->
 <style>
@@ -214,8 +215,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   opacity:.9;
 }
 
-/* 标题区（90px）+ 固定内容区（548px）：38+90+14+548+30 = 720 */
-.s-head{height:90px;flex:0 0 90px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
+/* 标题区 + 固定内容区：38 + 标题区 + 14 + 内容区 + 30 = 720
+   标准内容页（kicker + 标题）：标题区 64px + 内容区 574px
+   保留 .s-sub 说明行的页面（如目录页，或旧版页面）：标题区 90px + 内容区 548px */
+.s-head{height:64px;flex:0 0 64px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
 /* 标题区右上角的点阵装饰（参考图质感），不占布局 */
 .s-head::after{
   content:'';position:absolute;right:0;top:0;width:91px;height:52px;pointer-events:none;
@@ -238,8 +241,11 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 .s-title .hl--gold{background-image:linear-gradient(90deg,var(--deco-gold-deep),var(--deco-gold-2));}
 .s-title .hl--teal{background-image:linear-gradient(90deg,var(--deco-teal-deep),var(--deco-teal-2));}
+/* 可选说明行：只用于标题不是结论句的页面（如目录页）；标准内容页的主题写进 .s-kicker，不写本行 */
+.s-head:has(.s-sub){height:90px;flex-basis:90px;}
 .s-sub{height:20px;line-height:20px;margin-top:6px;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.s-body{height:548px;flex:0 0 548px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.s-body{height:574px;flex:0 0 574px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.slide:has(.s-head .s-sub) .s-body{height:548px;flex-basis:548px;}
 
 /* ==========================================================================
    4. 布局工具类与通用组件
@@ -879,9 +885,8 @@ body:not(.is-play) .play-hud{display:none;}
      用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
 <section class="slide" data-title="技能分层架构：四层各司其职" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 成品、页面、组件与外壳四层</div>
     <h2 class="s-title">技能<span class="hl">分层架构</span>：四层各司其职</h2>
-    <p class="s-sub">页面层组织内容，组件层提供版式，外壳层固定画布与交互</p>
   </header>
   <div class="s-body">
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="技能分层架构图">
@@ -1070,10 +1075,11 @@ body:not(.is-play) .play-hud{display:none;}
 
   /* ---------- 可交互泳道流程图：点击节点 / 阶段 / 泳道，高亮关联元素 ---------- */
   function ixClear(svg){
-    if(!svg.classList.contains('is-hl')) return false;
+    var had=svg.classList.contains('is-hl');
     svg.classList.remove('is-hl');
     svg.querySelectorAll('.hl,.is-seed').forEach(function(el){ el.classList.remove('hl','is-seed'); });
-    return true;
+    svg.__ixCur=null;   /* 复位选中记录：取消后再次点击同一元素可重新高亮；翻页、Esc、点空白都走这里 */
+    return had;
   }
   function ixClearAll(){
     var any=false;
@@ -1086,10 +1092,9 @@ body:not(.is-play) .play-hud{display:none;}
     var stages=[].slice.call(svg.querySelectorAll('.ix-stage'));
     var lanes=[].slice.call(svg.querySelectorAll('.ix-lane'));
     var cols=[].slice.call(svg.querySelectorAll('.ix-col'));
-    var cur=null;
     function pick(kind,key,seeds){
       var id=kind+':'+key;
-      if(cur===id){ ixClear(svg); return; }
+      if(svg.__ixCur===id){ ixClear(svg); return; }
       ixClear(svg);
       if(!seeds.length) return;
       var seed={}, set={};
@@ -1105,7 +1110,7 @@ body:not(.is-play) .play-hud{display:none;}
         lanes.forEach(function(x){ if(x.getAttribute('data-lane')===key) x.classList.add('hl'); });
       }
       svg.classList.add('is-hl');
-      cur=id;
+      svg.__ixCur=id;
     }
     function byStage(st){ return nodes.filter(function(n){ return n.getAttribute('data-stage')===st; }); }
     function byLane(ln){ return nodes.filter(function(n){ return n.getAttribute('data-lane')===ln; }); }
@@ -1118,6 +1123,14 @@ body:not(.is-play) .play-hud{display:none;}
       e.stopPropagation();
     });
   }
+
+  /* 点击泳道图以外的任何区域（含图示外框以外）：取消高亮。编辑态与播放态都生效，不拦截翻页与顶栏按钮 */
+  document.addEventListener('click',function(e){
+    if(!e.target||!e.target.closest) return;
+    if(e.target.closest('.ix-svg')) return;
+    if(e.target.closest('[data-act],[data-theme-set],.toc-mask,.play-hud,button,a')) return;
+    ixClearAll();
+  },false);
 
   /* ---------- 缩放布局：编辑态适配舞台，播放态铺满视口 ---------- */
   function layout(){
@@ -1158,7 +1171,7 @@ body:not(.is-play) .play-hud{display:none;}
       var bad=false, reasons=[];
       var body=s.querySelector('.s-body');
       if(body && (body.scrollHeight>body.clientHeight+2 || body.scrollWidth>body.clientWidth+2)){
-        bad=true; reasons.push('内容区溢出（可用 548px 高 / 1168px 宽）');
+        bad=true; reasons.push('内容区溢出（可用 '+body.clientHeight+'px 高 / '+body.clientWidth+'px 宽）');
       }
       if(body && !bad){
         var inner=body.querySelectorAll('*');

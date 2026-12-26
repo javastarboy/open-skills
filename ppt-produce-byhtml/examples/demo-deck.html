@@ -9,7 +9,8 @@
   占位符：DECK_TITLE / DECK_THEME / DECK_SLIDES
   结构约定：
     · 每页一个 section.slide，必须带 data-title；可选 data-chapter / data-toc="hide"
-    · 标准内容页内部：.s-head（90px）+ .s-body（548px，固定内容区）
+    · 标准内容页内部：.s-head（64px：kicker「章节 · 短主题」+ 标题，不写副标题行）+ .s-body（574px，固定内容区）
+    · 保留 .s-sub 说明行的页面（如目录页，或旧版页面）：.s-head 自动为 90px，.s-body 自动为 548px
     · 页面内不要使用 id 属性（缩略图会克隆整页 DOM）
 -->
 <style>
@@ -214,8 +215,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   opacity:.9;
 }
 
-/* 标题区（90px）+ 固定内容区（548px）：38+90+14+548+30 = 720 */
-.s-head{height:90px;flex:0 0 90px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
+/* 标题区 + 固定内容区：38 + 标题区 + 14 + 内容区 + 30 = 720
+   标准内容页（kicker + 标题）：标题区 64px + 内容区 574px
+   保留 .s-sub 说明行的页面（如目录页，或旧版页面）：标题区 90px + 内容区 548px */
+.s-head{height:64px;flex:0 0 64px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
 /* 标题区右上角的点阵装饰（参考图质感），不占布局 */
 .s-head::after{
   content:'';position:absolute;right:0;top:0;width:91px;height:52px;pointer-events:none;
@@ -238,8 +241,11 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 .s-title .hl--gold{background-image:linear-gradient(90deg,var(--deco-gold-deep),var(--deco-gold-2));}
 .s-title .hl--teal{background-image:linear-gradient(90deg,var(--deco-teal-deep),var(--deco-teal-2));}
+/* 可选说明行：只用于标题不是结论句的页面（如目录页）；标准内容页的主题写进 .s-kicker，不写本行 */
+.s-head:has(.s-sub){height:90px;flex-basis:90px;}
 .s-sub{height:20px;line-height:20px;margin-top:6px;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.s-body{height:548px;flex:0 0 548px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.s-body{height:574px;flex:0 0 574px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.slide:has(.s-head .s-sub) .s-body{height:548px;flex-basis:548px;}
 
 /* ==========================================================================
    4. 布局工具类与通用组件
@@ -927,9 +933,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="技能把 PPT 制作收敛为三件事" data-chapter="01 技能定位">
   <header class="s-head">
-    <div class="s-kicker">01 技能定位</div>
+    <div class="s-kicker">01 技能定位 · 外壳、片段与一键构建的分工</div>
     <h2 class="s-title">技能把 PPT 制作收敛为<span class="hl">三件事</span></h2>
-    <p class="s-sub">外壳固定、内容片段、一键构建，三者各管一段</p>
   </header>
   <div class="s-body">
     <div class="grid cols-3 fill">
@@ -982,9 +987,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="从自由生成到按技能生产" data-chapter="01 技能定位">
   <header class="s-head">
-    <div class="s-kicker">01 技能定位</div>
+    <div class="s-kicker">01 技能定位 · 同一份材料的两种做法对比</div>
     <h2 class="s-title">从<span class="hl">自由生成</span>到<span class="hl">按技能生产</span></h2>
-    <p class="s-sub">同一份材料，两种做法的差别</p>
   </header>
   <div class="s-body">
     <div class="compare">
@@ -1030,9 +1034,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="四步完成一份可放映的 HTML PPT" data-chapter="02 制作流程">
   <header class="s-head">
-    <div class="s-kicker">02 制作流程</div>
+    <div class="s-kicker">02 制作流程 · 确认输入到构建自检的四步</div>
     <h2 class="s-title">四步完成一份<span class="hl">可放映</span>的 HTML PPT</h2>
-    <p class="s-sub">确认输入、页级规划、写页面片段、构建与自检</p>
   </header>
   <div class="s-body">
     <div class="flow-row fill">
@@ -1089,9 +1092,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="一次生成：四阶段泳道流程" data-chapter="02 制作流程">
   <header class="s-head">
-    <div class="s-kicker">02 制作流程</div>
+    <div class="s-kicker">02 制作流程 · 制作流程四阶段与泳道交互</div>
     <h2 class="s-title">一次生成：四阶段<span class="hl">泳道流程</span></h2>
-    <p class="s-sub">点击任意节点、阶段或泳道，高亮与它相关的元素</p>
   </header>
   <div class="s-body">
     <div class="ix-flow">
@@ -1159,9 +1161,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="技能分层架构：四层各司其职" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 成品、页面、组件与外壳四层</div>
     <h2 class="s-title">技能<span class="hl">分层架构</span>：四层各司其职</h2>
-    <p class="s-sub">页面层组织内容，组件层提供版式，外壳层固定画布与交互</p>
   </header>
   <div class="s-body">
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="技能分层架构图">
@@ -1222,12 +1223,11 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="组件关系图" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 输入、组件与外壳的关系图</div>
     <h2 class="s-title">所有组件都围绕<span class="hl">运行时外壳</span>组装</h2>
-    <p class="s-sub">输入与组件从四周汇入外壳，成品与自检从外壳流出</p>
   </header>
   <div class="s-body">
-    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点标记关键链路</span></div>
+    <div class="legend"><span><i></i>连线方向即构建与交付流向</span><span><i class="pri"></i>光点沿连线流动</span></div>
     <svg class="dg flow-svg" viewBox="0 0 1168 548" role="img" aria-label="组件关系图">
       <!-- 连线：先画线，后画节点 -->
       <path class="f-edge" d="M260 126 C 380 126, 400 274, 474 274"/>
@@ -1243,9 +1243,13 @@ body:not(.is-play) .play-hud{display:none;}
       <path class="f-edge" d="M694 274 C 768 274, 788 422, 908 422"/>
       <path class="f-flow" d="M694 274 C 768 274, 788 422, 908 422" marker-end="url(#arr)"/>
 
-      <!-- 关键链路光点 -->
+      <!-- 光点：每条连线 1 个，path 与对应 f-flow 一致 -->
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 126 C 380 126, 400 274, 474 274"/></circle>
       <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 126, 908 126"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 422 C 380 422, 400 274, 474 274"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 112 V236"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M584 312 V444"/></circle>
+      <circle class="f-packet" r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="M694 274 C 768 274, 788 422, 908 422"/></circle>
 
       <!-- 外围节点 -->
       <g class="dg-node dg-node--tint"><rect x="30" y="90" width="230" height="72" rx="12"/><text class="n-title" x="145" y="116" text-anchor="middle" dominant-baseline="central">输入材料</text><text class="n-sub" x="145" y="140" text-anchor="middle" dominant-baseline="central">要点 · 纪要 · 数据</text></g>
@@ -1263,9 +1267,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="内置组件一览" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 输入、组件与交付的三栏对照</div>
     <h2 class="s-title">内置组件<span class="hl">一览</span>：从输入到交付</h2>
-    <p class="s-sub">输入什么材料、调用哪些组件、最后交付什么，三栏一目了然</p>
   </header>
   <div class="s-body">
     <div class="row fill">
@@ -1321,9 +1324,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="版式选型矩阵" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 讲解效果与制作成本二维选型</div>
     <h2 class="s-title">版式<span class="hl">选型矩阵</span>：按讲解效果与制作成本取舍</h2>
-    <p class="s-sub">先用低成本版式讲清结构，再把精力放在少数重点页</p>
   </header>
   <div class="s-body">
     <div class="matrix-wrap">
@@ -1361,9 +1363,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="辅助版式：进度条与纵向时间轴" data-chapter="03 组件库">
   <header class="s-head">
-    <div class="s-kicker">03 组件库</div>
+    <div class="s-kicker">03 组件库 · 比例与步骤的两种辅助版式</div>
     <h2 class="s-title">辅助版式：<span class="hl">进度条</span>与<span class="hl hl--gold">纵向时间轴</span></h2>
-    <p class="s-sub">左边给比例，右边给步骤，适合作为内容页的补充</p>
   </header>
   <div class="s-body">
     <div class="row fill">
@@ -1402,14 +1403,13 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="技能规格与约束" data-chapter="04 交付与沉淀">
   <header class="s-head">
-    <div class="s-kicker">04 交付与沉淀</div>
+    <div class="s-kicker">04 交付与沉淀 · 画布、主题、组件与输出规格</div>
     <h2 class="s-title">技能<span class="hl">规格</span>与约束</h2>
-    <p class="s-sub">画布、内容区、主题、组件与输出都是固定值</p>
   </header>
   <div class="s-body">
     <div class="grid cols-4">
       <div class="kpi kpi--hl"><div class="kpi-num">1280<span class="u">×720</span></div><div class="kpi-lbl">固定画布</div><div class="kpi-note">16:9 传统 PPT 比例</div></div>
-      <div class="kpi"><div class="kpi-num">1168<span class="u">×548</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
+      <div class="kpi"><div class="kpi-num">1168<span class="u">×574</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
       <div class="kpi"><div class="kpi-num">2<span class="u">套</span></div><div class="kpi-lbl">配色主题</div><div class="kpi-note">蓝白 / 紫金</div></div>
       <div class="kpi"><div class="kpi-num">9<span class="u">个</span></div><div class="kpi-lbl">历史组件</div><div class="kpi-note">可复用的整页模板</div></div>
     </div>
@@ -1420,7 +1420,7 @@ body:not(.is-play) .play-hud{display:none;}
         </thead>
         <tbody>
           <tr><td>画布尺寸</td><td>1280×720</td><td>缩略图、播放与打印都按这个比例</td></tr>
-          <tr><td>内容区</td><td>1168×548</td><td>高度固定，超出会在缩略图上标红并告警</td></tr>
+          <tr><td>内容区</td><td>1168×574</td><td>高度固定，超出会在缩略图上标红并告警</td></tr>
           <tr><td>页面结构</td><td>封面—目录—章节—内容—结束</td><td>目录按章节自动分组，可随机跳页</td></tr>
           <tr><td>页面样式</td><td>只用内置组件类</td><td>不写 style、id 与色值，颜色随主题切换</td></tr>
           <tr><td>图示动效</td><td>连线流动</td><td>节点静止，箭头头部固定大小</td></tr>
@@ -1437,9 +1437,8 @@ body:not(.is-play) .play-hud{display:none;}
 
 <section class="slide" data-title="技能演进与后续计划" data-chapter="04 交付与沉淀">
   <header class="s-head">
-    <div class="s-kicker">04 交付与沉淀</div>
+    <div class="s-kicker">04 交付与沉淀 · 固定外壳、组件库到交互图示</div>
     <h2 class="s-title">技能<span class="hl">演进</span>与后续计划</h2>
-    <p class="s-sub">从固定外壳到组件库，再到可交互图示</p>
   </header>
   <div class="s-body">
     <div class="timeline">
@@ -1633,10 +1632,11 @@ body:not(.is-play) .play-hud{display:none;}
 
   /* ---------- 可交互泳道流程图：点击节点 / 阶段 / 泳道，高亮关联元素 ---------- */
   function ixClear(svg){
-    if(!svg.classList.contains('is-hl')) return false;
+    var had=svg.classList.contains('is-hl');
     svg.classList.remove('is-hl');
     svg.querySelectorAll('.hl,.is-seed').forEach(function(el){ el.classList.remove('hl','is-seed'); });
-    return true;
+    svg.__ixCur=null;   /* 复位选中记录：取消后再次点击同一元素可重新高亮；翻页、Esc、点空白都走这里 */
+    return had;
   }
   function ixClearAll(){
     var any=false;
@@ -1649,10 +1649,9 @@ body:not(.is-play) .play-hud{display:none;}
     var stages=[].slice.call(svg.querySelectorAll('.ix-stage'));
     var lanes=[].slice.call(svg.querySelectorAll('.ix-lane'));
     var cols=[].slice.call(svg.querySelectorAll('.ix-col'));
-    var cur=null;
     function pick(kind,key,seeds){
       var id=kind+':'+key;
-      if(cur===id){ ixClear(svg); return; }
+      if(svg.__ixCur===id){ ixClear(svg); return; }
       ixClear(svg);
       if(!seeds.length) return;
       var seed={}, set={};
@@ -1668,7 +1667,7 @@ body:not(.is-play) .play-hud{display:none;}
         lanes.forEach(function(x){ if(x.getAttribute('data-lane')===key) x.classList.add('hl'); });
       }
       svg.classList.add('is-hl');
-      cur=id;
+      svg.__ixCur=id;
     }
     function byStage(st){ return nodes.filter(function(n){ return n.getAttribute('data-stage')===st; }); }
     function byLane(ln){ return nodes.filter(function(n){ return n.getAttribute('data-lane')===ln; }); }
@@ -1681,6 +1680,14 @@ body:not(.is-play) .play-hud{display:none;}
       e.stopPropagation();
     });
   }
+
+  /* 点击泳道图以外的任何区域（含图示外框以外）：取消高亮。编辑态与播放态都生效，不拦截翻页与顶栏按钮 */
+  document.addEventListener('click',function(e){
+    if(!e.target||!e.target.closest) return;
+    if(e.target.closest('.ix-svg')) return;
+    if(e.target.closest('[data-act],[data-theme-set],.toc-mask,.play-hud,button,a')) return;
+    ixClearAll();
+  },false);
 
   /* ---------- 缩放布局：编辑态适配舞台，播放态铺满视口 ---------- */
   function layout(){
@@ -1721,7 +1728,7 @@ body:not(.is-play) .play-hud{display:none;}
       var bad=false, reasons=[];
       var body=s.querySelector('.s-body');
       if(body && (body.scrollHeight>body.clientHeight+2 || body.scrollWidth>body.clientWidth+2)){
-        bad=true; reasons.push('内容区溢出（可用 548px 高 / 1168px 宽）');
+        bad=true; reasons.push('内容区溢出（可用 '+body.clientHeight+'px 高 / '+body.clientWidth+'px 宽）');
       }
       if(body && !bad){
         var inner=body.querySelectorAll('*');

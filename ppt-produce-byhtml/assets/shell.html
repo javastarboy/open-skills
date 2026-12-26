@@ -9,7 +9,8 @@
   占位符：DECK_TITLE / DECK_THEME / DECK_SLIDES
   结构约定：
     · 每页一个 section.slide，必须带 data-title；可选 data-chapter / data-toc="hide"
-    · 标准内容页内部：.s-head（90px）+ .s-body（548px，固定内容区）
+    · 标准内容页内部：.s-head（64px：kicker「章节 · 短主题」+ 标题，不写副标题行）+ .s-body（574px，固定内容区）
+    · 保留 .s-sub 说明行的页面（如目录页，或旧版页面）：.s-head 自动为 90px，.s-body 自动为 548px
     · 页面内不要使用 id 属性（缩略图会克隆整页 DOM）
 -->
 <style>
@@ -214,8 +215,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   opacity:.9;
 }
 
-/* 标题区（90px）+ 固定内容区（548px）：38+90+14+548+30 = 720 */
-.s-head{height:90px;flex:0 0 90px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
+/* 标题区 + 固定内容区：38 + 标题区 + 14 + 内容区 + 30 = 720
+   标准内容页（kicker + 标题）：标题区 64px + 内容区 574px
+   保留 .s-sub 说明行的页面（如目录页，或旧版页面）：标题区 90px + 内容区 548px */
+.s-head{height:64px;flex:0 0 64px;margin-bottom:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:2;}
 /* 标题区右上角的点阵装饰（参考图质感），不占布局 */
 .s-head::after{
   content:'';position:absolute;right:0;top:0;width:91px;height:52px;pointer-events:none;
@@ -238,8 +241,11 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 .s-title .hl--gold{background-image:linear-gradient(90deg,var(--deco-gold-deep),var(--deco-gold-2));}
 .s-title .hl--teal{background-image:linear-gradient(90deg,var(--deco-teal-deep),var(--deco-teal-2));}
+/* 可选说明行：只用于标题不是结论句的页面（如目录页）；标准内容页的主题写进 .s-kicker，不写本行 */
+.s-head:has(.s-sub){height:90px;flex-basis:90px;}
 .s-sub{height:20px;line-height:20px;margin-top:6px;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.s-body{height:548px;flex:0 0 548px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.s-body{height:574px;flex:0 0 574px;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative;z-index:2;}
+.slide:has(.s-head .s-sub) .s-body{height:548px;flex-basis:548px;}
 
 /* ==========================================================================
    4. 布局工具类与通用组件
@@ -1100,7 +1106,7 @@ body:not(.is-play) .play-hud{display:none;}
       var bad=false, reasons=[];
       var body=s.querySelector('.s-body');
       if(body && (body.scrollHeight>body.clientHeight+2 || body.scrollWidth>body.clientWidth+2)){
-        bad=true; reasons.push('内容区溢出（可用 548px 高 / 1168px 宽）');
+        bad=true; reasons.push('内容区溢出（可用 '+body.clientHeight+'px 高 / '+body.clientWidth+'px 宽）');
       }
       if(body && !bad){
         var inner=body.querySelectorAll('*');
