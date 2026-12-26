@@ -1004,10 +1004,11 @@ body:not(.is-play) .play-hud{display:none;}
 
   /* ---------- 可交互泳道流程图：点击节点 / 阶段 / 泳道，高亮关联元素 ---------- */
   function ixClear(svg){
-    if(!svg.classList.contains('is-hl')) return false;
+    var had=svg.classList.contains('is-hl');
     svg.classList.remove('is-hl');
     svg.querySelectorAll('.hl,.is-seed').forEach(function(el){ el.classList.remove('hl','is-seed'); });
-    return true;
+    svg.__ixCur=null;   /* 复位选中记录：取消后再次点击同一元素可重新高亮；翻页、Esc、点空白都走这里 */
+    return had;
   }
   function ixClearAll(){
     var any=false;
@@ -1020,10 +1021,9 @@ body:not(.is-play) .play-hud{display:none;}
     var stages=[].slice.call(svg.querySelectorAll('.ix-stage'));
     var lanes=[].slice.call(svg.querySelectorAll('.ix-lane'));
     var cols=[].slice.call(svg.querySelectorAll('.ix-col'));
-    var cur=null;
     function pick(kind,key,seeds){
       var id=kind+':'+key;
-      if(cur===id){ ixClear(svg); return; }
+      if(svg.__ixCur===id){ ixClear(svg); return; }
       ixClear(svg);
       if(!seeds.length) return;
       var seed={}, set={};
@@ -1039,7 +1039,7 @@ body:not(.is-play) .play-hud{display:none;}
         lanes.forEach(function(x){ if(x.getAttribute('data-lane')===key) x.classList.add('hl'); });
       }
       svg.classList.add('is-hl');
-      cur=id;
+      svg.__ixCur=id;
     }
     function byStage(st){ return nodes.filter(function(n){ return n.getAttribute('data-stage')===st; }); }
     function byLane(ln){ return nodes.filter(function(n){ return n.getAttribute('data-lane')===ln; }); }
@@ -1052,6 +1052,14 @@ body:not(.is-play) .play-hud{display:none;}
       e.stopPropagation();
     });
   }
+
+  /* 点击泳道图以外的任何区域（含图示外框以外）：取消高亮。编辑态与播放态都生效，不拦截翻页与顶栏按钮 */
+  document.addEventListener('click',function(e){
+    if(!e.target||!e.target.closest) return;
+    if(e.target.closest('.ix-svg')) return;
+    if(e.target.closest('[data-act],[data-theme-set],.toc-mask,.play-hud,button,a')) return;
+    ixClearAll();
+  },false);
 
   /* ---------- 缩放布局：编辑态适配舞台，播放态铺满视口 ---------- */
   function layout(){
