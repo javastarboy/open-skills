@@ -1,0 +1,23 @@
+{
+  "slug": "cause-fix-verify",
+  "name": "诱因对策 + 核对步骤",
+  "when": "原因→对策对照 + 补充说明卡 + 底部步骤核对与结论（风险、幻觉、问题归因类页面）",
+  "keywords": [
+    "诱因对策",
+    "原因分析",
+    "对照列表",
+    "核对步骤",
+    "风险防控",
+    "问题归因",
+    "对策",
+    "检查清单"
+  ],
+  "note": "左上 .pane 内 .sub-head + 5 条 .row-card（n-circle + .rc-name + p + .sb-arrow + .rc-fix）；右侧 .col 392px 两张 card--tint；底部 .pane--gold 三步 .row-card + 结果卡；最下 .banner 结论；每条行卡文案两行内即可不溢出。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P14：大模型为什么会产生幻觉",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/cause-fix-verify/slide.html",
+    "preview": "components/cause-fix-verify/preview.html"
+  }
+}

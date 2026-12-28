@@ -65,19 +65,30 @@ description: 用单文件 HTML 制作可直接全屏演示的 16:9 PPT（而非 
 索引表由 `scripts/add_component.py` 自动维护，**不要手工改表内内容**；新增/更新组件走下文「组件沉淀」流程。
 
 <!-- components:start -->
-当前共 9 个历史组件。
+当前共 20 个历史组件。
 
 | 组件 | 适用场景 | 触发关键词 | 模板 |
 |---|---|---|---|
+| 3D 全景架构图 `arch-3d-panorama` | 多层级平台/系统总体架构全景（等轴测立体堆叠 3–6 层、右侧能力面索引、底部算力泳道表，点击层级或能力面联动高亮） | 3D架构、全景架构、3D全景、立体架构、等轴测架构、能力栈、分层全景、六层架构、算力泳道、GPU路径、平台总体架构、可交互架构 | [slide.html](components/arch-3d-panorama/slide.html) · [预览](components/arch-3d-panorama/preview.html) |
 | 分层架构图 `arch-layered-flow` | 技术/业务总体架构、平台分层、体系全景（3–5 层，重点层高亮，层间向上流动） | 架构图、总体架构、技术架构、平台架构、业务架构、分层、体系全景 | [slide.html](components/arch-layered-flow/slide.html) · [预览](components/arch-layered-flow/preview.html) |
+| 诱因对策 + 核对步骤 `cause-fix-verify` | 原因→对策对照 + 补充说明卡 + 底部步骤核对与结论（风险、幻觉、问题归因类页面） | 诱因对策、原因分析、对照列表、核对步骤、风险防控、问题归因、对策、检查清单 | [slide.html](components/cause-fix-verify/slide.html) · [预览](components/cause-fix-verify/preview.html) |
 | 现状与目标对比页 `compare-before-after` | 改造前后、现状与目标、传统与新型模式的左右对比（左虚线现状卡 + VS + 右强调目标卡 + 结论横幅） | 对比、对比页、前后对比、现状与目标、改造前、转型、VS、差异分析 | [slide.html](components/compare-before-after/slide.html) · [预览](components/compare-before-after/preview.html) |
 | 四步闭环流程图 `flow-loop-4` | 四步/五个环节的横向流程、闭环工作机制、实施步骤（节点含步骤号、要点列表、底部运行要点横幅） | 流程图、闭环、工作机制、四步、步骤、流程、实施流程 | [slide.html](components/flow-loop-4/slide.html) · [预览](components/flow-loop-4/preview.html) |
+| 重点卡 + 纵向演进列表 `focus-card-timeline` | 左侧一张深色重点卡（日期、指标、要点、意义）+ 右侧纵向时间线列表（版本 + 说明 + 标签） | 重点卡、纵向时间线、纵向列表、版本演进、时间线列表、重点事件、模型迭代、纵向演进 | [slide.html](components/focus-card-timeline/slide.html) · [预览](components/focus-card-timeline/preview.html) |
+| 四层地基 + 语义层示例 `foundation-semantic` | 分层底座/数据地基建设页（步骤条 + 左四层堆叠条 + 右说明卡与代码示例 + 底部总结卡） | 四层地基、分层堆叠、语义层、数据地基、分层建设、语义模型、代码示例、数据治理、地基 | [slide.html](components/foundation-semantic/slide.html) · [预览](components/foundation-semantic/preview.html) |
 | 可交互泳道流程图 `ix-swimlane-flow` | 跨角色/跨阶段的流程讲解（泳道 × 阶段 × 节点），需要逐点讲解时点击高亮关联元素 | 泳道图、泳道流程、跨部门流程、流程讲解、点击高亮、可交互流程、阶段流程 | [slide.html](components/ix-swimlane-flow/slide.html) · [预览](components/ix-swimlane-flow/preview.html) |
 | KPI 指标 + 明细表 `kpi-table` | 先用 4 个关键指标定调、再用明细表展开差距或现状（现状评估、目标完成情况、指标对标、规格约束） | KPI、指标卡、数据表、表格、现状评估、指标对比、达标情况、基线评估、规格、约束 | [slide.html](components/kpi-table/slide.html) · [预览](components/kpi-table/preview.html) |
 | 2×2 优先级矩阵 `matrix-2x2-priority` | 按两个维度给事项/任务/能力做优先级分类与推进节奏评估（四象限，左上象限星标高亮） | 矩阵、矩阵图、四象限、优先级、优先级评估、价值难度、任务排序、推进策略、选型矩阵 | [slide.html](components/matrix-2x2-priority/slide.html) · [预览](components/matrix-2x2-priority/preview.html) |
+| 本体关系图 + 规则校验 `ontology-relation-flow` | 对象/实体与关系建模页（顶部 4 类要素卡 + 中部可交互关系网络 + 底部规则校验条 + 成果链） | 本体建模、关系图、对象关系、实体关系、业务建模、规则校验、关系网络、知识图谱、可交互关系图 | [slide.html](components/ontology-relation-flow/slide.html) · [预览](components/ontology-relation-flow/preview.html) |
 | 三栏面板页 `panel-three-col` | 把一组并列清单分成三栏（输入/处理/输出、来源/能力/成果），每栏带渐变标题条与图标条目，栏间用流动箭头 | 面板、三栏、分栏、图标条目、清单、输入输出、能力清单、一览 | [slide.html](components/panel-three-col/slide.html) · [预览](components/panel-three-col/preview.html) |
+| 阶段时间轴 + 三卡展开 `phase-timeline-cards` | 多个阶段/里程碑的时间轴 + 3 张重点卡展开（顶部 5 阶段时间轴、中部三卡要点列表、底部结论横幅与来源） | 阶段时间轴、时间轴、阶段演进、发展历程、三卡、重点卡片、里程碑、演进阶段、阶段对比 | [slide.html](components/phase-timeline-cards/slide.html) · [预览](components/phase-timeline-cards/preview.html) |
+| 平台能力条 + 泳道流程 `platform-swimlane` | 应用平台/工具平台的完整案例页（顶部阶段时间轴 + 5 列平台能力条 + 可交互泳道流程图 + 底部持续改进闭环） | 平台能力、泳道流程、可交互流程、应用平台、业务流程、案例页、能力条、闭环改进 | [slide.html](components/platform-swimlane/slide.html) · [预览](components/platform-swimlane/preview.html) |
 | 中心辐射关系图 `relation-hub` | 以一个核心对象为中心，展示它与周边要素的输入输出关系（中心→外围或外围→中心） | 关系图、中心辐射、辐射图、核心能力、生态、输入输出、枢纽 | [slide.html](components/relation-hub/slide.html) · [预览](components/relation-hub/preview.html) |
+| 角色分工 + 责任矩阵 `role-responsibility-matrix` | 多角色分工与能力/任务责任矩阵（步骤条 + 角色卡 + 主责/配合/不参与矩阵表 + 底部说明条） | 角色分工、责任矩阵、责任分工、主责配合、团队分工、RACI、职责矩阵、多方协作、责任表 | [slide.html](components/role-responsibility-matrix/slide.html) · [预览](components/role-responsibility-matrix/preview.html) |
+| 蛇形演进时间轴 `serpentine-timeline` | 技术/产品/模型的演进脉络（6 个里程碑沿 S 形流线交错排布，每张卡含小图示、机制与能力变化） | 蛇形时间轴、演进时间轴、技术演进、里程碑、路线、演进节点、S形时间轴、历程 | [slide.html](components/serpentine-timeline/slide.html) · [预览](components/serpentine-timeline/preview.html) |
+| 交错节点足迹时间轴 `timeline-interleaved` | 较长周期（3–5 年）的多节点实践足迹/大事记总览（13 个节点沿波浪主线上下交错卡片 + 底部枢纽框 + 流线） | 足迹时间轴、交错时间轴、大事记、实践足迹、历程总览、多节点时间轴、波浪时间轴、里程碑总览 | [slide.html](components/timeline-interleaved/slide.html) · [预览](components/timeline-interleaved/preview.html) |
 | 三阶段路线图 `timeline-roadmap-3` | 三年/三阶段实施路径、时间表、路线图（年度节点 + 每阶段卡片 + 顶部时间线 + 底部保障措施） | 时间轴、路线图、实施路径、时间表、三年行动、阶段规划、里程碑、roadmap、演进 | [slide.html](components/timeline-roadmap-3/slide.html) · [预览](components/timeline-roadmap-3/preview.html) |
+| 验证卡 + 对照表 + 三种决策 `verify-decision-matrix` | 试点/推广前的验证与决策页（步骤条 + 顶部承接卡与四项验证卡 + 中部对照表与两张说明卡 + 底部三种决策卡） | 验证决策、对照表、推广决策、四项验证、三种决策、试点评估、验证表、决策矩阵、对照 | [slide.html](components/verify-decision-matrix/slide.html) · [预览](components/verify-decision-matrix/preview.html) |
 <!-- components:end -->
 
 ## 工作流程

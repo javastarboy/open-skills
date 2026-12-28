@@ -1,0 +1,55 @@
+<!-- 组件：角色分工 + 责任矩阵（role-responsibility-matrix）
+     适用：多角色分工与能力/任务责任矩阵（步骤条 + 角色卡 + 主责/配合/不参与矩阵表 + 底部说明条）
+     关键词：角色分工、责任矩阵、责任分工、主责配合、团队分工、RACI、职责矩阵、多方协作、责任表
+     要点：.step-bar 五步（sb-item is-cur/is-todo + sb-arrow）；.row 三张角色卡（card--tint/teal/gold + n-circle + note）；.tbl-wrap.fill 5 列 × 5 行责任矩阵（tag--solid 主责 / tag 配合 / note 不参与）；底部 .strip 放说明与图例；角色卡行高 132px，不要压缩。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="角色分工与责任矩阵" data-chapter="01 落地路径">
+  <header class="s-head">
+    <div class="s-kicker">01 落地路径 · 三方分工与五项能力责任矩阵</div>
+    <h2 class="s-title">三类角色解决<span class="hl">谁来做</span>，五项能力决定能做成什么</h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row" style="flex:0 0 132px">
+      <div class="card card--tint" style="flex:1 1 0">
+        <h4><span class="n-circle">1</span>业务方<span class="note">提出需求的人</span></h4>
+        <p>说清场景目标与成功判据</p>
+        <p class="note">产出：痛点与授权、样本与反馈、验收单</p>
+      </div>
+      <div class="card card--teal" style="flex:1 1 0">
+        <h4><span class="n-circle n-circle--teal">2</span>转化团队<span class="note">业务翻译 · 定义 · 探索</span></h4>
+        <p>把业务语言整理成可交付的需求</p>
+        <p class="note">产出：需求文档、口径与案例</p>
+      </div>
+      <div class="card card--gold" style="flex:1 1 0">
+        <h4><span class="n-circle n-circle--gold">3</span>研发团队<span class="note">技术实现 · 快速交付</span></h4>
+        <p>把需求做成可运行的应用</p>
+        <p class="note">产出：原型、组件与回测报告</p>
+      </div>
+    </div>
+    <div class="tbl-wrap fill">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:26%">五项能力</th><th style="width:10%">业务方</th><th style="width:12%">转化团队</th><th style="width:11%">研发团队</th><th>这一轮的产出</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 业务解读<span class="note">　从经验到共识</span></td><td><span class="tag tag--solid">主责</span></td><td><span class="tag">配合</span></td><td><span class="note">不参与</span></td><td>目标范围、边界、能力点、验收标准</td></tr>
+          <tr><td>② 场景构建<span class="note">　从想法到原型</span></td><td><span class="tag">配合</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>流程编排、提示与字段契约、接口规范</td></tr>
+          <tr><td>③ 效果验证<span class="note">　从演示到可量化</span></td><td><span class="tag">配合</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>先定基线，再逐环节对比，复测由独立团队承担</td></tr>
+          <tr><td>④ 资产沉淀<span class="note">　从项目到可复用</span></td><td><span class="note">不参与</span></td><td><span class="tag tag--solid">主责</span></td><td><span class="tag">配合</span></td><td>知识入库、组件封装、口径定稿、版本锁定</td></tr>
+          <tr><td>⑤ 能力复用<span class="note">　从交付到下次更快</span></td><td><span class="note">不参与</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>直接调用、改配置，问题回流成下一版资产</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="strip">
+      <span>三方同一时刻各就各位；五项能力是横向底座，与上方五步一一对应</span>
+      <span class="note">主责：对产出负责　·　配合：提供输入或承接一部分　·　不参与：不参与这一步</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,231 @@
+<!-- 组件：3D 全景架构图（arch-3d-panorama）
+     适用：多层级平台/系统总体架构全景（等轴测立体堆叠 3–6 层、右侧能力面索引、底部算力泳道表，点击层级或能力面联动高亮）
+     关键词：3D架构、全景架构、3D全景、立体架构、等轴测架构、能力栈、分层全景、六层架构、算力泳道、GPU路径、平台总体架构、可交互架构
+     要点：780×383 等轴测画布：中心 x=404，六层中心 y=46..326（步距 56），板半宽 228 / 半高 38 / 厚 12；左侧层标签 x≤140，层间流动轨 x=156 自下而上，能力面括线 x=638 起、胶囊 x=654–772；右栏 372px 面板放 3 个 .chip.pano-plane（data-plane=A/B/C）；底部 .tbl 算力泳道表 5 列 × 4 行（13.5px）；三色按 data-plane 取主色/青绿/琥珀金；增删层级、改模块数或文案时按同一几何重算坐标，层级与能力面需带 data-plane，点击联动由外壳 6.2 脚本自动绑定
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="六层能力栈全景架构" data-chapter="03 架构总览">
+      <header class="s-head">
+        <div class="s-kicker">03 架构总览 · 六层能力栈的分层与算力落位</div>
+        <h2 class="s-title"><span class="hl">六层能力栈</span>支撑两条 GPU 供给路径</h2>
+      </header>
+      <div class="s-body">
+        <div class="row fill">
+          <div class="pano">
+            <svg class="pano-svg dg flow-svg" viewBox="0 0 780 383" role="img" aria-label="AI 计算平台六层全景架构">
+              <path class="f-glow pano-rail" d="M156 344 V 26"/>
+              <path class="f-edge pano-rail" d="M156 344 V 26"/>
+              <path class="f-flow pano-rail" d="M156 344 V 26" marker-end="url(#arr)"/>
+              <circle class="f-packet" r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M156 344 V 26"/></circle>
+              <g class="pano-layer" data-plane="C" data-layer="06">
+                <polygon class="pano-side pano-side--l" points="176.0,326.0 404.0,364.0 404.0,376.0 176.0,338.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,364.0 632.0,326.0 632.0,338.0 404.0,376.0"/>
+                <polygon class="pano-top" points="176.0,326.0 404.0,288.0 632.0,326.0 404.0,364.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="333.0,335.0 346.0,340.5 346.0,336.5 333.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="346.0,340.5 359.0,335.0 359.0,331.0 346.0,336.5"/>
+                <polygon class="pano-mod" points="333.0,331.0 346.0,325.5 359.0,331.0 346.0,336.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="391.0,335.0 404.0,340.5 404.0,336.5 391.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="404.0,340.5 417.0,335.0 417.0,331.0 404.0,336.5"/>
+                <polygon class="pano-mod" points="391.0,331.0 404.0,325.5 417.0,331.0 404.0,336.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="449.0,335.0 462.0,340.5 462.0,336.5 449.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="462.0,340.5 475.0,335.0 475.0,331.0 462.0,336.5"/>
+                <polygon class="pano-mod" points="449.0,331.0 462.0,325.5 475.0,331.0 462.0,336.5"/>
+                <circle class="pano-badge" cx="22" cy="326" r="12"/>
+                <text class="pano-lno" x="22" y="326" text-anchor="middle" dominant-baseline="central">06</text>
+                <text class="pano-lname" x="42" y="318" dominant-baseline="central">物理基础设施</text>
+                <text class="pano-lsub" x="42" y="336" dominant-baseline="central">3 台物理主机</text>
+              </g>
+              <g class="pano-layer" data-plane="C" data-layer="05">
+                <polygon class="pano-side pano-side--l" points="176.0,270.0 404.0,308.0 404.0,320.0 176.0,282.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,308.0 632.0,270.0 632.0,282.0 404.0,320.0"/>
+                <polygon class="pano-top" points="176.0,270.0 404.0,232.0 632.0,270.0 404.0,308.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="240.0,279.0 253.0,284.5 253.0,280.5 240.0,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="253.0,284.5 266.0,279.0 266.0,275.0 253.0,280.5"/>
+                <polygon class="pano-mod" points="240.0,275.0 253.0,269.5 266.0,275.0 253.0,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="283.1,279.0 296.1,284.5 296.1,280.5 283.1,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="296.1,284.5 309.1,279.0 309.1,275.0 296.1,280.5"/>
+                <polygon class="pano-mod" points="283.1,275.0 296.1,269.5 309.1,275.0 296.1,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="326.3,279.0 339.3,284.5 339.3,280.5 326.3,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="339.3,284.5 352.3,279.0 352.3,275.0 339.3,280.5"/>
+                <polygon class="pano-mod" points="326.3,275.0 339.3,269.5 352.3,275.0 339.3,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="369.4,279.0 382.4,284.5 382.4,280.5 369.4,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="382.4,284.5 395.4,279.0 395.4,275.0 382.4,280.5"/>
+                <polygon class="pano-mod" points="369.4,275.0 382.4,269.5 395.4,275.0 382.4,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="412.6,279.0 425.6,284.5 425.6,280.5 412.6,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="425.6,284.5 438.6,279.0 438.6,275.0 425.6,280.5"/>
+                <polygon class="pano-mod" points="412.6,275.0 425.6,269.5 438.6,275.0 425.6,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="455.7,279.0 468.7,284.5 468.7,280.5 455.7,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="468.7,284.5 481.7,279.0 481.7,275.0 468.7,280.5"/>
+                <polygon class="pano-mod" points="455.7,275.0 468.7,269.5 481.7,275.0 468.7,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="498.9,279.0 511.9,284.5 511.9,280.5 498.9,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="511.9,284.5 524.9,279.0 524.9,275.0 511.9,280.5"/>
+                <polygon class="pano-mod" points="498.9,275.0 511.9,269.5 524.9,275.0 511.9,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="542.0,279.0 555.0,284.5 555.0,280.5 542.0,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="555.0,284.5 568.0,279.0 568.0,275.0 555.0,280.5"/>
+                <polygon class="pano-mod" points="542.0,275.0 555.0,269.5 568.0,275.0 555.0,280.5"/>
+                <circle class="pano-badge" cx="22" cy="270" r="12"/>
+                <text class="pano-lno" x="22" y="270" text-anchor="middle" dominant-baseline="central">05</text>
+                <text class="pano-lname" x="42" y="262" dominant-baseline="central">虚拟服务器</text>
+                <text class="pano-lsub" x="42" y="280" dominant-baseline="central">8 台 KVM 虚机</text>
+              </g>
+              <g class="pano-layer" data-plane="B" data-layer="04">
+                <polygon class="pano-side pano-side--l" points="176.0,214.0 404.0,252.0 404.0,264.0 176.0,226.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,252.0 632.0,214.0 632.0,226.0 404.0,264.0"/>
+                <polygon class="pano-top" points="176.0,214.0 404.0,176.0 632.0,214.0 404.0,252.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="246.0,223.0 259.0,228.5 259.0,224.5 246.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="259.0,228.5 272.0,223.0 272.0,219.0 259.0,224.5"/>
+                <polygon class="pano-mod" points="246.0,219.0 259.0,213.5 272.0,219.0 259.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,223.0 317.0,228.5 317.0,224.5 304.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,228.5 330.0,223.0 330.0,219.0 317.0,224.5"/>
+                <polygon class="pano-mod" points="304.0,219.0 317.0,213.5 330.0,219.0 317.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,223.0 375.0,228.5 375.0,224.5 362.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,228.5 388.0,223.0 388.0,219.0 375.0,224.5"/>
+                <polygon class="pano-mod" points="362.0,219.0 375.0,213.5 388.0,219.0 375.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,223.0 433.0,228.5 433.0,224.5 420.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,228.5 446.0,223.0 446.0,219.0 433.0,224.5"/>
+                <polygon class="pano-mod" points="420.0,219.0 433.0,213.5 446.0,219.0 433.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,223.0 491.0,228.5 491.0,224.5 478.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,228.5 504.0,223.0 504.0,219.0 491.0,224.5"/>
+                <polygon class="pano-mod" points="478.0,219.0 491.0,213.5 504.0,219.0 491.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="536.0,223.0 549.0,228.5 549.0,224.5 536.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="549.0,228.5 562.0,223.0 562.0,219.0 549.0,224.5"/>
+                <polygon class="pano-mod" points="536.0,219.0 549.0,213.5 562.0,219.0 549.0,224.5"/>
+                <circle class="pano-badge" cx="22" cy="214" r="12"/>
+                <text class="pano-lno" x="22" y="214" text-anchor="middle" dominant-baseline="central">04</text>
+                <text class="pano-lname" x="42" y="206" dominant-baseline="central">K8s 容器平台</text>
+                <text class="pano-lsub" x="42" y="224" dominant-baseline="central">6 个加速容器</text>
+              </g>
+              <g class="pano-layer" data-plane="B" data-layer="03">
+                <polygon class="pano-side pano-side--l" points="176.0,158.0 404.0,196.0 404.0,208.0 176.0,170.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,196.0 632.0,158.0 632.0,170.0 404.0,208.0"/>
+                <polygon class="pano-top" points="176.0,158.0 404.0,120.0 632.0,158.0 404.0,196.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,167.0 317.0,172.5 317.0,168.5 304.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,172.5 330.0,167.0 330.0,163.0 317.0,168.5"/>
+                <polygon class="pano-mod" points="304.0,163.0 317.0,157.5 330.0,163.0 317.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,167.0 375.0,172.5 375.0,168.5 362.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,172.5 388.0,167.0 388.0,163.0 375.0,168.5"/>
+                <polygon class="pano-mod" points="362.0,163.0 375.0,157.5 388.0,163.0 375.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,167.0 433.0,172.5 433.0,168.5 420.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,172.5 446.0,167.0 446.0,163.0 433.0,168.5"/>
+                <polygon class="pano-mod" points="420.0,163.0 433.0,157.5 446.0,163.0 433.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,167.0 491.0,172.5 491.0,168.5 478.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,172.5 504.0,167.0 504.0,163.0 491.0,168.5"/>
+                <polygon class="pano-mod" points="478.0,163.0 491.0,157.5 504.0,163.0 491.0,168.5"/>
+                <circle class="pano-badge" cx="22" cy="158" r="12"/>
+                <text class="pano-lno" x="22" y="158" text-anchor="middle" dominant-baseline="central">03</text>
+                <text class="pano-lname" x="42" y="150" dominant-baseline="central">Ray 引擎</text>
+                <text class="pano-lsub" x="42" y="168" dominant-baseline="central">4 档集群规格</text>
+              </g>
+              <g class="pano-layer" data-plane="A" data-layer="02">
+                <polygon class="pano-side pano-side--l" points="176.0,102.0 404.0,140.0 404.0,152.0 176.0,114.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,140.0 632.0,102.0 632.0,114.0 404.0,152.0"/>
+                <polygon class="pano-top" points="176.0,102.0 404.0,64.0 632.0,102.0 404.0,140.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="275.0,111.0 288.0,116.5 288.0,112.5 275.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="288.0,116.5 301.0,111.0 301.0,107.0 288.0,112.5"/>
+                <polygon class="pano-mod" points="275.0,107.0 288.0,101.5 301.0,107.0 288.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="333.0,111.0 346.0,116.5 346.0,112.5 333.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="346.0,116.5 359.0,111.0 359.0,107.0 346.0,112.5"/>
+                <polygon class="pano-mod" points="333.0,107.0 346.0,101.5 359.0,107.0 346.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="391.0,111.0 404.0,116.5 404.0,112.5 391.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="404.0,116.5 417.0,111.0 417.0,107.0 404.0,112.5"/>
+                <polygon class="pano-mod" points="391.0,107.0 404.0,101.5 417.0,107.0 404.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="449.0,111.0 462.0,116.5 462.0,112.5 449.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="462.0,116.5 475.0,111.0 475.0,107.0 462.0,112.5"/>
+                <polygon class="pano-mod" points="449.0,107.0 462.0,101.5 475.0,107.0 462.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="507.0,111.0 520.0,116.5 520.0,112.5 507.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="520.0,116.5 533.0,111.0 533.0,107.0 520.0,112.5"/>
+                <polygon class="pano-mod" points="507.0,107.0 520.0,101.5 533.0,107.0 520.0,112.5"/>
+                <circle class="pano-badge" cx="22" cy="102" r="12"/>
+                <text class="pano-lno" x="22" y="102" text-anchor="middle" dominant-baseline="central">02</text>
+                <text class="pano-lname" x="42" y="94" dominant-baseline="central">AI 训练平台</text>
+                <text class="pano-lsub" x="42" y="112" dominant-baseline="central">5 个训练模块</text>
+              </g>
+              <g class="pano-layer" data-plane="A" data-layer="01">
+                <polygon class="pano-side pano-side--l" points="176.0,46.0 404.0,84.0 404.0,96.0 176.0,58.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,84.0 632.0,46.0 632.0,58.0 404.0,96.0"/>
+                <polygon class="pano-top" points="176.0,46.0 404.0,8.0 632.0,46.0 404.0,84.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="246.0,55.0 259.0,60.5 259.0,56.5 246.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="259.0,60.5 272.0,55.0 272.0,51.0 259.0,56.5"/>
+                <polygon class="pano-mod" points="246.0,51.0 259.0,45.5 272.0,51.0 259.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,55.0 317.0,60.5 317.0,56.5 304.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,60.5 330.0,55.0 330.0,51.0 317.0,56.5"/>
+                <polygon class="pano-mod" points="304.0,51.0 317.0,45.5 330.0,51.0 317.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,55.0 375.0,60.5 375.0,56.5 362.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,60.5 388.0,55.0 388.0,51.0 375.0,56.5"/>
+                <polygon class="pano-mod" points="362.0,51.0 375.0,45.5 388.0,51.0 375.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,55.0 433.0,60.5 433.0,56.5 420.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,60.5 446.0,55.0 446.0,51.0 433.0,56.5"/>
+                <polygon class="pano-mod" points="420.0,51.0 433.0,45.5 446.0,51.0 433.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,55.0 491.0,60.5 491.0,56.5 478.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,60.5 504.0,55.0 504.0,51.0 491.0,56.5"/>
+                <polygon class="pano-mod" points="478.0,51.0 491.0,45.5 504.0,51.0 491.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="536.0,55.0 549.0,60.5 549.0,56.5 536.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="549.0,60.5 562.0,55.0 562.0,51.0 549.0,56.5"/>
+                <polygon class="pano-mod" points="536.0,51.0 549.0,45.5 562.0,51.0 549.0,56.5"/>
+                <circle class="pano-badge" cx="22" cy="46" r="12"/>
+                <text class="pano-lno" x="22" y="46" text-anchor="middle" dominant-baseline="central">01</text>
+                <text class="pano-lname" x="42" y="38" dominant-baseline="central">AI 应用层</text>
+                <text class="pano-lsub" x="42" y="56" dominant-baseline="central">6 个应用模块</text>
+              </g>
+              <g class="pano-plane" data-plane="A">
+                <path class="pano-plane-brk" d="M638 46 H648 V102 H638"/>
+                <rect class="pano-plane-pill" x="654" y="59" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="74" r="10"/>
+                <text class="pano-plane-letter" x="670" y="74" text-anchor="middle" dominant-baseline="central">A</text>
+                <text class="pano-plane-name" x="686" y="74" dominant-baseline="central">智能与开发面</text>
+              </g>
+              <g class="pano-plane" data-plane="B">
+                <path class="pano-plane-brk" d="M638 158 H648 V214 H638"/>
+                <rect class="pano-plane-pill" x="654" y="171" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="186" r="10"/>
+                <text class="pano-plane-letter" x="670" y="186" text-anchor="middle" dominant-baseline="central">B</text>
+                <text class="pano-plane-name" x="686" y="186" dominant-baseline="central">调度与运行面</text>
+              </g>
+              <g class="pano-plane" data-plane="C">
+                <path class="pano-plane-brk" d="M638 270 H648 V326 H638"/>
+                <rect class="pano-plane-pill" x="654" y="283" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="298" r="10"/>
+                <text class="pano-plane-letter" x="670" y="298" text-anchor="middle" dominant-baseline="central">C</text>
+                <text class="pano-plane-name" x="686" y="298" dominant-baseline="central">资源与设施面</text>
+              </g>
+            </svg>
+          </div>
+          <div class="col pano-ui" style="flex:0 0 372px">
+            <div class="panel fill">
+              <div class="panel-head">三个能力面<span class="ph-note">点击条目 / 层级高亮对应两层</span></div>
+              <div class="panel-body center">
+                <div class="chips">
+            <div class="chip pano-plane" data-plane="A">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><circle cx="18.5" cy="17" r="1.6"/><circle cx="6" cy="17.5" r="1.2"/></svg></span>
+              <b>智能与开发面</b>
+              <span>应用层 · 训练平台</span>
+            </div>
+            <div class="chip pano-plane" data-plane="B">
+              <span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 8.1l4.7 7.8M17.8 8.1l-4.7 7.8"/></svg></span>
+              <b>调度与运行面</b>
+              <span>Ray 引擎 · 容器平台</span>
+            </div>
+            <div class="chip pano-plane" data-plane="C">
+              <span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><circle cx="7.2" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="17" r="1" fill="currentColor" stroke="none"/><path d="M12 10v4"/></svg></span>
+              <b>资源与设施面</b>
+              <span>虚拟服务器 · 物理设施</span>
+            </div>
+                </div>
+                <div class="legend"><span><i></i>纵向流线：自下而上逐层支撑</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>算力类型</th><th>K8s 容器平台</th><th>HAMi · GPU 调度</th><th>KVM 虚机</th><th>物理主机</th></tr>
+            </thead>
+            <tbody>
+          <tr><td>通用 CPU</td><td>CPU 加速容器 ×2</td><td>不适用（仅面向 GPU）</td><td>虚拟化层 · 未绑定具体虚机</td><td>主机 1 / 2 / 3 · CPU 节点</td></tr>
+          <tr><td>NVIDIA GPU</td><td>NVIDIA-GPU 加速容器 ×2</td><td>GPU 共享 · 隔离 · 调度</td><td>KVM-NVIDIA-GPU-openEuler</td><td>主机 2 · 2 × NVIDIA GPU（GPU 虚拟化）</td></tr>
+          <tr><td>国产 GPU</td><td>国产-GPU 加速容器 ×2</td><td>GPU 共享 · 隔离 · 调度</td><td>KVM-国产-GPU-openEuler</td><td>主机 3 · 2 × 国产 GPU（GPU 直通）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>

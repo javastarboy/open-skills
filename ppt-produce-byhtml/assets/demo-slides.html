@@ -512,6 +512,1135 @@
   </div>
 </section>
 
+<section class="slide" data-title="3D 全景架构图" data-chapter="03 组件库">
+      <header class="s-head">
+        <div class="s-kicker">03 组件库 · 等轴测能力栈与算力落位示例</div>
+        <h2 class="s-title"><span class="hl">3D 全景架构</span>：六层能力栈支撑两条 GPU 路径</h2>
+      </header>
+      <div class="s-body">
+        <div class="row fill">
+          <div class="pano">
+            <svg class="pano-svg dg flow-svg" viewBox="0 0 780 383" role="img" aria-label="AI 计算平台六层全景架构">
+              <path class="f-glow pano-rail" d="M156 344 V 26"/>
+              <path class="f-edge pano-rail" d="M156 344 V 26"/>
+              <path class="f-flow pano-rail" d="M156 344 V 26" marker-end="url(#arr)"/>
+              <circle class="f-packet" r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M156 344 V 26"/></circle>
+              <g class="pano-layer" data-plane="C" data-layer="06">
+                <polygon class="pano-side pano-side--l" points="176.0,326.0 404.0,364.0 404.0,376.0 176.0,338.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,364.0 632.0,326.0 632.0,338.0 404.0,376.0"/>
+                <polygon class="pano-top" points="176.0,326.0 404.0,288.0 632.0,326.0 404.0,364.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="333.0,335.0 346.0,340.5 346.0,336.5 333.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="346.0,340.5 359.0,335.0 359.0,331.0 346.0,336.5"/>
+                <polygon class="pano-mod" points="333.0,331.0 346.0,325.5 359.0,331.0 346.0,336.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="391.0,335.0 404.0,340.5 404.0,336.5 391.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="404.0,340.5 417.0,335.0 417.0,331.0 404.0,336.5"/>
+                <polygon class="pano-mod" points="391.0,331.0 404.0,325.5 417.0,331.0 404.0,336.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="449.0,335.0 462.0,340.5 462.0,336.5 449.0,331.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="462.0,340.5 475.0,335.0 475.0,331.0 462.0,336.5"/>
+                <polygon class="pano-mod" points="449.0,331.0 462.0,325.5 475.0,331.0 462.0,336.5"/>
+                <circle class="pano-badge" cx="22" cy="326" r="12"/>
+                <text class="pano-lno" x="22" y="326" text-anchor="middle" dominant-baseline="central">06</text>
+                <text class="pano-lname" x="42" y="318" dominant-baseline="central">物理基础设施</text>
+                <text class="pano-lsub" x="42" y="336" dominant-baseline="central">3 台物理主机</text>
+              </g>
+              <g class="pano-layer" data-plane="C" data-layer="05">
+                <polygon class="pano-side pano-side--l" points="176.0,270.0 404.0,308.0 404.0,320.0 176.0,282.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,308.0 632.0,270.0 632.0,282.0 404.0,320.0"/>
+                <polygon class="pano-top" points="176.0,270.0 404.0,232.0 632.0,270.0 404.0,308.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="240.0,279.0 253.0,284.5 253.0,280.5 240.0,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="253.0,284.5 266.0,279.0 266.0,275.0 253.0,280.5"/>
+                <polygon class="pano-mod" points="240.0,275.0 253.0,269.5 266.0,275.0 253.0,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="283.1,279.0 296.1,284.5 296.1,280.5 283.1,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="296.1,284.5 309.1,279.0 309.1,275.0 296.1,280.5"/>
+                <polygon class="pano-mod" points="283.1,275.0 296.1,269.5 309.1,275.0 296.1,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="326.3,279.0 339.3,284.5 339.3,280.5 326.3,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="339.3,284.5 352.3,279.0 352.3,275.0 339.3,280.5"/>
+                <polygon class="pano-mod" points="326.3,275.0 339.3,269.5 352.3,275.0 339.3,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="369.4,279.0 382.4,284.5 382.4,280.5 369.4,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="382.4,284.5 395.4,279.0 395.4,275.0 382.4,280.5"/>
+                <polygon class="pano-mod" points="369.4,275.0 382.4,269.5 395.4,275.0 382.4,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="412.6,279.0 425.6,284.5 425.6,280.5 412.6,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="425.6,284.5 438.6,279.0 438.6,275.0 425.6,280.5"/>
+                <polygon class="pano-mod" points="412.6,275.0 425.6,269.5 438.6,275.0 425.6,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="455.7,279.0 468.7,284.5 468.7,280.5 455.7,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="468.7,284.5 481.7,279.0 481.7,275.0 468.7,280.5"/>
+                <polygon class="pano-mod" points="455.7,275.0 468.7,269.5 481.7,275.0 468.7,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="498.9,279.0 511.9,284.5 511.9,280.5 498.9,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="511.9,284.5 524.9,279.0 524.9,275.0 511.9,280.5"/>
+                <polygon class="pano-mod" points="498.9,275.0 511.9,269.5 524.9,275.0 511.9,280.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="542.0,279.0 555.0,284.5 555.0,280.5 542.0,275.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="555.0,284.5 568.0,279.0 568.0,275.0 555.0,280.5"/>
+                <polygon class="pano-mod" points="542.0,275.0 555.0,269.5 568.0,275.0 555.0,280.5"/>
+                <circle class="pano-badge" cx="22" cy="270" r="12"/>
+                <text class="pano-lno" x="22" y="270" text-anchor="middle" dominant-baseline="central">05</text>
+                <text class="pano-lname" x="42" y="262" dominant-baseline="central">虚拟服务器</text>
+                <text class="pano-lsub" x="42" y="280" dominant-baseline="central">8 台 KVM 虚机</text>
+              </g>
+              <g class="pano-layer" data-plane="B" data-layer="04">
+                <polygon class="pano-side pano-side--l" points="176.0,214.0 404.0,252.0 404.0,264.0 176.0,226.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,252.0 632.0,214.0 632.0,226.0 404.0,264.0"/>
+                <polygon class="pano-top" points="176.0,214.0 404.0,176.0 632.0,214.0 404.0,252.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="246.0,223.0 259.0,228.5 259.0,224.5 246.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="259.0,228.5 272.0,223.0 272.0,219.0 259.0,224.5"/>
+                <polygon class="pano-mod" points="246.0,219.0 259.0,213.5 272.0,219.0 259.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,223.0 317.0,228.5 317.0,224.5 304.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,228.5 330.0,223.0 330.0,219.0 317.0,224.5"/>
+                <polygon class="pano-mod" points="304.0,219.0 317.0,213.5 330.0,219.0 317.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,223.0 375.0,228.5 375.0,224.5 362.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,228.5 388.0,223.0 388.0,219.0 375.0,224.5"/>
+                <polygon class="pano-mod" points="362.0,219.0 375.0,213.5 388.0,219.0 375.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,223.0 433.0,228.5 433.0,224.5 420.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,228.5 446.0,223.0 446.0,219.0 433.0,224.5"/>
+                <polygon class="pano-mod" points="420.0,219.0 433.0,213.5 446.0,219.0 433.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,223.0 491.0,228.5 491.0,224.5 478.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,228.5 504.0,223.0 504.0,219.0 491.0,224.5"/>
+                <polygon class="pano-mod" points="478.0,219.0 491.0,213.5 504.0,219.0 491.0,224.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="536.0,223.0 549.0,228.5 549.0,224.5 536.0,219.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="549.0,228.5 562.0,223.0 562.0,219.0 549.0,224.5"/>
+                <polygon class="pano-mod" points="536.0,219.0 549.0,213.5 562.0,219.0 549.0,224.5"/>
+                <circle class="pano-badge" cx="22" cy="214" r="12"/>
+                <text class="pano-lno" x="22" y="214" text-anchor="middle" dominant-baseline="central">04</text>
+                <text class="pano-lname" x="42" y="206" dominant-baseline="central">K8s 容器平台</text>
+                <text class="pano-lsub" x="42" y="224" dominant-baseline="central">6 个加速容器</text>
+              </g>
+              <g class="pano-layer" data-plane="B" data-layer="03">
+                <polygon class="pano-side pano-side--l" points="176.0,158.0 404.0,196.0 404.0,208.0 176.0,170.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,196.0 632.0,158.0 632.0,170.0 404.0,208.0"/>
+                <polygon class="pano-top" points="176.0,158.0 404.0,120.0 632.0,158.0 404.0,196.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,167.0 317.0,172.5 317.0,168.5 304.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,172.5 330.0,167.0 330.0,163.0 317.0,168.5"/>
+                <polygon class="pano-mod" points="304.0,163.0 317.0,157.5 330.0,163.0 317.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,167.0 375.0,172.5 375.0,168.5 362.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,172.5 388.0,167.0 388.0,163.0 375.0,168.5"/>
+                <polygon class="pano-mod" points="362.0,163.0 375.0,157.5 388.0,163.0 375.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,167.0 433.0,172.5 433.0,168.5 420.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,172.5 446.0,167.0 446.0,163.0 433.0,168.5"/>
+                <polygon class="pano-mod" points="420.0,163.0 433.0,157.5 446.0,163.0 433.0,168.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,167.0 491.0,172.5 491.0,168.5 478.0,163.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,172.5 504.0,167.0 504.0,163.0 491.0,168.5"/>
+                <polygon class="pano-mod" points="478.0,163.0 491.0,157.5 504.0,163.0 491.0,168.5"/>
+                <circle class="pano-badge" cx="22" cy="158" r="12"/>
+                <text class="pano-lno" x="22" y="158" text-anchor="middle" dominant-baseline="central">03</text>
+                <text class="pano-lname" x="42" y="150" dominant-baseline="central">Ray 引擎</text>
+                <text class="pano-lsub" x="42" y="168" dominant-baseline="central">4 档集群规格</text>
+              </g>
+              <g class="pano-layer" data-plane="A" data-layer="02">
+                <polygon class="pano-side pano-side--l" points="176.0,102.0 404.0,140.0 404.0,152.0 176.0,114.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,140.0 632.0,102.0 632.0,114.0 404.0,152.0"/>
+                <polygon class="pano-top" points="176.0,102.0 404.0,64.0 632.0,102.0 404.0,140.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="275.0,111.0 288.0,116.5 288.0,112.5 275.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="288.0,116.5 301.0,111.0 301.0,107.0 288.0,112.5"/>
+                <polygon class="pano-mod" points="275.0,107.0 288.0,101.5 301.0,107.0 288.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="333.0,111.0 346.0,116.5 346.0,112.5 333.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="346.0,116.5 359.0,111.0 359.0,107.0 346.0,112.5"/>
+                <polygon class="pano-mod" points="333.0,107.0 346.0,101.5 359.0,107.0 346.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="391.0,111.0 404.0,116.5 404.0,112.5 391.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="404.0,116.5 417.0,111.0 417.0,107.0 404.0,112.5"/>
+                <polygon class="pano-mod" points="391.0,107.0 404.0,101.5 417.0,107.0 404.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="449.0,111.0 462.0,116.5 462.0,112.5 449.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="462.0,116.5 475.0,111.0 475.0,107.0 462.0,112.5"/>
+                <polygon class="pano-mod" points="449.0,107.0 462.0,101.5 475.0,107.0 462.0,112.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="507.0,111.0 520.0,116.5 520.0,112.5 507.0,107.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="520.0,116.5 533.0,111.0 533.0,107.0 520.0,112.5"/>
+                <polygon class="pano-mod" points="507.0,107.0 520.0,101.5 533.0,107.0 520.0,112.5"/>
+                <circle class="pano-badge" cx="22" cy="102" r="12"/>
+                <text class="pano-lno" x="22" y="102" text-anchor="middle" dominant-baseline="central">02</text>
+                <text class="pano-lname" x="42" y="94" dominant-baseline="central">AI 训练平台</text>
+                <text class="pano-lsub" x="42" y="112" dominant-baseline="central">5 个训练模块</text>
+              </g>
+              <g class="pano-layer" data-plane="A" data-layer="01">
+                <polygon class="pano-side pano-side--l" points="176.0,46.0 404.0,84.0 404.0,96.0 176.0,58.0"/>
+                <polygon class="pano-side pano-side--r" points="404.0,84.0 632.0,46.0 632.0,58.0 404.0,96.0"/>
+                <polygon class="pano-top" points="176.0,46.0 404.0,8.0 632.0,46.0 404.0,84.0"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="246.0,55.0 259.0,60.5 259.0,56.5 246.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="259.0,60.5 272.0,55.0 272.0,51.0 259.0,56.5"/>
+                <polygon class="pano-mod" points="246.0,51.0 259.0,45.5 272.0,51.0 259.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="304.0,55.0 317.0,60.5 317.0,56.5 304.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="317.0,60.5 330.0,55.0 330.0,51.0 317.0,56.5"/>
+                <polygon class="pano-mod" points="304.0,51.0 317.0,45.5 330.0,51.0 317.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="362.0,55.0 375.0,60.5 375.0,56.5 362.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="375.0,60.5 388.0,55.0 388.0,51.0 375.0,56.5"/>
+                <polygon class="pano-mod" points="362.0,51.0 375.0,45.5 388.0,51.0 375.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="420.0,55.0 433.0,60.5 433.0,56.5 420.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="433.0,60.5 446.0,55.0 446.0,51.0 433.0,56.5"/>
+                <polygon class="pano-mod" points="420.0,51.0 433.0,45.5 446.0,51.0 433.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="478.0,55.0 491.0,60.5 491.0,56.5 478.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="491.0,60.5 504.0,55.0 504.0,51.0 491.0,56.5"/>
+                <polygon class="pano-mod" points="478.0,51.0 491.0,45.5 504.0,51.0 491.0,56.5"/>
+                <polygon class="pano-mod-side pano-mod-side--l" points="536.0,55.0 549.0,60.5 549.0,56.5 536.0,51.0"/>
+                <polygon class="pano-mod-side pano-mod-side--r" points="549.0,60.5 562.0,55.0 562.0,51.0 549.0,56.5"/>
+                <polygon class="pano-mod" points="536.0,51.0 549.0,45.5 562.0,51.0 549.0,56.5"/>
+                <circle class="pano-badge" cx="22" cy="46" r="12"/>
+                <text class="pano-lno" x="22" y="46" text-anchor="middle" dominant-baseline="central">01</text>
+                <text class="pano-lname" x="42" y="38" dominant-baseline="central">AI 应用层</text>
+                <text class="pano-lsub" x="42" y="56" dominant-baseline="central">6 个应用模块</text>
+              </g>
+              <g class="pano-plane" data-plane="A">
+                <path class="pano-plane-brk" d="M638 46 H648 V102 H638"/>
+                <rect class="pano-plane-pill" x="654" y="59" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="74" r="10"/>
+                <text class="pano-plane-letter" x="670" y="74" text-anchor="middle" dominant-baseline="central">A</text>
+                <text class="pano-plane-name" x="686" y="74" dominant-baseline="central">智能与开发面</text>
+              </g>
+              <g class="pano-plane" data-plane="B">
+                <path class="pano-plane-brk" d="M638 158 H648 V214 H638"/>
+                <rect class="pano-plane-pill" x="654" y="171" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="186" r="10"/>
+                <text class="pano-plane-letter" x="670" y="186" text-anchor="middle" dominant-baseline="central">B</text>
+                <text class="pano-plane-name" x="686" y="186" dominant-baseline="central">调度与运行面</text>
+              </g>
+              <g class="pano-plane" data-plane="C">
+                <path class="pano-plane-brk" d="M638 270 H648 V326 H638"/>
+                <rect class="pano-plane-pill" x="654" y="283" width="118" height="30" rx="15"/>
+                <circle class="pano-plane-dot" cx="670" cy="298" r="10"/>
+                <text class="pano-plane-letter" x="670" y="298" text-anchor="middle" dominant-baseline="central">C</text>
+                <text class="pano-plane-name" x="686" y="298" dominant-baseline="central">资源与设施面</text>
+              </g>
+            </svg>
+          </div>
+          <div class="col pano-ui" style="flex:0 0 372px">
+            <div class="panel fill">
+              <div class="panel-head">三个能力面<span class="ph-note">点击条目 / 层级高亮对应两层</span></div>
+              <div class="panel-body center">
+                <div class="chips">
+            <div class="chip pano-plane" data-plane="A">
+              <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><circle cx="18.5" cy="17" r="1.6"/><circle cx="6" cy="17.5" r="1.2"/></svg></span>
+              <b>智能与开发面</b>
+              <span>应用层 · 训练平台</span>
+            </div>
+            <div class="chip pano-plane" data-plane="B">
+              <span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7.2 6h9.6M6.2 8.1l4.7 7.8M17.8 8.1l-4.7 7.8"/></svg></span>
+              <b>调度与运行面</b>
+              <span>Ray 引擎 · 容器平台</span>
+            </div>
+            <div class="chip pano-plane" data-plane="C">
+              <span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><circle cx="7.2" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="17" r="1" fill="currentColor" stroke="none"/><path d="M12 10v4"/></svg></span>
+              <b>资源与设施面</b>
+              <span>虚拟服务器 · 物理设施</span>
+            </div>
+                </div>
+                <div class="legend"><span><i></i>纵向流线：自下而上逐层支撑</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>算力类型</th><th>K8s 容器平台</th><th>HAMi · GPU 调度</th><th>KVM 虚机</th><th>物理主机</th></tr>
+            </thead>
+            <tbody>
+          <tr><td>通用 CPU</td><td>CPU 加速容器 ×2</td><td>不适用（仅面向 GPU）</td><td>虚拟化层 · 未绑定具体虚机</td><td>主机 1 / 2 / 3 · CPU 节点</td></tr>
+          <tr><td>NVIDIA GPU</td><td>NVIDIA-GPU 加速容器 ×2</td><td>GPU 共享 · 隔离 · 调度</td><td>KVM-NVIDIA-GPU-openEuler</td><td>主机 2 · 2 × NVIDIA GPU（GPU 虚拟化）</td></tr>
+          <tr><td>国产 GPU</td><td>国产-GPU 加速容器 ×2</td><td>GPU 共享 · 隔离 · 调度</td><td>KVM-国产-GPU-openEuler</td><td>主机 3 · 2 × 国产 GPU（GPU 直通）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+<section class="slide" data-title="阶段时间轴 + 三卡展开" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 从规则系统到智能体的五个阶段</div>
+    <h2 class="s-title">从规则判断到模型学习，技术能力逐步扩展到<span class="hl">多步任务处理</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1980 年代</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span>专家系统</h4>
+          <p>把专家经验写成规则</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1990 年代</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>机器学习</h4>
+          <p>从样本中学习归纳规律</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2012 年前后</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span>深度学习</h4>
+          <p>从大量数据中学习特征</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2013—2022 年</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 9.5h.01M12 9.5h.01M16 9.5h.01"/></svg></span>语言模型</h4>
+          <p>理解语境并接续对话</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2023 年至今</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.6" r="1.4"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span>智能体</h4>
+          <p>拆解任务、调用工具、验证</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid cols-3 fill">
+      <div class="card card--accent card--tint">
+        <h3><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span>规则系统<span class="tag tag-push">人工设定条件</span></h3>
+        <p>把专家经验写成条件，命中哪条走哪条；结论可以逐条追溯到具体规则。</p>
+        <ul><li>按规则核对业务信息</li><li>按条件判断分支与额度</li><li>按材料清单校验缺项</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>发现差异，转人工复核</span></div>
+      </div>
+      <div class="card card--accent card--teal">
+        <h3><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>机器学习<span class="tag tag--teal tag-push">从标注样本归纳规律</span></h3>
+        <p>从样本里归纳规律，输出概率或评分；为什么是这个评分，模型不逐条解释。</p>
+        <ul><li>文本分类与垃圾过滤</li><li>历史样本风险筛查</li><li>评分与倾向预测</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>分类并安排复核顺序</span></div>
+      </div>
+      <div class="card card--accent card--gold">
+        <h3><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span>深度学习<span class="tag tag--gold tag-push">从大量数据中学习特征</span></h3>
+        <p>不需要人工设计特征，适合图像、语音等非结构化材料，训练依赖大量数据与算力。</p>
+        <ul><li>识别照片中的受损部位</li><li>票据与单证影像识别</li><li>录音转写与质检</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>供业务人员复核</span></div>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">叠加使用</span><span>规则定边界，模型给评分，深度学习处理影像与语音；同一业务环节可以叠加两种以上，<span class="hl">结果仍由人复核</span>。</span></div>
+    <div class="legend"><span>按公开资料整理：专家系统与机器学习、深度学习、语言模型、智能体的演进脉络</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="蛇形演进时间轴" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 词向量到多模态的关键节点</div>
+    <h2 class="s-title">从辨认词义到读懂图像，大模型逐步具备<span class="hl">多轮对话与多模态理解</span>能力</h2>
+  </header>
+  <div class="s-body">
+    <div class="snake">
+      <svg class="dg flow-svg snake-svg" viewBox="0 0 1168 476" preserveAspectRatio="none" aria-hidden="true">
+        <path class="f-glow" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128"/>
+        <path class="f-edge" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128"/>
+        <path class="f-flow" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128" marker-end="url(#arr)"/>
+        <circle class="snake-node" cx="310" cy="11" r="6"/>
+        <circle class="snake-node" cx="830" cy="11" r="6"/>
+        <circle class="snake-node" cx="830" cy="158" r="6"/>
+        <circle class="snake-node" cx="310" cy="158" r="6"/>
+        <circle class="snake-node" cx="310" cy="305" r="6"/>
+        <circle class="snake-node" cx="830" cy="305" r="6"/>
+      </svg>
+      <div class="card card--accent card--tint snake-card snake-card--1">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2013</span><b>词向量（Embedding）</b></div>
+          <p>把词映射成向量，<b>算两个向量的距离</b>判断关系远近</p>
+          <p><b>算法</b>　欧氏距离、余弦相似度</p>
+          <p><b>能力变化</b>　从匹配字面到比较语义</p>
+          <div class="sc-foot"><b>业务示例</b>　关联「赔付」与「赔款」</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">
+        <path d="M12 92H96M12 92V10" class="sk-axis"/>
+        <path d="M12 92L58 22" class="sk-line"/>
+        <path d="M12 92L92 52" class="sk-line"/>
+        <path d="M12 92L34 76A26 26 0 0 0 30 68Z" class="sk-fill-soft"/>
+        <path d="M34 76A26 26 0 0 0 30 68" class="sk-gold"/>
+        <circle cx="58" cy="22" r="4" class="sk-fill-pri"/>
+        <circle cx="92" cy="52" r="4" class="sk-fill-pri"/>
+        <text x="58" y="14" text-anchor="middle" class="sk-t">赔付</text>
+        <text x="92" y="66" text-anchor="middle" class="sk-t">赔款</text>
+        <text x="44" y="72" class="sk-t sk-t--gold">θ</text>
+        </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--2">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2017</span><b>Transformer</b></div>
+          <p>每个词<b>同时看全句</b>，按相关性分配注意力权重</p>
+          <p><b>机制</b>　自注意力、多头并行</p>
+          <p><b>能力变化</b>　从顺序读到全局关联</p>
+          <div class="sc-foot"><b>业务示例</b>　区分赔付时间与出险时间</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">
+        <path d="M14 22H90M14 52H90M14 82H90" class="sk-axis"/>
+        <path d="M14 22L90 52" class="sk-line-strong"/>
+        <path d="M14 22L90 22M14 22L90 82M14 52L90 22M14 52L90 52M14 52L90 82M14 82L90 22M14 82L90 52M14 82L90 82" class="sk-line-faint"/>
+        <circle cx="14" cy="22" r="5" class="sk-fill-pri"/>
+        <circle cx="14" cy="52" r="5" class="sk-fill-p2"/>
+        <circle cx="14" cy="82" r="5" class="sk-fill-p2"/>
+        <text x="14" y="12" text-anchor="middle" class="sk-t">时间</text>
+        <text x="90" y="12" text-anchor="middle" class="sk-t">出险</text>
+        <text x="52" y="40" text-anchor="middle" class="sk-t sk-t--gold">权重高</text>
+        </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--3">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2018</span><b>BERT</b></div>
+          <p>遮住部分词，<b>前后文同时读</b>再还原被遮的词</p>
+          <p><b>机制</b>　双向编码、CBOW、N-gram、预训练加微调</p>
+          <p><b>能力变化</b>　从读懂词句到读懂整段</p>
+          <div class="sc-foot"><b>业务示例</b>　识别问题涉及统计口径</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <path d="M20 26C40 20 64 20 84 26" class="sk-line2"/>            <path d="M20 66C40 72 64 72 84 66" class="sk-line2"/>            <path d="M40 38h24v18H40z" class="sk-fill-soft2"/>            <rect x="40" y="38" width="24" height="18" rx="3" class="sk-gold-dash"/>            <text x="52" y="51" text-anchor="middle" class="sk-t sk-t--gold">？</text>            <text x="20" y="20" text-anchor="middle" class="sk-t">前文</text>            <text x="84" y="20" text-anchor="middle" class="sk-t">后文</text>            <text x="52" y="88" text-anchor="middle" class="sk-t sk-t--ink3">双向读入</text>          </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--4">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2020</span><b>GPT-3</b></div>
+          <p>参数规模上台阶，<b>给几个示例</b>就能照着做新任务</p>
+          <p><b>机制</b>　上下文学习、示例提示</p>
+          <p><b>能力变化</b>　从专用模型到通用生成</p>
+          <div class="sc-foot"><b>业务示例</b>　按样例整理口径说明</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="10" y="12" width="84" height="20" rx="4" class="sk-fill-ps"/>            <rect x="10" y="38" width="84" height="20" rx="4" class="sk-fill-ps"/>            <rect x="10" y="64" width="84" height="20" rx="4" class="sk-gold-dash"/>            <text x="52" y="26" text-anchor="middle" class="sk-t sk-t--pri">示例 1</text>            <text x="52" y="52" text-anchor="middle" class="sk-t sk-t--pri">示例 2</text>            <text x="52" y="78" text-anchor="middle" class="sk-t sk-t--gold">新任务</text>            <path d="M52 32V38M52 58V64" class="sk-line2"/>          </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--5">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2022</span><b>ChatGPT</b></div>
+          <p>对话中<b>记住前文</b>，能接着追问并修正回答</p>
+          <p><b>机制</b>　指令微调、人类反馈强化学习</p>
+          <p><b>能力变化</b>　从单轮生成到多轮对话</p>
+          <div class="sc-foot"><b>业务示例</b>　接续「那上年同期呢？」</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="8" y="12" width="62" height="18" rx="5" class="sk-fill-ps"/>            <rect x="34" y="36" width="62" height="18" rx="5" class="sk-fill-pri"/>            <rect x="8" y="60" width="62" height="18" rx="5" class="sk-fill-ps"/>            <rect x="34" y="84" width="62" height="14" rx="5" class="sk-gold-dash"/>            <text x="39" y="25" text-anchor="middle" class="sk-t sk-t--pri sk-t--sm">本期赔付</text>            <text x="65" y="49" text-anchor="middle" class="sk-t sk-t--white sk-t--sm">含往年案件？</text>            <text x="39" y="73" text-anchor="middle" class="sk-t sk-t--pri sk-t--sm">按口径回答</text>            <text x="65" y="94" text-anchor="middle" class="sk-t sk-t--gold sk-t--sm">追问</text>          </svg>
+      </div>
+      <div class="card card--accent card--gold snake-card snake-card--6">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2023—2024</span><b>多模态模型</b></div>
+          <p>把图与文字<b>投到同一空间</b>，按位置对应起来</p>
+          <p><b>机制</b>　视觉编码、分辨率自适应</p>
+          <p><b>能力变化</b>　从读文字到读懂图像与视频</p>
+          <div class="sc-foot"><b>业务示例</b>　报表定位赔付金额；车损照片标出受损部位；视频定位片段</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="10" y="12" width="84" height="58" rx="5" class="sk-box"/>            <path d="M10 34H94M10 52H94M36 12V70M64 12V70" class="sk-axis"/>            <rect x="64" y="34" width="30" height="18" class="sk-fill-gold"/>            <text x="79" y="46" text-anchor="middle" class="sk-t sk-t--gold sk-t--xs">金额</text>            <text x="24" y="27" text-anchor="middle" class="sk-t sk-t--ink3 sk-t--xs">表</text>            <text x="50" y="27" text-anchor="middle" class="sk-t sk-t--ink3 sk-t--xs">格</text>            <text x="52" y="86" text-anchor="middle" class="sk-t">图 → 文字与位置</text>          </svg>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">贯穿示例</span><span>本期赔付金额是否包含往年出险案件？图表识别回答「数据在哪里」，检索增强生成（RAG）查找「适用定义是什么」；口径以机构指标定义为准。</span></div>
+    <div class="legend"><span>按公开资料整理：词向量、Transformer、BERT、GPT-3、ChatGPT、多模态模型的演进节点</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="重点卡 + 纵向演进列表" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 推理模型的开源进展与迭代节奏</div>
+    <h2 class="s-title">算法创新带动模型能力在春节后<span class="hl">集体提速</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="card card--pri" style="flex:0 0 400px">
+        <h3><span class="tag tag--gold">2025 年 1 月</span>推理模型开源发布</h3>
+        <p>开源发布后一周内登顶多国应用商店，随后在约 140 个国家和地区登顶，带动同类模型进入密集迭代期。</p>
+        <div class="c-metric"><b>21<span class="u">天</span></b><span>上线 21 天日活突破千万</span></div>
+        <h4>架构创新</h4>
+        <ul>
+          <li>纯强化学习：不依赖人工标注的推理轨迹，模型自行涌现验证能力</li>
+          <li>冷启动加多阶段强化学习：先用少量样本，再做大规模强化学习</li>
+          <li>开放权重并蒸馏出多个小模型，降低部署门槛</li>
+        </ul>
+        <h4>对业务的意义</h4>
+        <p>混合推理让同一模型兼顾快速答复与深入分析，机构可按任务难度选择思考深度，不必为每类任务各建一套模型。</p>
+        <div class="c-top"><span class="tag">官方表述</span><span class="note">推理与代码能力接近第一梯队闭源模型</span></div>
+      </div>
+      <div class="col grow">
+        <div class="s-kicker">关键版本与带来的应用</div>
+        <div class="timeline-v">
+          <div class="tv-item">
+            <div class="tv-year">2025.04</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 A1</b><span>混合推理：快慢思考同模型</span><span class="tag">按任务切换思考深度</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2025.07</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 系列</b><span>原生融合推理、编码、智能体</span><span class="tag">智能体进业务系统</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2025.08</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 增强版</b><span>混合推理架构，响应更快</span><span class="tag">编程与搜索智能体</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.04</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 旗舰版</b><span>思考与非思考统一到同一版本</span><span class="tag">智能体框架直连</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.06</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 新版</b><span>发布当天适配多家国产算力</span><span class="tag">国产算力直接部署</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.08</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 轻量版</b><span>稀疏与线性注意力混合架构</span><span class="tag">低成本长上下文</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.11</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 D 超大版</b><span>万亿参数，支持百万上下文</span><span class="tag">复杂专业工作场景</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.12</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 轻量版</b><span>国产算力联合训练</span><span class="tag tag--gold">信创环境可部署</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="平台能力条 + 泳道流程" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 平台能力与在线报价案例</div>
+    <h2 class="s-title">应用平台把模型、知识与工具<span class="hl">编排成可运营的业务应用</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="timeline" style="flex:0 0 auto">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2023</span><span>提示词应用与数据集</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2024.04</span><span>可视化工作流</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2025.02</span><span>插件与 Agent 节点</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2025.07</span><span>原生集成 MCP</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2026</span><span>Agent 沙箱与 Skill</span></div></div>
+    </div>
+    <div class="ribbon-card" style="flex:0 0 100px">
+      <span class="tag tag--solid">应用平台</span>
+      <div class="card">
+        <div class="grid cols-5">
+          <div class="ribbon-col"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3zM3.5 12L12 16.5 20.5 12M3.5 16.5L12 21l8.5-4.5"/></svg></span><h4>模型管理</h4><p>接入、比较与切换模型</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h3a2 2 0 0 1 2 2v5"/></svg></span><h4>应用编排</h4><p>提示词、变量与工作流</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7"/></svg></span><h4>知识与检索</h4><p>企业知识库与 RAG</p></div>
+          <div class="ribbon-col"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span><h4>工具与扩展</h4><p>工具调用、插件、Agent</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 4-6"/></svg></span><h4>发布与运营</h4><p>Web/API、日志与评测</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane pane--rel grow" style="padding-top:20px">
+      <span class="tag tag--gold pane-label">车险询报价机器人案例</span>
+      <div class="ix-flow grow">
+        <svg class="ix-svg dg flow-svg" viewBox="0 0 1168 296" role="img" aria-label="在线报价机器人泳道流程图">
+        <g class="ix-lane" data-lane="cust"><rect class="ix-lane-bg" x="12" y="40" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="48" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="71">车主·业务员</text></g>
+        <g class="ix-lane" data-lane="plat"><rect class="ix-lane-bg" x="12" y="108" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="116" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="139">AI 报价平台</text></g>
+        <g class="ix-lane" data-lane="core"><rect class="ix-lane-bg" x="12" y="176" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="184" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="207">核心业务系统</text></g>
+        <g class="ix-col" data-stage="s1"><rect x="116" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s2"><rect x="289" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s3"><rect x="462" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s4"><rect x="635" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s5"><rect x="808" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s6"><rect x="981" y="40" width="173" height="198"/></g>
+        <g class="ix-stage" data-stage="s1"><circle class="ix-sh-dot" cx="128" cy="18" r="10"/><text class="ix-sh-num" x="128" y="18">1</text><text class="ix-sh-txt" x="146" y="18">询价</text><path class="ix-sh-line" d="M116 34 H289"/></g>
+        <g class="ix-stage" data-stage="s2"><circle class="ix-sh-dot" cx="301" cy="18" r="10"/><text class="ix-sh-num" x="301" y="18">2</text><text class="ix-sh-txt" x="319" y="18">报价</text><path class="ix-sh-line" d="M289 34 H462"/></g>
+        <g class="ix-stage" data-stage="s3"><circle class="ix-sh-dot" cx="474" cy="18" r="10"/><text class="ix-sh-num" x="474" y="18">3</text><text class="ix-sh-txt" x="492" y="18">投保</text><path class="ix-sh-line" d="M462 34 H635"/></g>
+        <g class="ix-stage" data-stage="s4"><circle class="ix-sh-dot" cx="647" cy="18" r="10"/><text class="ix-sh-num" x="647" y="18">4</text><text class="ix-sh-txt" x="665" y="18">核保</text><path class="ix-sh-line" d="M635 34 H808"/></g>
+        <g class="ix-stage" data-stage="s5"><circle class="ix-sh-dot" cx="820" cy="18" r="10"/><text class="ix-sh-num" x="820" y="18">5</text><text class="ix-sh-txt" x="838" y="18">收费</text><path class="ix-sh-line" d="M808 34 H981"/></g>
+        <g class="ix-stage" data-stage="s6"><circle class="ix-sh-dot" cx="993" cy="18" r="10"/><text class="ix-sh-num" x="993" y="18">6</text><text class="ix-sh-txt" x="1011" y="18">签单</text><path class="ix-sh-line" d="M981 34 H1154"/></g>
+        <g class="ix-edge" data-from="a1" data-to="a2"><path class="f-glow" d="M202.5 95 V115"/><path class="f-edge" d="M202.5 95 V115"/><path class="f-flow" d="M202.5 95 V115" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="a2" data-to="b2"><path class="f-glow" d="M270.5 139 H307.5"/><path class="f-edge" d="M270.5 139 H307.5"/><path class="f-flow" d="M270.5 139 H307.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="b2" data-to="b3"><path class="f-glow" d="M375.5 163 V183"/><path class="f-edge" d="M375.5 163 V183"/><path class="f-flow" d="M375.5 163 V183" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="b3" data-to="c1"><path class="f-glow" d="M443.5 207 H452 V71 H480.5"/><path class="f-edge" d="M443.5 207 H452 V71 H480.5"/><path class="f-flow" d="M443.5 207 H452 V71 H480.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="c1" data-to="c2"><path class="f-glow" d="M548.5 95 V115"/><path class="f-edge" d="M548.5 95 V115"/><path class="f-flow" d="M548.5 95 V115" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="c2" data-to="d3"><path class="f-glow" d="M548.5 163 V207 H653.5"/><path class="f-edge" d="M548.5 163 V207 H653.5"/><path class="f-flow" d="M548.5 163 V207 H653.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="d3" data-to="d2"><path class="f-glow" d="M721.5 183 V163"/><path class="f-edge" d="M721.5 183 V163"/><path class="f-flow" d="M721.5 183 V163" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="d2" data-to="e1"><path class="f-glow" d="M721.5 115 V71 H826.5"/><path class="f-edge" d="M721.5 115 V71 H826.5"/><path class="f-flow" d="M721.5 115 V71 H826.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="e1" data-to="e3"><path class="f-glow" d="M894.5 95 V183"/><path class="f-edge" d="M894.5 95 V183"/><path class="f-flow" d="M894.5 95 V183" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="e3" data-to="f3"><path class="f-glow" d="M962.5 207 H999.5"/><path class="f-edge" d="M962.5 207 H999.5"/><path class="f-flow" d="M962.5 207 H999.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="f3" data-to="f1"><path class="f-glow" d="M1067.5 183 V95"/><path class="f-edge" d="M1067.5 183 V95"/><path class="f-flow" d="M1067.5 183 V95" marker-end="url(#arr)"/></g>
+        <g class="ix-node" data-id="a1" data-lane="cust" data-stage="s1" data-kind="auto"><rect class="ix-box" x="134.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="202.5" y="64">企微/微应用</text><text class="ix-s" x="202.5" y="81">文字·语音·图片</text></g>
+        <g class="ix-node" data-id="a2" data-lane="plat" data-stage="s1" data-kind="auto"><rect class="ix-box" x="134.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="202.5" y="132">意图识别</text><text class="ix-s" x="202.5" y="149">新保·续保·转保</text></g>
+        <g class="ix-node" data-id="b2" data-lane="plat" data-stage="s2" data-kind="auto"><rect class="ix-box" x="307.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="375.5" y="132">接口与字段映射</text><text class="ix-s" x="375.5" y="149">调度核心业务服务</text></g>
+        <g class="ix-node" data-id="b3" data-lane="core" data-stage="s2"><rect class="ix-box" x="307.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="375.5" y="200">核心接口报价</text><text class="ix-s" x="375.5" y="217">返回报价结果</text></g>
+        <g class="ix-node" data-id="c1" data-lane="cust" data-stage="s3"><rect class="ix-box" x="480.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="548.5" y="64">确认方案</text><text class="ix-s" x="548.5" y="81">可调整或重新报价</text></g>
+        <g class="ix-node" data-id="c2" data-lane="plat" data-stage="s3" data-kind="auto"><rect class="ix-box" x="480.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="548.5" y="132">提交投保</text><text class="ix-s" x="548.5" y="149">生成投保单</text></g>
+        <g class="ix-node" data-id="d3" data-lane="core" data-stage="s4"><rect class="ix-box" x="653.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="721.5" y="200">核保</text><text class="ix-s" x="721.5" y="217">返回核保结果</text></g>
+        <g class="ix-node" data-id="d2" data-lane="plat" data-stage="s4" data-kind="auto"><rect class="ix-box" x="653.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="721.5" y="132">回告核保结果</text><text class="ix-s" x="721.5" y="149">通过后继续</text></g>
+        <g class="ix-node" data-id="e1" data-lane="cust" data-stage="s5"><rect class="ix-box" x="826.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="894.5" y="64">确认缴费</text><text class="ix-s" x="894.5" y="81">线上支付</text></g>
+        <g class="ix-node" data-id="e3" data-lane="core" data-stage="s5"><rect class="ix-box" x="826.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="894.5" y="200">收费</text><text class="ix-s" x="894.5" y="217">确认缴费完成</text></g>
+        <g class="ix-node" data-id="f3" data-lane="core" data-stage="s6"><rect class="ix-box" x="999.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="1067.5" y="200">签发保单</text><text class="ix-s" x="1067.5" y="217">生成电子保单</text></g>
+        <g class="ix-node" data-id="f1" data-lane="cust" data-stage="s6" data-kind="store"><rect class="ix-box" x="999.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="1067.5" y="64">取得电子保单</text><text class="ix-s" x="1067.5" y="81">送达客户</text></g>
+        <!-- 多轮对话提示：AI 主动追问补齐信息 -->
+        <g class="ix-node" data-id="a3" data-lane="cust" data-stage="s2" data-kind="note"><rect class="ix-box" x="295" y="47" width="150" height="48" rx="10"/><text class="ix-n" x="370" y="64">多轮对话追问</text><text class="ix-s" x="370" y="81">补齐方案·证件·车架号</text></g>
+        <g class="ix-edge" data-from="a3" data-to="a1"><path class="f-glow" d="M295 71 H270.5"/><path class="f-edge" d="M295 71 H270.5"/><path class="f-flow" d="M295 71 H270.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="a1" data-to="a3"><path class="f-glow" d="M270.5 85 H295"/><path class="f-edge" d="M270.5 85 H295"/><path class="f-flow" d="M270.5 85 H295" marker-end="url(#arr)"/></g>
+        <!-- 色块图示 -->
+        <g>
+        <rect class="ix-swatch" x="24" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="44" y="267">人工发起与业务系统</text>
+        <rect class="ix-swatch ix-swatch--auto" x="172" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="192" y="267">平台自动处理</text>
+        <rect class="ix-swatch ix-swatch--store" x="284" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="304" y="267">最终产出</text>
+        <rect class="ix-swatch ix-swatch--note" x="372" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="392" y="267">AI 交互提示</text>
+        </g>
+        <!-- 核保处的 AI 提示与转人工 -->
+        <g class="ix-node" data-id="d4" data-lane="core" data-stage="s4" data-kind="note"><rect class="ix-box" x="635" y="246" width="173" height="42" rx="10"/><text class="ix-n" x="721.5" y="260">缺材料提示 / 转人工</text><text class="ix-s" x="721.5" y="277">提示补齐；转核保人员</text></g>
+        <g class="ix-edge" data-from="d3" data-to="d4"><path class="f-glow" d="M721.5 231 V246"/><path class="f-edge" d="M721.5 231 V246"/><path class="f-flow" d="M721.5 231 V246" marker-end="url(#arr)"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 38px;align-items:center;justify-content:center;gap:10px">
+      <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+      <span class="sh-title">应用持续改进</span>
+      <span class="tag">发布应用</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">运行日志与反馈</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">评测修订</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">更新知识与工作流</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="本体关系图 + 规则校验" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 业务四类要素与 R1–R4 规则校验</div>
+    <h2 class="s-title">用对象、关系、条款与规则串起<span class="hl">业务全流程</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="grid cols-4" style="flex:0 0 100px">
+      <div class="card card--tint card--sm">
+        <h4><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/></svg></span>实体类型</h4>
+        <p>投保人 · 保险车辆 · 保单 · 事故 · 赔案 · 单证 · 赔付 · 追偿案件</p>
+      </div>
+      <div class="card card--tint card--sm">
+        <h4><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7"/></svg></span>数据属性</h4>
+        <p>保单号 · 车牌/VIN · 保险期间 · 事故时间 · 保险金额 · 已赔金额</p>
+      </div>
+      <div class="card card--tint card--sm">
+        <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l2.5 8M16 7.5l-2.5 8M8.5 6h7"/></svg></span>对象属性</h4>
+        <p>投保 · 承保 · 关联事故 · 适用条款 · 支持材料 · 赔付 · 追偿</p>
+      </div>
+      <div class="card card--tint card--sm">
+        <h4><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M9 13l2 2 4-4"/></svg></span>约束与行动</h4>
+        <p>橙标 R1–R4 · 按机构制度和适用条款配置</p>
+      </div>
+    </div>
+    <div class="dg-frame fill" style="padding-top:18px">
+      <span class="tag pane-label">业务本体关系图</span>
+      <div class="ix-flow grow">
+        <svg class="ix-svg dg flow-svg" viewBox="0 0 1168 262" role="img" aria-label="车险业务本体关系图">
+        <g class="ix-edge" data-from="tbr" data-to="bd"><path class="f-glow" d="M170 35 H330"/><path class="f-edge" d="M170 35 H330"/><path class="f-flow" d="M170 35 H330" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="bd" data-to="bxc"><path class="f-glow" d="M480 35 H998"/><path class="f-edge" d="M480 35 H998"/><path class="f-flow" d="M480 35 H998" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="sgbz" data-to="pa"><path class="f-glow" d="M170 117 H330"/><path class="f-edge" d="M170 117 H330"/><path class="f-flow" d="M170 117 H330" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="ckds" data-to="pa"><path class="f-glow" d="M170 185 H260 V139 H330"/><path class="f-edge" d="M170 185 H260 V139 H330"/><path class="f-flow" d="M170 185 H260 V139 H330" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="bd" data-to="pa"><path class="f-glow" d="M405 57 V95"/><path class="f-edge" d="M405 57 V95"/><path class="f-flow" d="M405 57 V95" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="pa" data-to="cbrz"><path class="f-glow" d="M570 109 H700 V105 H998"/><path class="f-edge" d="M570 109 H700 V105 H998"/><path class="f-flow" d="M570 109 H700 V105 H998" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="pa" data-to="hdjl"><path class="f-glow" d="M570 139 H700 V169 H998"/><path class="f-edge" d="M570 139 H700 V169 H998"/><path class="f-flow" d="M570 139 H700 V169 H998" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="pa" data-to="lpdz"><path class="f-glow" d="M340 153 V190 H280 V207"/><path class="f-edge" d="M340 153 V190 H280 V207"/><path class="f-flow" d="M340 153 V190 H280 V207" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="pa" data-to="pfjl"><path class="f-glow" d="M450 153 V207"/><path class="f-edge" d="M450 153 V207"/><path class="f-flow" d="M450 153 V207" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="pa" data-to="zhaj"><path class="f-glow" d="M560 153 V190 H620 V207"/><path class="f-edge" d="M560 153 V190 H620 V207"/><path class="f-flow" d="M560 153 V190 H620 V207" marker-end="url(#arr)"/></g>
+        <text class="dg-label" x="250" y="24" text-anchor="middle">投保 1:N</text>
+        <text class="dg-label" x="739" y="24" text-anchor="middle">承保 N:1</text>
+        <text class="dg-label" x="250" y="106" text-anchor="middle">关联事故</text>
+        <text class="n-sub n-w-2" x="396" y="81" text-anchor="end">1:N</text>
+        <rect x="460" y="69" width="110" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="515" y="81" text-anchor="middle">保单 1:N 赔案</text>
+        <text class="n-sub n-w-2" x="768" y="99" text-anchor="middle">N:N</text>
+        <rect x="805" y="85" width="140" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="875" y="97" text-anchor="middle">赔案 N:N 责任条款</text>
+        <text class="n-sub n-w-2" x="768" y="162" text-anchor="middle">1:1</text>
+        <rect x="805" y="148" width="160" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="885" y="160" text-anchor="middle">赔案 1:1 当前核定结论</text>
+        <text class="n-sub n-w-2" x="345" y="155.5" text-anchor="start">1:N</text>
+        <rect x="342" y="158" width="104" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="394" y="170" text-anchor="middle">赔案 1:N 理赔单证</text>
+        <text class="n-sub n-w-2" x="457" y="175.5" text-anchor="start">1:N</text>
+        <rect x="454" y="180" width="104" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="506" y="192" text-anchor="middle">赔案 1:N 赔付记录</text>
+        <text class="n-sub n-w-2" x="700" y="137" text-anchor="middle">1:N</text>
+        <rect x="566" y="158" width="104" height="20" rx="6" class="dg-tag-bg"/><text class="n-sub" x="618" y="170" text-anchor="middle">赔案 1:N 追偿案件</text>
+        <text class="n-sub" x="715" y="229" text-anchor="start">多个责任对象可形成多项追偿</text>
+        <g class="ix-node dg-node dg-node--soft" data-id="zhaj"><rect x="545" y="207" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(558 219) scale(0.833)"><path d="M13.5 5.5l5 5M14.5 4l3.5 3.5M11 8L3.5 15.5l3 3L14 11zM3 21h9"/></g><text class="n-title" x="587" y="229" text-anchor="start" dominant-baseline="central">追偿案件</text></g>
+        <g class="ix-node dg-node dg-node--tint" data-id="tbr"><rect x="20" y="13" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(33 25) scale(0.833)"><path d="M9 8m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M17 9m-2.6 0a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0M16.5 14.6c2.6.3 4.5 2.2 4.5 5.4"/></g><text class="n-title" x="62" y="35" text-anchor="start" dominant-baseline="central">投保人</text></g>
+        <g class="ix-node dg-node dg-node--pri" data-id="bd"><rect x="330" y="13" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(343 25) scale(0.833)" dg-ico--w><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></g><text class="n-title n-w" x="372" y="35" text-anchor="start" dominant-baseline="central">保单</text></g>
+        <g class="ix-node dg-node dg-node--tint" data-id="bxc"><rect x="998" y="13" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(1011 25) scale(0.833)"><path d="M5 15.5l1.5-4A2 2 0 0 1 8.4 10h7.2a2 2 0 0 1 1.9 1.5L19 15.5V19h-2.8v-1.8H7.8V19H5z"/></g><text class="n-title" x="1040" y="35" text-anchor="start" dominant-baseline="central">保险车辆</text></g>
+        <g class="ix-node dg-node dg-node--tint" data-id="sgbz"><rect x="20" y="95" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(33 107) scale(0.833)"><path d="M12 2.5V5M7 3.5l1.5 2M17 3.5l-1.5 2M5 17l1.5-4A2 2 0 0 1 8.4 11.5h7.2a2 2 0 0 1 1.9 1.5L19 17v3h-2.8v-1.8H7.8V21H5z"/></g><text class="n-title" x="62" y="117" text-anchor="start" dominant-baseline="central">事故报案</text></g>
+        <g class="ix-node dg-node dg-node--tint" data-id="ckds"><rect x="20" y="163" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(33 175) scale(0.833)"><path d="M11 11m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M20 20l-4.5-4.5"/></g><text class="n-title" x="62" y="185" text-anchor="start" dominant-baseline="central">查勘定损</text></g>
+        <g class="ix-node dg-node dg-node--acc" data-id="pa"><rect x="330" y="95" width="240" height="58" rx="12"/><g class="dg-ico" transform="translate(343 114) scale(0.833)" dg-ico--w><path d="M5 4h14v17H5zM9 4V2.5h6V4M9 10h6M9 14h6M9 18h4"/></g><text class="n-title n-w" x="372" y="124" text-anchor="start" dominant-baseline="central">赔案</text></g>
+        <g class="ix-node dg-node dg-node--soft" data-id="cbrz"><rect x="998" y="83" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(1011 95) scale(0.833)"><path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3zM3.5 12L12 16.5 20.5 12M3.5 16.5L12 21l8.5-4.5"/></g><text class="n-title" x="1040" y="105" text-anchor="start" dominant-baseline="central">承保责任</text></g>
+        <g class="ix-node dg-node dg-node--soft" data-id="hdjl"><rect x="998" y="147" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(1011 159) scale(0.833)"><path d="M5 4h14v17H5zM9 4V2.5h6V4M9 13l2 2 4-4"/></g><text class="n-title" x="1040" y="169" text-anchor="start" dominant-baseline="central">核定结论</text></g>
+        <g class="ix-node dg-node dg-node--soft" data-id="lpdz"><rect x="205" y="207" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(218 219) scale(0.833)"><path d="M6 2h8l4 4v16H6zM14 2v4h4M9 12h6M9 16h6"/></g><text class="n-title" x="247" y="229" text-anchor="start" dominant-baseline="central">理赔单证</text></g>
+        <g class="ix-node dg-node dg-node--soft" data-id="pfjl"><rect x="375" y="207" width="150" height="44" rx="10"/><g class="dg-ico" transform="translate(388 219) scale(0.833)"><path d="M12 5m-8 3a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7"/></g><text class="n-title" x="417" y="229" text-anchor="start" dominant-baseline="central">赔付记录</text></g>
+        <g class="dg-pill"><rect x="412" y="59" width="40" height="20" rx="10"/><text class="n-title n-w" x="432" y="69" text-anchor="middle" dominant-baseline="central">R1</text></g>
+        <g class="dg-pill"><rect x="705" y="83" width="40" height="20" rx="10"/><text class="n-title n-w" x="725" y="93" text-anchor="middle" dominant-baseline="central">R2</text></g>
+        <g class="dg-pill"><rect x="705" y="145" width="40" height="20" rx="10"/><text class="n-title n-w" x="725" y="155" text-anchor="middle" dominant-baseline="central">R3</text></g>
+        <g class="dg-pill"><rect x="298" y="158" width="40" height="20" rx="10"/><text class="n-title n-w" x="318" y="168" text-anchor="middle" dominant-baseline="central">R4</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="rule-bar" style="flex:0 0 46px">
+      <span class="rb-title">R1–R4 规则校验示例 ｜</span>
+      <span class="rule-item"><span class="rule-no">R1</span><b>保单生效期覆盖事故时间</b></span>
+      <span class="rule-item"><span class="rule-no">R2</span><b>事故原因与承保责任范围匹配</b></span>
+      <span class="rule-item"><span class="rule-no">R3</span><b>按定损、责任限额及免赔约定核算</b></span>
+      <span class="rule-item"><span class="rule-no">R4</span><b>关键材料缺失或信息矛盾，转人工核验</b></span>
+    </div>
+    <div class="card card--sm" style="flex:0 0 86px">
+      <div class="row" style="align-items:center;gap:10px;margin-bottom:6px">
+        <span class="tag tag--solid">本体建好后成果</span>
+        <p>智能体定位车辆与保单，关联责任条款和证据，核验限额与免赔约束，生成理赔建议及依据。</p>
+      </div>
+      <div class="row" style="align-items:center;gap:6px">
+        <span class="tag">定位车辆与保单</span>
+        <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+        <span class="tag">关联责任条款和证据</span>
+        <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+        <span class="tag">核验限额与免赔约束</span>
+        <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+        <span class="tag">生成理赔建议及依据</span>
+        <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+        <span class="tag tag--gold">核赔人员复核后决定</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="诱因对策 + 核对步骤" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 幻觉的五类诱因与核对办法</div>
+    <h2 class="s-title">模型按概率生成文字，<span class="hl">缺少依据时</span>也可能给出肯定答复</h2>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="pane" style="flex:1 1 0">
+        <div class="sub-head">
+          <span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
+          <span class="sh-title">五类常见诱因</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">为什么会答错　→　如何降低风险</span>
+        </div>
+        <div class="col grow">
+          <div class="row-card">
+            <span class="n-circle">1</span>
+            <span class="rc-name">概率生成</span>
+            <p>沿用常见表述，<br>可能编出并不存在的依据</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">逐项核对原文，<br>缺少依据时说明不确定</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">2</span>
+            <span class="rc-name">上下文缺失或失真</span>
+            <p>材料过期、相互矛盾，<br>或遗漏关键限制条件</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">核对最新版本的材料，<br>补齐适用条件与例外</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">3</span>
+            <span class="rc-name">检索偏差</span>
+            <p>找到内容相似的材料，<br>却可能不适用于当前问题</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">限定范围筛选，结合关键词<br>检索与重排序</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">4</span>
+            <span class="rc-name">提问有歧义</span>
+            <p>问题有多种解读，<br>模型可能自行假定其中一种</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">先追问缺失的事实，<br>再确认问题</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">5</span>
+            <span class="rc-name">垂域语义缺失</span>
+            <p>专业语料不足时，<br>可能混淆相近的专业概念</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">建设领域语义库，<br>用专业样本微调</span>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="flex:0 0 392px">
+        <div class="card card--tint grow">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4zM8 9h8M8 13h5"/></svg></span>两类表现<span class="tag tag--gold tag-push">幻 觉</span></h4>
+          <p><b>忠实性幻觉</b>　未遵循所给材料，答非所问</p>
+          <p><b>事实性幻觉</b>　与客观事实不符，编造出处</p>
+          <p class="note">按这两个维度评测幻觉</p>
+        </div>
+        <div class="card card--tint grow">
+          <h4><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></span>成因贯穿三个阶段</h4>
+          <div class="row">
+            <span class="tag">数据准备</span>
+            <p>训练语料有错、过期或覆盖不足</p>
+          </div>
+          <div class="row">
+            <span class="tag">模型训练</span>
+            <p>按概率预测语言，不做事实验证</p>
+          </div>
+          <div class="row">
+            <span class="tag">推理生成</span>
+            <p>长链条累积偏差，压缩后更易失真</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pane pane--gold" style="flex:0 0 138px">
+      <div class="sub-head">
+        <span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M20 12v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h9"/></svg></span>
+        <span class="sh-title">答复前三步核对</span>
+        <span class="sh-line"></span>
+        <span class="sh-note">依据决定后续动作</span>
+      </div>
+      <div class="row grow">
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">1</span>
+          <span><b>查原文</b><br><span class="note">找到所引的原始出处</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">2</span>
+          <span><b>核版本</b><br><span class="note">确认材料现行有效</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">3</span>
+          <span><b>确认适用条件</b><br><span class="note">对照本次问题的情形</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span><span class="tag tag--ok">依据充分且适用</span> 引用原文答复，并标明出处<br><span class="tag tag--warn">依据缺失或冲突</span> 暂停答复，转人工复核</span>
+        </div>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">结论</span><span>幻觉难以彻底消除，只能持续降低；答复前先核对，<b>依据不足就转人工</b>。</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="角色分工 + 责任矩阵" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 三方分工与五项能力责任矩阵</div>
+    <h2 class="s-title">三类角色解决<span class="hl">谁来做</span>，五项能力决定能做成什么</h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row" style="flex:0 0 132px">
+      <div class="card card--tint" style="flex:1 1 0">
+        <h4><span class="n-circle">1</span>业务方<span class="note">提出需求的人</span></h4>
+        <p>说清场景目标与成功判据</p>
+        <p class="note">产出：痛点与授权、样本与反馈、验收单</p>
+      </div>
+      <div class="card card--teal" style="flex:1 1 0">
+        <h4><span class="n-circle n-circle--teal">2</span>转化团队<span class="note">业务翻译 · 定义 · 探索</span></h4>
+        <p>把业务语言整理成可交付的需求</p>
+        <p class="note">产出：需求文档、口径与案例</p>
+      </div>
+      <div class="card card--gold" style="flex:1 1 0">
+        <h4><span class="n-circle n-circle--gold">3</span>研发团队<span class="note">技术实现 · 快速交付</span></h4>
+        <p>把需求做成可运行的应用</p>
+        <p class="note">产出：原型、组件与回测报告</p>
+      </div>
+    </div>
+    <div class="tbl-wrap fill">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:26%">五项能力</th><th style="width:10%">业务方</th><th style="width:12%">转化团队</th><th style="width:11%">研发团队</th><th>这一轮的产出</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 业务解读<span class="note">　从经验到共识</span></td><td><span class="tag tag--solid">主责</span></td><td><span class="tag">配合</span></td><td><span class="note">不参与</span></td><td>目标范围、边界、能力点、验收标准</td></tr>
+          <tr><td>② 场景构建<span class="note">　从想法到原型</span></td><td><span class="tag">配合</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>流程编排、提示与字段契约、接口规范</td></tr>
+          <tr><td>③ 效果验证<span class="note">　从演示到可量化</span></td><td><span class="tag">配合</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>先定基线，再逐环节对比，复测由独立团队承担</td></tr>
+          <tr><td>④ 资产沉淀<span class="note">　从项目到可复用</span></td><td><span class="note">不参与</span></td><td><span class="tag tag--solid">主责</span></td><td><span class="tag">配合</span></td><td>知识入库、组件封装、口径定稿、版本锁定</td></tr>
+          <tr><td>⑤ 能力复用<span class="note">　从交付到下次更快</span></td><td><span class="note">不参与</span></td><td><span class="tag">配合</span></td><td><span class="tag tag--solid">主责</span></td><td>直接调用、改配置，问题回流成下一版资产</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="strip">
+      <span>三方同一时刻各就各位；五项能力是横向底座，与上方五步一一对应</span>
+      <span class="note">主责：对产出负责　·　配合：提供输入或承接一部分　·　不参与：不参与这一步</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="四层地基 + 语义层示例" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 四层地基与统一语义层建设</div>
+    <h2 class="s-title">四层地基逐层夯实，<span class="hl">语义层</span>是重中之重</h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row fill">
+      <div class="card card--tint" style="flex:0 0 420px">
+        <div class="sub-head">
+          <span class="sh-title">四层地基，逐层向上夯实</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">越往上越难建，也越值钱</span>
+        </div>
+        <div class="row grow">
+          <div class="lstack">
+            <div class="layer layer--deep">
+              <span class="n-circle">4</span>
+              <div><b>知识</b><span>按规矩办事：把经验与规则组装成知识单元</span></div>
+            </div>
+            <div class="layer layer--pri">
+              <span class="n-circle n-circle--gold">3</span>
+              <div><b>语义底座</b><span>定义业务对象与关系，统一口径</span></div>
+            </div>
+            <div class="layer">
+              <span class="n-circle">2</span>
+              <div><b>高质量数据集</b><span>清洗、结构化、打标分级，加工成资产</span></div>
+            </div>
+            <div class="layer">
+              <span class="n-circle">1</span>
+              <div><b>原料数据</b><span>盘清各系统数据资产：明细、限额与单证</span></div>
+            </div>
+          </div>
+          <div class="vrail">
+            <svg class="flow-svg" viewBox="0 0 18 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="f-glow" d="M9 114 V 8"/>
+              <path class="f-edge" d="M9 114 V 8"/>
+              <path class="f-flow" d="M9 114 V 8" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="col grow">
+        <div class="grid cols-2 grow">
+          <div class="card card--sm">
+            <div class="sub-head"><span class="sh-title">什么是知识</span><span class="sh-line"></span></div>
+            <p>知识＝把业务经验与规则固化成模型<b>可理解、可校验、可调用</b>的判断依据</p>
+            <div class="mini-grid">
+              <div class="mini-cell"><b>事实数据型</b><span>客观、可核对的事实与记录</span></div>
+              <div class="mini-cell"><b>规则制度型</b><span>成文化、可校验的约束</span></div>
+              <div class="mini-cell"><b>案例先例型</b><span>已决事项，可类比参照</span></div>
+              <div class="mini-cell"><b>专家经验型</b><span>资深判断逻辑，需显式化</span></div>
+            </div>
+          </div>
+          <div class="card card--tint card--sm">
+            <div class="sub-head"><span class="sh-title">为什么需要语义层</span><span class="sh-line"></span></div>
+            <p>语义层＝数据与业务语言之间的稳定映射</p>
+            <div class="blist">
+              <div class="blist-row"><b>口径漂移</b><span>同一指标，不同系统各说各话</span></div>
+              <div class="blist-row"><b>AI 幻觉</b><span>口径冲突，导致回答不可靠</span></div>
+              <div class="blist-row"><b>重复对接</b><span>人工对口径成本高，工具间 N×N 对接</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid cols-2 grow">
+          <div class="card card--sm">
+            <div class="sub-head"><span class="sh-title">统一语义层：开放规范（孵化中）</span><span class="sh-line"></span></div>
+            <p class="note">厂商中立的语义模型规范（YAML / JSON，Apache 2.0）：一处定义、处处一致</p>
+            <div class="mini-grid">
+              <div class="mini-cell mini-cell--teal">指标 Metrics</div>
+              <div class="mini-cell mini-cell--teal">维度 Dimensions</div>
+              <div class="mini-cell mini-cell--teal">关系 Relationships</div>
+              <div class="mini-cell mini-cell--teal">ai_context：同义词与说明</div>
+            </div>
+            <p class="note"><b>多方言表达式</b>　可对接现有工具与 BI，不必推倒重来</p>
+          </div>
+          <div class="code-box">
+            <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">semantics.yaml</span></div>
+            <div class="code-body">
+              <p>name: 财险语义模型</p>
+              <p>datasets:</p>
+              <p>　- name: 保单</p>
+              <p>　　fields:</p>
+              <p>　　　- name: 险种</p>
+              <p>　　　　ai_context: { synonyms: ["产品类型", "险别"] }</p>
+              <p>metrics:</p>
+              <p>　- name: 保费收入</p>
+              <p>　　expression: SUM(保单.保费)</p>
+              <p>　　ai_context: { synonyms: ["保费", "保费规模"] }</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 124px">
+      <div class="card card--tint card--sm" style="flex:1.2 1 0">
+        <h4>第一、二层：原料数据与高质量数据集<span class="tag tag--gold tag-push">地基一、二层</span></h4>
+        <p><span class="tag">① 原料数据</span>　盘清各系统数据资产：明细、限额与单证，源头与口径明确</p>
+        <p><span class="tag">② 高质量数据集</span>　清洗、结构化、打标分级，形成客户实体库、赔案数据集等可复用样本</p>
+        <p class="note">合规底线：来源、授权、脱敏、版本全程可追溯</p>
+      </div>
+      <div class="card card--teal card--sm" style="flex:1 1 0">
+        <h4>落地实践：垂直领域语义建设<span class="tag tag--teal tag-push">进行中</span></h4>
+        <p>① 领域知识与词汇语义化，对齐险种、责任、条款</p>
+        <p>② 微调领域向量化模型，辅助语义层检索与匹配</p>
+        <p>③ 为大模型提供依据锚定，答复带出处；问答与报告共用口径</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="验证卡 + 对照表 + 三种决策" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 推广前的四项验证与三种决策</div>
+    <h2 class="s-title">质量达标、风险可控、成本合理，<span class="hl">复测通过再推广</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row" style="flex:0 0 108px">
+      <div class="card card--tint card--sm" style="flex:0 0 204px">
+        <h4><span class="n-circle n-circle--teal">承</span>地基就位，小范围试点</h4>
+        <p>验证对象是场景资产在真实任务上的成效</p>
+      </div>
+      <div class="grid cols-4 grow">
+        <div class="card card--sm">
+          <h4><span class="n-circle">1</span>基线与样本</h4>
+          <p>验什么：常规、例外与高风险任务</p>
+          <p class="note">怎么验：先记基线，再定试点样本</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">2</span>业务成效</h4>
+          <p>验什么：效率、质量、人工投入</p>
+          <p class="note">怎么验：同任务与基线逐环节对比</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">3</span>风险与成本</h4>
+          <p>验什么：权限、数据流向、异常接管</p>
+          <p class="note">怎么验：核验调用链、计费与转人工</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">4</span>独立复测</h4>
+          <p>验什么：改善能否在独立样本重现</p>
+          <p class="note">怎么验：另一团队、另一批样本复测</p>
+        </div>
+      </div>
+    </div>
+    <div class="row fill">
+      <div class="card card--tint" style="flex:2 1 0">
+        <div class="sub-head">
+          <span class="sh-title">统一口径对照</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">任务难度、观察周期与验收标准保持可比</span>
+        </div>
+        <div class="tbl-wrap fill">
+          <table class="tbl">
+            <thead><tr><th style="width:18%">指标</th><th>原流程基线</th><th>试点</th><th>独立复测</th></tr></thead>
+            <tbody>
+              <tr><td>处理时长</td><td>记录从受理到完成的用时</td><td>计入等待、复核与返工</td><td>验证时长改善能否保持</td></tr>
+              <tr><td>差错与返工</td><td>记录差错率和返工率</td><td>按同一标准核对错误与遗漏</td><td>确认关键差错未超限</td></tr>
+              <tr><td>人工复核</td><td>记录复核比例与耗时</td><td>统计复核、转人工及耗时</td><td>确认工作量在承载范围内</td></tr>
+              <tr><td>单件成本</td><td>核算原流程每件合格成本</td><td>计入调用、集成、运维和人工</td><td>验证扩量后成本仍可接受</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col" style="flex:1 1 0">
+        <div class="card card--sm grow">
+          <h4>谁来验：四方各管一段</h4>
+          <p><span class="tag">业务方</span>　定基线、看成效、判断是否值得推广</p>
+          <p><span class="tag">转化团队</span>　冻结口径与案例版本，复测前不再变更</p>
+          <p><span class="tag">研发团队</span>　建样本、跑试点、记录数据与异常</p>
+          <p><span class="tag">复核方</span>　由未参与本场景的团队换样本复测</p>
+        </div>
+        <div class="card card--gold card--sm grow">
+          <h4>何时算过：四项同时达标</h4>
+          <p>① 成效可量化　② 风险有兜底　③ 成本可承受　④ 复测能重现</p>
+          <p class="note">任一项不达标不推广；推广与整改中的问题样本回流，进入 ⑤</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 100px">
+      <div class="card card--sm card--top-ok" style="flex:1 1 0">
+        <h4><span class="tag tag--ok">达标且可复用</span>分批推广<span class="tag tag-push">去向 → ⑤ 如何迭代</span></h4>
+        <p>推广后持续监测，保留回退和人工接管；经验回流数据集</p>
+      </div>
+      <div class="card card--sm card--top-warn" style="flex:1 1 0">
+        <h4><span class="tag tag--warn">证据不足或有差距</span>整改复测<span class="tag tag-push">去向 → 回到复测</span></h4>
+        <p>补齐证据、修正方案后，按同一口径重新验证</p>
+      </div>
+      <div class="card card--sm card--top-bad" style="flex:1 1 0">
+        <h4><span class="tag tag--bad">重大风险未解</span>暂停或退出<span class="tag tag-push">去向 → 风险解除后再议</span></h4>
+        <p>先解除风险，再决定是否继续；运行期的停用与退出条件见 ⑤</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="交错节点足迹时间轴" data-chapter="03 组件库">
+  <header class="s-head">
+    <div class="s-kicker">03 组件库 · 团队三年实践足迹总览</div>
+    <h2 class="s-title">三年多足迹一览：从<span class="hl">算力底座</span>走向业务智能体</h2>
+  </header>
+  <div class="s-body">
+    <div class="il-wrap">
+        <svg class="dg flow-svg" viewBox="0 0 1168 548" preserveAspectRatio="none" aria-hidden="true">      <path class="f-edge" d="M584 470 L584 452 L102 452 Q84 452 84 434 L84 280"/><path class="f-flow" d="M584 470 L584 452 L102 452 Q84 452 84 434 L84 280" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L185.3 452 Q167.3 452 167.3 434 L167.3 432"/><path class="f-flow" d="M584 470 L584 452 L185.3 452 Q167.3 452 167.3 434 L167.3 432" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L268.7 452 Q250.7 452 250.7 434 L250.7 232"/><path class="f-flow" d="M584 470 L584 452 L268.7 452 Q250.7 452 250.7 434 L250.7 232" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L352 452 Q334 452 334 434 L334 396"/><path class="f-flow" d="M584 470 L584 452 L352 452 Q334 452 334 434 L334 396" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L435.3 452 Q417.3 452 417.3 434 L417.3 204"/><path class="f-flow" d="M584 470 L584 452 L435.3 452 Q417.3 452 417.3 434 L417.3 204" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L518.7 452 Q500.7 452 500.7 434 L500.7 378"/><path class="f-flow" d="M584 470 L584 452 L518.7 452 Q500.7 452 500.7 434 L500.7 378" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 194"/><path class="f-flow" d="M584 470 L584 194" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L649.3 452 Q667.3 452 667.3 434 L667.3 378"/><path class="f-flow" d="M584 470 L584 452 L649.3 452 Q667.3 452 667.3 434 L667.3 378" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L732.7 452 Q750.7 452 750.7 434 L750.7 204"/><path class="f-flow" d="M584 470 L584 452 L732.7 452 Q750.7 452 750.7 434 L750.7 204" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L816 452 Q834 452 834 434 L834 396"/><path class="f-flow" d="M584 470 L584 452 L816 452 Q834 452 834 434 L834 396" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L899.3 452 Q917.3 452 917.3 434 L917.3 232"/><path class="f-flow" d="M584 470 L584 452 L899.3 452 Q917.3 452 917.3 434 L917.3 232" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L982.7 452 Q1000.7 452 1000.7 434 L1000.7 432"/><path class="f-flow" d="M584 470 L584 452 L982.7 452 Q1000.7 452 1000.7 434 L1000.7 432" marker-end="url(#arr)"/>      <path class="f-edge" d="M584 470 L584 452 L1066 452 Q1084 452 1084 434 L1084 280"/><path class="f-flow" d="M584 470 L584 452 L1066 452 Q1084 452 1084 434 L1084 280" marker-end="url(#arr)"/>      <path class="f-glow" d="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312"/><path class="f-edge" d="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312"/><path class="f-flow f-flow--pri" d="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312" marker-end="url(#arr-pri)"/>      <circle class="f-packet" r="3.5"><animateMotion dur="7.2s" begin="0s" repeatCount="indefinite" path="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312"/></circle>      <circle class="f-packet" r="3.5"><animateMotion dur="7.2s" begin="2.4s" repeatCount="indefinite" path="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312"/></circle>      <circle class="f-packet" r="3.5"><animateMotion dur="7.2s" begin="4.8s" repeatCount="indefinite" path="M40 312 L84 312 L113.7 312 Q125.7 312 125.7 300 L125.7 296 Q125.7 284 137.7 284 L167.3 284 L197 284 Q209 284 209 272 L209 276 Q209 264 221 264 L250.7 264 L280.3 264 Q292.3 264 292.3 252 L292.3 260 Q292.3 248 304.3 248 L334 248 L363.7 248 Q375.7 248 375.7 236 L375.7 248 Q375.7 236 387.7 236 L417.3 236 L447 236 Q459 236 459 224 L459 242 Q459 230 471 230 L500.7 230 L530.3 230 Q542.3 230 542.3 218 L542.3 238 Q542.3 226 554.3 226 L584 226 L613.7 226 Q625.7 226 625.7 238 L625.7 218 Q625.7 230 637.7 230 L667.3 230 L697 230 Q709 230 709 242 L709 224 Q709 236 721 236 L750.7 236 L780.3 236 Q792.3 236 792.3 248 L792.3 236 Q792.3 248 804.3 248 L834 248 L863.7 248 Q875.7 248 875.7 260 L875.7 252 Q875.7 264 887.7 264 L917.3 264 L947 264 Q959 264 959 276 L959 272 Q959 284 971 284 L1000.7 284 L1030.3 284 Q1042.3 284 1042.3 296 L1042.3 300 Q1042.3 312 1054.3 312 L1084 312 L1128 312"/></circle>      <line class="f-edge" x1="84" y1="272" x2="84" y2="298"/><circle class="il-ring" r="14" cx="84" cy="312"/><circle class="il-dot" r="10.5" cx="84" cy="312"/><text class="il-num" x="84" y="312" text-anchor="middle" dominant-baseline="central">01</text>      <line class="f-edge" x1="167.3" y1="298" x2="167.3" y2="324"/><circle class="il-ring" r="14" cx="167.3" cy="284"/><circle class="il-dot" r="10.5" cx="167.3" cy="284"/><text class="il-num" x="167.3" y="284" text-anchor="middle" dominant-baseline="central">02</text>      <line class="f-edge" x1="250.7" y1="224" x2="250.7" y2="250"/><circle class="il-ring" r="14" cx="250.7" cy="264"/><circle class="il-dot" r="10.5" cx="250.7" cy="264"/><text class="il-num" x="250.7" y="264" text-anchor="middle" dominant-baseline="central">03</text>      <line class="f-edge" x1="334" y1="262" x2="334" y2="288"/><circle class="il-ring" r="14" cx="334" cy="248"/><circle class="il-dot" r="10.5" cx="334" cy="248"/><text class="il-num" x="334" y="248" text-anchor="middle" dominant-baseline="central">04</text>      <line class="f-edge" x1="417.3" y1="196" x2="417.3" y2="222"/><circle class="il-ring" r="14" cx="417.3" cy="236"/><circle class="il-dot" r="10.5" cx="417.3" cy="236"/><text class="il-num" x="417.3" y="236" text-anchor="middle" dominant-baseline="central">05</text>      <line class="f-edge" x1="500.7" y1="244" x2="500.7" y2="270"/><circle class="il-ring" r="14" cx="500.7" cy="230"/><circle class="il-dot" r="10.5" cx="500.7" cy="230"/><text class="il-num" x="500.7" y="230" text-anchor="middle" dominant-baseline="central">06</text>      <line class="f-edge" x1="584" y1="186" x2="584" y2="212"/><circle class="il-ring" r="14" cx="584" cy="226"/><circle class="il-dot" r="10.5" cx="584" cy="226"/><text class="il-num" x="584" y="226" text-anchor="middle" dominant-baseline="central">07</text>      <line class="f-edge" x1="667.3" y1="244" x2="667.3" y2="270"/><circle class="il-ring" r="14" cx="667.3" cy="230"/><circle class="il-dot" r="10.5" cx="667.3" cy="230"/><text class="il-num" x="667.3" y="230" text-anchor="middle" dominant-baseline="central">08</text>      <line class="f-edge" x1="750.7" y1="196" x2="750.7" y2="222"/><circle class="il-ring" r="14" cx="750.7" cy="236"/><circle class="il-dot" r="10.5" cx="750.7" cy="236"/><text class="il-num" x="750.7" y="236" text-anchor="middle" dominant-baseline="central">09</text>      <line class="f-edge" x1="834" y1="262" x2="834" y2="288"/><circle class="il-ring" r="14" cx="834" cy="248"/><circle class="il-dot" r="10.5" cx="834" cy="248"/><text class="il-num" x="834" y="248" text-anchor="middle" dominant-baseline="central">10</text>      <line class="f-edge" x1="917.3" y1="224" x2="917.3" y2="250"/><circle class="il-ring" r="14" cx="917.3" cy="264"/><circle class="il-dot" r="10.5" cx="917.3" cy="264"/><text class="il-num" x="917.3" y="264" text-anchor="middle" dominant-baseline="central">11</text>      <line class="f-edge" x1="1000.7" y1="298" x2="1000.7" y2="324"/><circle class="il-ring" r="14" cx="1000.7" cy="284"/><circle class="il-dot" r="10.5" cx="1000.7" cy="284"/><text class="il-num" x="1000.7" y="284" text-anchor="middle" dominant-baseline="central">12</text>      <line class="f-edge" x1="1084" y1="272" x2="1084" y2="298"/><circle class="il-ring" r="14" cx="1084" cy="312"/><circle class="il-dot" r="10.5" cx="1084" cy="312"/><text class="il-num" x="1084" y="312" text-anchor="middle" dominant-baseline="central">13</text>      <g class="dg-node dg-node--pri"><rect x="464" y="470" width="240" height="60" rx="14"/><text class="n-title n-w" x="584" y="491" text-anchor="middle" dominant-baseline="central">联合项目团队</text><text class="n-sub n-w-2" x="584" y="514" text-anchor="middle" dominant-baseline="central">团队自主实践与交付</text></g>      </svg>
+      <div class="card card--accent il-card il-1">
+        <span class="tag tag--solid">2023-05</span>
+        <h4>业务知识库</h4>
+        <p>知识问答落地<br>赋能营销</p>
+      </div>
+      <div class="card card--accent il-card il-2">
+        <span class="tag tag--solid">2024-11</span>
+        <h4>私有算力平台</h4>
+        <p>搭建本地算力环境</p>
+      </div>
+      <div class="card card--accent il-card il-3">
+        <span class="tag tag--solid">2025-01</span>
+        <h4>行业知识库</h4>
+        <p>知识库落地</p>
+      </div>
+      <div class="card card--accent il-card il-4">
+        <span class="tag tag--solid">2025-04</span>
+        <h4>数据问答原型</h4>
+        <p>原型开发</p>
+      </div>
+      <div class="card card--accent il-card il-5">
+        <span class="tag tag--solid">2025-05</span>
+        <h4>推理模型部署</h4>
+        <p>多卡部署与调优</p>
+      </div>
+      <div class="card card--accent il-card il-6">
+        <span class="tag tag--solid">2025-06</span>
+        <h4>第一版向量模型</h4>
+        <p>完成训练</p>
+      </div>
+      <div class="card card--accent il-card il-7">
+        <span class="tag tag--solid">2025-07～08</span>
+        <h4>出单流程验证</h4>
+        <p>技术可行性验证</p>
+      </div>
+      <div class="card card--accent il-card il-8">
+        <span class="tag tag--solid">2025-09～11</span>
+        <h4>出单机器人</h4>
+        <p>基于企微开发</p>
+      </div>
+      <div class="card card--accent il-card il-9">
+        <span class="tag tag--solid">2025-10</span>
+        <h4>风控辅助应用</h4>
+        <p>完成业务应用验证</p>
+      </div>
+      <div class="card card--accent il-card il-10">
+        <span class="tag tag--solid">2025-12</span>
+        <h4>移动端数据问答</h4>
+        <p>上线运行</p>
+      </div>
+      <div class="card card--accent il-card il-11">
+        <span class="tag tag--solid">2026-05</span>
+        <h4>条款生成智能体</h4>
+        <p>条款知识库建设</p>
+      </div>
+      <div class="card card--accent il-card il-12">
+        <span class="tag tag--solid">2026-09</span>
+        <h4>语义层技术探索</h4>
+        <p>相关技术研究</p>
+      </div>
+      <div class="card card--accent il-card il-13">
+        <span class="tag tag--solid">2026-10</span>
+        <h4>条款检核智能体</h4>
+        <p>合规知识库建设</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide slide--section" data-title="交付与沉淀" data-chapter="04 交付与沉淀">
   <div class="sec-wrap">
     <div class="sec-kicker">PART 04</div>
@@ -531,7 +1660,7 @@
       <div class="kpi kpi--hl"><div class="kpi-num">1280<span class="u">×720</span></div><div class="kpi-lbl">固定画布</div><div class="kpi-note">16:9 传统 PPT 比例</div></div>
       <div class="kpi"><div class="kpi-num">1168<span class="u">×574</span></div><div class="kpi-lbl">固定内容区</div><div class="kpi-note">超出即在缩略图标红</div></div>
       <div class="kpi"><div class="kpi-num">2<span class="u">套</span></div><div class="kpi-lbl">配色主题</div><div class="kpi-note">蓝白 / 紫金</div></div>
-      <div class="kpi"><div class="kpi-num">9<span class="u">个</span></div><div class="kpi-lbl">历史组件</div><div class="kpi-note">可复用的整页模板</div></div>
+      <div class="kpi"><div class="kpi-num">20<span class="u">个</span></div><div class="kpi-lbl">历史组件</div><div class="kpi-note">可复用的整页模板</div></div>
     </div>
     <div class="tbl-wrap fill">
       <table class="tbl">
@@ -586,7 +1715,7 @@
             <li>历史组件登记与自动索引</li>
             <li>金、青、紫点缀色体系</li>
           </ul>
-          <div class="c-metric"><b>9<span class="u">个</span></b><span>可复用历史组件</span></div>
+          <div class="c-metric"><b>20<span class="u">个</span></b><span>可复用历史组件</span></div>
           <div class="c-top"><span class="tag tag--accent">当前版本</span></div>
         </div>
       </div>
@@ -596,11 +1725,11 @@
         <div class="card">
           <h4>强讲解、易沉淀</h4>
           <ul>
-            <li>泳道流程图点击高亮关联元素</li>
+            <li>泳道、关系图与全景架构联动高亮</li>
             <li>箭头与连线质感优化</li>
             <li>沉淀更多行业版式</li>
           </ul>
-          <div class="c-metric"><b>1<span class="u">张</span></b><span>可交互泳道流程图</span></div>
+          <div class="c-metric"><b>4<span class="u">张</span></b><span>可交互图示</span></div>
           <div class="c-top"><span class="tag tag--ok">持续迭代</span></div>
         </div>
       </div>

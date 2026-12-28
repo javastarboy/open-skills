@@ -1,0 +1,23 @@
+{
+  "slug": "focus-card-timeline",
+  "name": "重点卡 + 纵向演进列表",
+  "when": "左侧一张深色重点卡（日期、指标、要点、意义）+ 右侧纵向时间线列表（版本 + 说明 + 标签）",
+  "keywords": [
+    "重点卡",
+    "纵向时间线",
+    "纵向列表",
+    "版本演进",
+    "时间线列表",
+    "重点事件",
+    "模型迭代",
+    "纵向演进"
+  ],
+  "note": ".row.fill 内左 card--pri flex:0 0 400px（h3 tag、p、c-metric、h4+ul、c-top）；右 .col.grow 内 s-kicker + .timeline-v（tv-item/tv-year/tv-body）+ .chip--3col（190px 1fr auto），8 项条目；条目右侧 .tag。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P6：国产推理模型走进保险业务",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/focus-card-timeline/slide.html",
+    "preview": "components/focus-card-timeline/preview.html"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "foundation-semantic",
+  "name": "四层地基 + 语义层示例",
+  "when": "分层底座/数据地基建设页（步骤条 + 左四层堆叠条 + 右说明卡与代码示例 + 底部总结卡）",
+  "keywords": [
+    "四层地基",
+    "分层堆叠",
+    "语义层",
+    "数据地基",
+    "分层建设",
+    "语义模型",
+    "代码示例",
+    "数据治理",
+    "地基"
+  ],
+  "note": ".step-bar；左 card--tint 420px 内 .lstack + 4 个 .layer（layer--deep / layer--pri 强调层）+ .vrail 竖向流动轨（18px）；右 2×2 .grid：.mini-grid/.mini-cell、.blist/.blist-row、.code-box（code-head/code-body）；底部两张 card--sm（tag--gold/teal）。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P21：数据与知识地基",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/foundation-semantic/slide.html",
+    "preview": "components/foundation-semantic/preview.html"
+  }
+}

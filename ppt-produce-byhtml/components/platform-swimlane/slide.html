@@ -1,0 +1,106 @@
+<!-- 组件：平台能力条 + 泳道流程（platform-swimlane）
+     适用：应用平台/工具平台的完整案例页（顶部阶段时间轴 + 5 列平台能力条 + 可交互泳道流程图 + 底部持续改进闭环）
+     关键词：平台能力、泳道流程、可交互流程、应用平台、业务流程、案例页、能力条、闭环改进
+     要点：顶部 .timeline 五项 .tl-year.tl-cap（tag--solid 年份 + 小字）；.ribbon-card 100px 5 列 .ribbon-col 能力条；.pane.pane--rel + .pane-label 承载 .ix-svg（viewBox 0 0 1168 296，6 阶段 × 3 泳道，14 节点/14 边，图例 rect 用 .ix-swatch*，图例文字 .ix-s--start）；底部 .row 用 .flow-conn 串联标签；点击联动由外壳 ix 脚本自动绑定（不要改 data-id/data-lane/data-stage/data-from/data-to）。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="应用平台与业务案例编排" data-chapter="01 行业观察">
+  <header class="s-head">
+    <div class="s-kicker">01 行业观察 · 平台能力与在线报价案例</div>
+    <h2 class="s-title">应用平台把模型、知识与工具<span class="hl">编排成可运营的业务应用</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="timeline" style="flex:0 0 auto">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2023</span><span>提示词应用与数据集</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2024.04</span><span>可视化工作流</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2025.02</span><span>插件与 Agent 节点</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2025.07</span><span>原生集成 MCP</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year tl-cap"><span class="tag tag--solid">2026</span><span>Agent 沙箱与 Skill</span></div></div>
+    </div>
+    <div class="ribbon-card" style="flex:0 0 100px">
+      <span class="tag tag--solid">应用平台</span>
+      <div class="card">
+        <div class="grid cols-5">
+          <div class="ribbon-col"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3zM3.5 12L12 16.5 20.5 12M3.5 16.5L12 21l8.5-4.5"/></svg></span><h4>模型管理</h4><p>接入、比较与切换模型</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h3a2 2 0 0 1 2 2v5"/></svg></span><h4>应用编排</h4><p>提示词、变量与工作流</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7"/></svg></span><h4>知识与检索</h4><p>企业知识库与 RAG</p></div>
+          <div class="ribbon-col"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span><h4>工具与扩展</h4><p>工具调用、插件、Agent</p></div>
+          <div class="ribbon-col"><span class="c-icon c-icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-5 3 3 4-6"/></svg></span><h4>发布与运营</h4><p>Web/API、日志与评测</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane pane--rel grow" style="padding-top:20px">
+      <span class="tag tag--gold pane-label">车险询报价机器人案例</span>
+      <div class="ix-flow grow">
+        <svg class="ix-svg dg flow-svg" viewBox="0 0 1168 296" role="img" aria-label="在线报价机器人泳道流程图">
+        <g class="ix-lane" data-lane="cust"><rect class="ix-lane-bg" x="12" y="40" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="48" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="71">车主·业务员</text></g>
+        <g class="ix-lane" data-lane="plat"><rect class="ix-lane-bg" x="12" y="108" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="116" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="139">AI 报价平台</text></g>
+        <g class="ix-lane" data-lane="core"><rect class="ix-lane-bg" x="12" y="176" width="1144" height="62" rx="10"/><rect class="ix-lane-tag" x="22" y="184" width="88" height="46" rx="9"/><text class="ix-lane-txt" x="66" y="207">核心业务系统</text></g>
+        <g class="ix-col" data-stage="s1"><rect x="116" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s2"><rect x="289" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s3"><rect x="462" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s4"><rect x="635" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s5"><rect x="808" y="40" width="173" height="198"/></g>
+        <g class="ix-col" data-stage="s6"><rect x="981" y="40" width="173" height="198"/></g>
+        <g class="ix-stage" data-stage="s1"><circle class="ix-sh-dot" cx="128" cy="18" r="10"/><text class="ix-sh-num" x="128" y="18">1</text><text class="ix-sh-txt" x="146" y="18">询价</text><path class="ix-sh-line" d="M116 34 H289"/></g>
+        <g class="ix-stage" data-stage="s2"><circle class="ix-sh-dot" cx="301" cy="18" r="10"/><text class="ix-sh-num" x="301" y="18">2</text><text class="ix-sh-txt" x="319" y="18">报价</text><path class="ix-sh-line" d="M289 34 H462"/></g>
+        <g class="ix-stage" data-stage="s3"><circle class="ix-sh-dot" cx="474" cy="18" r="10"/><text class="ix-sh-num" x="474" y="18">3</text><text class="ix-sh-txt" x="492" y="18">投保</text><path class="ix-sh-line" d="M462 34 H635"/></g>
+        <g class="ix-stage" data-stage="s4"><circle class="ix-sh-dot" cx="647" cy="18" r="10"/><text class="ix-sh-num" x="647" y="18">4</text><text class="ix-sh-txt" x="665" y="18">核保</text><path class="ix-sh-line" d="M635 34 H808"/></g>
+        <g class="ix-stage" data-stage="s5"><circle class="ix-sh-dot" cx="820" cy="18" r="10"/><text class="ix-sh-num" x="820" y="18">5</text><text class="ix-sh-txt" x="838" y="18">收费</text><path class="ix-sh-line" d="M808 34 H981"/></g>
+        <g class="ix-stage" data-stage="s6"><circle class="ix-sh-dot" cx="993" cy="18" r="10"/><text class="ix-sh-num" x="993" y="18">6</text><text class="ix-sh-txt" x="1011" y="18">签单</text><path class="ix-sh-line" d="M981 34 H1154"/></g>
+        <g class="ix-edge" data-from="a1" data-to="a2"><path class="f-glow" d="M202.5 95 V115"/><path class="f-edge" d="M202.5 95 V115"/><path class="f-flow" d="M202.5 95 V115" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="a2" data-to="b2"><path class="f-glow" d="M270.5 139 H307.5"/><path class="f-edge" d="M270.5 139 H307.5"/><path class="f-flow" d="M270.5 139 H307.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="b2" data-to="b3"><path class="f-glow" d="M375.5 163 V183"/><path class="f-edge" d="M375.5 163 V183"/><path class="f-flow" d="M375.5 163 V183" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="b3" data-to="c1"><path class="f-glow" d="M443.5 207 H452 V71 H480.5"/><path class="f-edge" d="M443.5 207 H452 V71 H480.5"/><path class="f-flow" d="M443.5 207 H452 V71 H480.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="c1" data-to="c2"><path class="f-glow" d="M548.5 95 V115"/><path class="f-edge" d="M548.5 95 V115"/><path class="f-flow" d="M548.5 95 V115" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="c2" data-to="d3"><path class="f-glow" d="M548.5 163 V207 H653.5"/><path class="f-edge" d="M548.5 163 V207 H653.5"/><path class="f-flow" d="M548.5 163 V207 H653.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="d3" data-to="d2"><path class="f-glow" d="M721.5 183 V163"/><path class="f-edge" d="M721.5 183 V163"/><path class="f-flow" d="M721.5 183 V163" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="d2" data-to="e1"><path class="f-glow" d="M721.5 115 V71 H826.5"/><path class="f-edge" d="M721.5 115 V71 H826.5"/><path class="f-flow" d="M721.5 115 V71 H826.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="e1" data-to="e3"><path class="f-glow" d="M894.5 95 V183"/><path class="f-edge" d="M894.5 95 V183"/><path class="f-flow" d="M894.5 95 V183" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="e3" data-to="f3"><path class="f-glow" d="M962.5 207 H999.5"/><path class="f-edge" d="M962.5 207 H999.5"/><path class="f-flow" d="M962.5 207 H999.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="f3" data-to="f1"><path class="f-glow" d="M1067.5 183 V95"/><path class="f-edge" d="M1067.5 183 V95"/><path class="f-flow" d="M1067.5 183 V95" marker-end="url(#arr)"/></g>
+        <g class="ix-node" data-id="a1" data-lane="cust" data-stage="s1" data-kind="auto"><rect class="ix-box" x="134.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="202.5" y="64">企微/微应用</text><text class="ix-s" x="202.5" y="81">文字·语音·图片</text></g>
+        <g class="ix-node" data-id="a2" data-lane="plat" data-stage="s1" data-kind="auto"><rect class="ix-box" x="134.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="202.5" y="132">意图识别</text><text class="ix-s" x="202.5" y="149">新保·续保·转保</text></g>
+        <g class="ix-node" data-id="b2" data-lane="plat" data-stage="s2" data-kind="auto"><rect class="ix-box" x="307.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="375.5" y="132">接口与字段映射</text><text class="ix-s" x="375.5" y="149">调度核心业务服务</text></g>
+        <g class="ix-node" data-id="b3" data-lane="core" data-stage="s2"><rect class="ix-box" x="307.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="375.5" y="200">核心接口报价</text><text class="ix-s" x="375.5" y="217">返回报价结果</text></g>
+        <g class="ix-node" data-id="c1" data-lane="cust" data-stage="s3"><rect class="ix-box" x="480.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="548.5" y="64">确认方案</text><text class="ix-s" x="548.5" y="81">可调整或重新报价</text></g>
+        <g class="ix-node" data-id="c2" data-lane="plat" data-stage="s3" data-kind="auto"><rect class="ix-box" x="480.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="548.5" y="132">提交投保</text><text class="ix-s" x="548.5" y="149">生成投保单</text></g>
+        <g class="ix-node" data-id="d3" data-lane="core" data-stage="s4"><rect class="ix-box" x="653.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="721.5" y="200">核保</text><text class="ix-s" x="721.5" y="217">返回核保结果</text></g>
+        <g class="ix-node" data-id="d2" data-lane="plat" data-stage="s4" data-kind="auto"><rect class="ix-box" x="653.5" y="115" width="136" height="48" rx="10"/><text class="ix-n" x="721.5" y="132">回告核保结果</text><text class="ix-s" x="721.5" y="149">通过后继续</text></g>
+        <g class="ix-node" data-id="e1" data-lane="cust" data-stage="s5"><rect class="ix-box" x="826.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="894.5" y="64">确认缴费</text><text class="ix-s" x="894.5" y="81">线上支付</text></g>
+        <g class="ix-node" data-id="e3" data-lane="core" data-stage="s5"><rect class="ix-box" x="826.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="894.5" y="200">收费</text><text class="ix-s" x="894.5" y="217">确认缴费完成</text></g>
+        <g class="ix-node" data-id="f3" data-lane="core" data-stage="s6"><rect class="ix-box" x="999.5" y="183" width="136" height="48" rx="10"/><text class="ix-n" x="1067.5" y="200">签发保单</text><text class="ix-s" x="1067.5" y="217">生成电子保单</text></g>
+        <g class="ix-node" data-id="f1" data-lane="cust" data-stage="s6" data-kind="store"><rect class="ix-box" x="999.5" y="47" width="136" height="48" rx="10"/><text class="ix-n" x="1067.5" y="64">取得电子保单</text><text class="ix-s" x="1067.5" y="81">送达客户</text></g>
+        <!-- 多轮对话提示：AI 主动追问补齐信息 -->
+        <g class="ix-node" data-id="a3" data-lane="cust" data-stage="s2" data-kind="note"><rect class="ix-box" x="295" y="47" width="150" height="48" rx="10"/><text class="ix-n" x="370" y="64">多轮对话追问</text><text class="ix-s" x="370" y="81">补齐方案·证件·车架号</text></g>
+        <g class="ix-edge" data-from="a3" data-to="a1"><path class="f-glow" d="M295 71 H270.5"/><path class="f-edge" d="M295 71 H270.5"/><path class="f-flow" d="M295 71 H270.5" marker-end="url(#arr)"/></g>
+        <g class="ix-edge" data-from="a1" data-to="a3"><path class="f-glow" d="M270.5 85 H295"/><path class="f-edge" d="M270.5 85 H295"/><path class="f-flow" d="M270.5 85 H295" marker-end="url(#arr)"/></g>
+        <!-- 色块图示 -->
+        <g>
+        <rect class="ix-swatch" x="24" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="44" y="267">人工发起与业务系统</text>
+        <rect class="ix-swatch ix-swatch--auto" x="172" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="192" y="267">平台自动处理</text>
+        <rect class="ix-swatch ix-swatch--store" x="284" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="304" y="267">最终产出</text>
+        <rect class="ix-swatch ix-swatch--note" x="372" y="262" width="14" height="10" rx="3"/>
+        <text class="ix-s ix-s--start" x="392" y="267">AI 交互提示</text>
+        </g>
+        <!-- 核保处的 AI 提示与转人工 -->
+        <g class="ix-node" data-id="d4" data-lane="core" data-stage="s4" data-kind="note"><rect class="ix-box" x="635" y="246" width="173" height="42" rx="10"/><text class="ix-n" x="721.5" y="260">缺材料提示 / 转人工</text><text class="ix-s" x="721.5" y="277">提示补齐；转核保人员</text></g>
+        <g class="ix-edge" data-from="d3" data-to="d4"><path class="f-glow" d="M721.5 231 V246"/><path class="f-edge" d="M721.5 231 V246"/><path class="f-flow" d="M721.5 231 V246" marker-end="url(#arr)"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 38px;align-items:center;justify-content:center;gap:10px">
+      <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+      <span class="sh-title">应用持续改进</span>
+      <span class="tag">发布应用</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">运行日志与反馈</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">评测修订</span>
+      <div class="flow-conn"><svg class="flow-svg" viewBox="0 0 56 22" aria-hidden="true"><path class="f-glow" d="M4 11 H46"/><path class="f-edge" d="M4 11 H46"/><path class="f-flow" d="M4 11 H46" marker-end="url(#arr)"/></svg></div>
+      <span class="tag">更新知识与工作流</span>
+    </div>
+  </div>
+</section>

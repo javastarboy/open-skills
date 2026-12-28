@@ -1,0 +1,109 @@
+<!-- 组件：蛇形演进时间轴（serpentine-timeline）
+     适用：技术/产品/模型的演进脉络（6 个里程碑沿 S 形流线交错排布，每张卡含小图示、机制与能力变化）
+     关键词：蛇形时间轴、演进时间轴、技术演进、里程碑、路线、演进节点、S形时间轴、历程
+     要点：.snake 相对定位容器；.snake-svg viewBox 0 0 1168 476 的 S 形路径 + 6 个 .snake-node；6 张 .snake-card--1..6 绝对定位（460×128/124/140，左右列坐标 80/600 与 18/169/322）；卡片内 .sc-main 文本 + 96×96 小图示（.sk-* 图元类）；底部 .banner + .legend。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="大模型算法的技术演进" data-chapter="01 行业观察">
+  <header class="s-head">
+    <div class="s-kicker">01 行业观察 · 词向量到多模态的关键节点</div>
+    <h2 class="s-title">从辨认词义到读懂图像，大模型逐步具备<span class="hl">多轮对话与多模态理解</span>能力</h2>
+  </header>
+  <div class="s-body">
+    <div class="snake">
+      <svg class="dg flow-svg snake-svg" viewBox="0 0 1168 476" preserveAspectRatio="none" aria-hidden="true">
+        <path class="f-glow" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128"/>
+        <path class="f-edge" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128"/>
+        <path class="f-flow" d="M30 11 H1060 A73.5 73.5 0 0 1 1060 158 H80 A73.5 73.5 0 0 0 80 305 H1128" marker-end="url(#arr)"/>
+        <circle class="snake-node" cx="310" cy="11" r="6"/>
+        <circle class="snake-node" cx="830" cy="11" r="6"/>
+        <circle class="snake-node" cx="830" cy="158" r="6"/>
+        <circle class="snake-node" cx="310" cy="158" r="6"/>
+        <circle class="snake-node" cx="310" cy="305" r="6"/>
+        <circle class="snake-node" cx="830" cy="305" r="6"/>
+      </svg>
+      <div class="card card--accent card--tint snake-card snake-card--1">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2013</span><b>词向量（Embedding）</b></div>
+          <p>把词映射成向量，<b>算两个向量的距离</b>判断关系远近</p>
+          <p><b>算法</b>　欧氏距离、余弦相似度</p>
+          <p><b>能力变化</b>　从匹配字面到比较语义</p>
+          <div class="sc-foot"><b>业务示例</b>　关联「赔付」与「赔款」</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">
+        <path d="M12 92H96M12 92V10" class="sk-axis"/>
+        <path d="M12 92L58 22" class="sk-line"/>
+        <path d="M12 92L92 52" class="sk-line"/>
+        <path d="M12 92L34 76A26 26 0 0 0 30 68Z" class="sk-fill-soft"/>
+        <path d="M34 76A26 26 0 0 0 30 68" class="sk-gold"/>
+        <circle cx="58" cy="22" r="4" class="sk-fill-pri"/>
+        <circle cx="92" cy="52" r="4" class="sk-fill-pri"/>
+        <text x="58" y="14" text-anchor="middle" class="sk-t">赔付</text>
+        <text x="92" y="66" text-anchor="middle" class="sk-t">赔款</text>
+        <text x="44" y="72" class="sk-t sk-t--gold">θ</text>
+        </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--2">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2017</span><b>Transformer</b></div>
+          <p>每个词<b>同时看全句</b>，按相关性分配注意力权重</p>
+          <p><b>机制</b>　自注意力、多头并行</p>
+          <p><b>能力变化</b>　从顺序读到全局关联</p>
+          <div class="sc-foot"><b>业务示例</b>　区分赔付时间与出险时间</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">
+        <path d="M14 22H90M14 52H90M14 82H90" class="sk-axis"/>
+        <path d="M14 22L90 52" class="sk-line-strong"/>
+        <path d="M14 22L90 22M14 22L90 82M14 52L90 22M14 52L90 52M14 52L90 82M14 82L90 22M14 82L90 52M14 82L90 82" class="sk-line-faint"/>
+        <circle cx="14" cy="22" r="5" class="sk-fill-pri"/>
+        <circle cx="14" cy="52" r="5" class="sk-fill-p2"/>
+        <circle cx="14" cy="82" r="5" class="sk-fill-p2"/>
+        <text x="14" y="12" text-anchor="middle" class="sk-t">时间</text>
+        <text x="90" y="12" text-anchor="middle" class="sk-t">出险</text>
+        <text x="52" y="40" text-anchor="middle" class="sk-t sk-t--gold">权重高</text>
+        </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--3">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2018</span><b>BERT</b></div>
+          <p>遮住部分词，<b>前后文同时读</b>再还原被遮的词</p>
+          <p><b>机制</b>　双向编码、CBOW、N-gram、预训练加微调</p>
+          <p><b>能力变化</b>　从读懂词句到读懂整段</p>
+          <div class="sc-foot"><b>业务示例</b>　识别问题涉及统计口径</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <path d="M20 26C40 20 64 20 84 26" class="sk-line2"/>            <path d="M20 66C40 72 64 72 84 66" class="sk-line2"/>            <path d="M40 38h24v18H40z" class="sk-fill-soft2"/>            <rect x="40" y="38" width="24" height="18" rx="3" class="sk-gold-dash"/>            <text x="52" y="51" text-anchor="middle" class="sk-t sk-t--gold">？</text>            <text x="20" y="20" text-anchor="middle" class="sk-t">前文</text>            <text x="84" y="20" text-anchor="middle" class="sk-t">后文</text>            <text x="52" y="88" text-anchor="middle" class="sk-t sk-t--ink3">双向读入</text>          </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--4">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2020</span><b>GPT-3</b></div>
+          <p>参数规模上台阶，<b>给几个示例</b>就能照着做新任务</p>
+          <p><b>机制</b>　上下文学习、示例提示</p>
+          <p><b>能力变化</b>　从专用模型到通用生成</p>
+          <div class="sc-foot"><b>业务示例</b>　按样例整理口径说明</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="10" y="12" width="84" height="20" rx="4" class="sk-fill-ps"/>            <rect x="10" y="38" width="84" height="20" rx="4" class="sk-fill-ps"/>            <rect x="10" y="64" width="84" height="20" rx="4" class="sk-gold-dash"/>            <text x="52" y="26" text-anchor="middle" class="sk-t sk-t--pri">示例 1</text>            <text x="52" y="52" text-anchor="middle" class="sk-t sk-t--pri">示例 2</text>            <text x="52" y="78" text-anchor="middle" class="sk-t sk-t--gold">新任务</text>            <path d="M52 32V38M52 58V64" class="sk-line2"/>          </svg>
+      </div>
+      <div class="card card--accent card--tint snake-card snake-card--5">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2022</span><b>ChatGPT</b></div>
+          <p>对话中<b>记住前文</b>，能接着追问并修正回答</p>
+          <p><b>机制</b>　指令微调、人类反馈强化学习</p>
+          <p><b>能力变化</b>　从单轮生成到多轮对话</p>
+          <div class="sc-foot"><b>业务示例</b>　接续「那上年同期呢？」</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="8" y="12" width="62" height="18" rx="5" class="sk-fill-ps"/>            <rect x="34" y="36" width="62" height="18" rx="5" class="sk-fill-pri"/>            <rect x="8" y="60" width="62" height="18" rx="5" class="sk-fill-ps"/>            <rect x="34" y="84" width="62" height="14" rx="5" class="sk-gold-dash"/>            <text x="39" y="25" text-anchor="middle" class="sk-t sk-t--pri sk-t--sm">本期赔付</text>            <text x="65" y="49" text-anchor="middle" class="sk-t sk-t--white sk-t--sm">含往年案件？</text>            <text x="39" y="73" text-anchor="middle" class="sk-t sk-t--pri sk-t--sm">按口径回答</text>            <text x="65" y="94" text-anchor="middle" class="sk-t sk-t--gold sk-t--sm">追问</text>          </svg>
+      </div>
+      <div class="card card--accent card--gold snake-card snake-card--6">
+        <div class="sc-main">
+          <div class="sc-head"><span class="tag tag--solid">2023—2024</span><b>多模态模型</b></div>
+          <p>把图与文字<b>投到同一空间</b>，按位置对应起来</p>
+          <p><b>机制</b>　视觉编码、分辨率自适应</p>
+          <p><b>能力变化</b>　从读文字到读懂图像与视频</p>
+          <div class="sc-foot"><b>业务示例</b>　报表定位赔付金额；车损照片标出受损部位；视频定位片段</div>
+        </div>
+        <svg width="96" height="96" viewBox="0 0 104 104" aria-hidden="true">            <rect x="10" y="12" width="84" height="58" rx="5" class="sk-box"/>            <path d="M10 34H94M10 52H94M36 12V70M64 12V70" class="sk-axis"/>            <rect x="64" y="34" width="30" height="18" class="sk-fill-gold"/>            <text x="79" y="46" text-anchor="middle" class="sk-t sk-t--gold sk-t--xs">金额</text>            <text x="24" y="27" text-anchor="middle" class="sk-t sk-t--ink3 sk-t--xs">表</text>            <text x="50" y="27" text-anchor="middle" class="sk-t sk-t--ink3 sk-t--xs">格</text>            <text x="52" y="86" text-anchor="middle" class="sk-t">图 → 文字与位置</text>          </svg>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">贯穿示例</span><span>本期赔付金额是否包含往年出险案件？图表识别回答「数据在哪里」，检索增强生成（RAG）查找「适用定义是什么」；口径以机构指标定义为准。</span></div>
+    <div class="legend"><span>按公开资料整理：词向量、Transformer、BERT、GPT-3、ChatGPT、多模态模型的演进节点</span></div>
+  </div>
+</section>

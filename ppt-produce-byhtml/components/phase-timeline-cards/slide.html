@@ -1,0 +1,77 @@
+<!-- 组件：阶段时间轴 + 三卡展开（phase-timeline-cards）
+     适用：多个阶段/里程碑的时间轴 + 3 张重点卡展开（顶部 5 阶段时间轴、中部三卡要点列表、底部结论横幅与来源）
+     关键词：阶段时间轴、时间轴、阶段演进、发展历程、三卡、重点卡片、里程碑、演进阶段、阶段对比
+     要点：顶部 .timeline 五列（tl-item/tl-dot/tl-year + card--tint）；下方 .grid.cols-3.fill 三张 card--accent（tint/teal/gold）各含 h3 图标+tag（.tag-push）、p、ul、c-top；底部 .banner + .legend；阶段数可增减，保持 3 张重点卡与上方阶段呼应。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="技术能力演进的五个阶段" data-chapter="01 行业观察">
+  <header class="s-head">
+    <div class="s-kicker">01 行业观察 · 从规则系统到智能体的五个阶段</div>
+    <h2 class="s-title">从规则判断到模型学习，技术能力逐步扩展到<span class="hl">多步任务处理</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1980 年代</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span>专家系统</h4>
+          <p>把专家经验写成规则</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1990 年代</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>机器学习</h4>
+          <p>从样本中学习归纳规律</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2012 年前后</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span>深度学习</h4>
+          <p>从大量数据中学习特征</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2013—2022 年</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 9.5h.01M12 9.5h.01M16 9.5h.01"/></svg></span>语言模型</h4>
+          <p>理解语境并接续对话</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2023 年至今</div>
+        <div class="card card--tint">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.6" r="1.4"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/></svg></span>智能体</h4>
+          <p>拆解任务、调用工具、验证</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid cols-3 fill">
+      <div class="card card--accent card--tint">
+        <h3><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></svg></span>规则系统<span class="tag tag-push">人工设定条件</span></h3>
+        <p>把专家经验写成条件，命中哪条走哪条；结论可以逐条追溯到具体规则。</p>
+        <ul><li>按规则核对业务信息</li><li>按条件判断分支与额度</li><li>按材料清单校验缺项</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>发现差异，转人工复核</span></div>
+      </div>
+      <div class="card card--accent card--teal">
+        <h3><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>机器学习<span class="tag tag--teal tag-push">从标注样本归纳规律</span></h3>
+        <p>从样本里归纳规律，输出概率或评分；为什么是这个评分，模型不逐条解释。</p>
+        <ul><li>文本分类与垃圾过滤</li><li>历史样本风险筛查</li><li>评分与倾向预测</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>分类并安排复核顺序</span></div>
+      </div>
+      <div class="card card--accent card--gold">
+        <h3><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="9.5" r="1.3"/></svg></span>深度学习<span class="tag tag--gold tag-push">从大量数据中学习特征</span></h3>
+        <p>不需要人工设计特征，适合图像、语音等非结构化材料，训练依赖大量数据与算力。</p>
+        <ul><li>识别照片中的受损部位</li><li>票据与单证影像识别</li><li>录音转写与质检</li></ul>
+        <div class="c-top"><span class="tag">岗位得到</span><span>供业务人员复核</span></div>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">叠加使用</span><span>规则定边界，模型给评分，深度学习处理影像与语音；同一业务环节可以叠加两种以上，<span class="hl">结果仍由人复核</span>。</span></div>
+    <div class="legend"><span>按公开资料整理：专家系统与机器学习、深度学习、语言模型、智能体的演进脉络</span></div>
+  </div>
+</section>

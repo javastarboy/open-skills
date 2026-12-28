@@ -753,6 +753,261 @@ html[data-theme="gold"] .cv-mark::after{background:#1a1038;}
 .ix-svg .ix-lane.hl .ix-lane-txt{fill:#fff;}
 
 /* ==========================================================================
+   6.2 3D 全景架构（.pano）
+   等轴测六层能力栈 + 右侧能力面索引 + 底部算力泳道表；
+   点击层级 / 能力面 / 右侧条目高亮对应两层，Esc、点空白或翻页取消
+   ========================================================================== */
+.pano{flex:1 1 auto;min-width:0;min-height:0;display:flex;}
+.pano-svg *{transition:opacity .2s ease,stroke-width .2s ease;}
+.pano-svg .pano-layer,.pano-svg .pano-plane,.pano-ui .pano-plane{cursor:pointer;}
+.pano-svg .pano-side{stroke:none;}
+.pano-svg .pano-top{stroke:none;}
+.pano-svg .pano-mod{fill:#fff;fill-opacity:.95;}
+.pano-svg .pano-mod-side{stroke:none;}
+.pano-svg .pano-mod-side--l{fill:#fff;fill-opacity:.62;}
+.pano-svg .pano-mod-side--r{fill:#fff;fill-opacity:.38;}
+.pano-svg .pano-badge{stroke:#fff;stroke-width:1.5;}
+.pano-svg .pano-lno{font-size:11.5px;font-weight:800;fill:#fff;}
+.pano-svg .pano-lname{font-size:13.5px;font-weight:800;fill:var(--ink);}
+.pano-svg .pano-lsub{font-size:11.5px;font-weight:500;fill:var(--ink-2);}
+/* 三个能力面的三色体系：A 主色 / B 青绿 / C 琥珀金（与主题变量联动） */
+.pano-svg [data-plane="A"] .pano-top{fill:var(--primary-2);}
+.pano-svg [data-plane="A"] .pano-side--l{fill:var(--primary);}
+.pano-svg [data-plane="A"] .pano-side--r{fill:var(--primary-deep);}
+.pano-svg [data-plane="A"] .pano-badge{fill:var(--primary);}
+.pano-svg [data-plane="B"] .pano-top{fill:var(--deco-teal-2);}
+.pano-svg [data-plane="B"] .pano-side--l{fill:var(--deco-teal);}
+.pano-svg [data-plane="B"] .pano-side--r{fill:var(--deco-teal-deep);}
+.pano-svg [data-plane="B"] .pano-badge{fill:var(--deco-teal-deep);}
+.pano-svg [data-plane="C"] .pano-top{fill:var(--deco-gold-2);}
+.pano-svg [data-plane="C"] .pano-side--l{fill:var(--deco-gold);}
+.pano-svg [data-plane="C"] .pano-side--r{fill:var(--deco-gold-deep);}
+.pano-svg [data-plane="C"] .pano-badge{fill:var(--deco-gold-deep);}
+/* 右侧括线与胶囊 */
+.pano-svg .pano-plane-brk{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;}
+.pano-svg .pano-plane-pill{stroke-width:1.2;}
+.pano-svg .pano-plane-dot{stroke:none;}
+.pano-svg .pano-plane-letter{font-size:11.5px;font-weight:800;fill:#fff;}
+.pano-svg .pano-plane-name{font-size:12px;font-weight:700;fill:var(--ink);}
+.pano-svg [data-plane="A"] .pano-plane-brk{stroke:var(--primary);}
+.pano-svg [data-plane="A"] .pano-plane-pill{fill:var(--primary-soft);stroke:var(--primary);}
+.pano-svg [data-plane="A"] .pano-plane-dot{fill:var(--primary);}
+.pano-svg [data-plane="B"] .pano-plane-brk{stroke:var(--deco-teal);}
+.pano-svg [data-plane="B"] .pano-plane-pill{fill:var(--deco-teal-soft);stroke:var(--deco-teal);}
+.pano-svg [data-plane="B"] .pano-plane-dot{fill:var(--deco-teal-deep);}
+.pano-svg [data-plane="C"] .pano-plane-brk{stroke:var(--deco-gold);}
+.pano-svg [data-plane="C"] .pano-plane-pill{fill:var(--deco-gold-soft);stroke:var(--deco-gold);}
+.pano-svg [data-plane="C"] .pano-plane-dot{fill:var(--deco-gold-deep);}
+/* 选中态：被选中的两层与对应能力面保持原色，其余变淡 */
+.pano-svg.is-hl .pano-layer:not(.hl){opacity:.16;}
+.pano-svg.is-hl .pano-plane:not(.hl){opacity:.3;}
+.pano-svg.is-hl .pano-rail{opacity:.28;}
+.pano-svg .pano-layer:hover .pano-top{stroke:#fff;stroke-width:1.5;}
+.pano-svg .pano-plane:hover .pano-plane-brk{opacity:.9;}
+.pano-svg .pano-plane:hover .pano-plane-pill{stroke-width:1.8;}
+.pano-svg .pano-layer.hl .pano-top{stroke:#fff;stroke-width:2;}
+.pano-svg .pano-layer.hl .pano-badge{stroke-width:2.5;}
+.pano-svg .pano-plane.hl .pano-plane-brk{opacity:1;stroke-width:2.6;}
+.pano-svg .pano-plane.hl .pano-plane-pill{stroke-width:2;}
+/* 右侧能力面条目 */
+.pano-ui .pano-plane{transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;}
+.pano-ui .pano-plane:hover{border-color:var(--line-strong);}
+.pano-ui .pano-plane.hl{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 1px var(--primary) inset;}
+.pano-ui .pano-plane.hl b{color:var(--primary-deep);}
+
+/* ==========================================================================
+   6.3 通用小部件（多组件复用）
+   .step-bar 路径步骤条 / .sub-head 小节标题 / .pane 柔边容器 / .code-box 代码块
+   ========================================================================== */
+/* 路径步骤条：默认已完成浅底，.is-cur 当前实心，.is-todo 未进行描边 */
+.step-bar{flex:0 0 26px;display:flex;align-items:center;gap:6px;}
+.sb-item{
+  flex:none;padding:2px 12px;border-radius:999px;font-size:12px;font-weight:700;line-height:20px;
+  background:var(--primary-soft);color:var(--primary-deep);white-space:nowrap;
+}
+.sb-item.is-cur{background:var(--primary);color:var(--on-accent);}
+.sb-item.is-todo{background:transparent;border:1px solid var(--line-strong);color:var(--ink-3);}
+.sb-arrow{flex:none;font-size:12px;line-height:1;color:var(--ink-3);}
+/* 小节标题：主色粗体 + 横线 + 右侧说明 */
+.sub-head{display:flex;align-items:center;gap:8px;flex:none;min-width:0;}
+.sh-title{display:flex;align-items:center;gap:6px;flex:none;font-size:13.5px;font-weight:800;color:var(--primary);white-space:nowrap;}
+.sh-line{flex:1 1 0;height:1px;background:var(--line-strong);}
+.sh-note{flex:none;font-size:12px;color:var(--ink-3);white-space:nowrap;}
+/* 柔边容器：主色淡底 + 主色细边，纵向 flex */
+.pane{
+  display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;
+  padding:12px 14px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary);
+}
+.pane--teal{background:var(--deco-teal-soft);border-color:var(--deco-teal);}
+.pane--gold{background:var(--deco-gold-soft);border-color:var(--deco-gold);}
+/* 深色代码块：标题栏 + 等宽正文 */
+.code-box{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-radius:14px;background:var(--ink);}
+.code-head{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--primary-deep);}
+.code-dots{display:flex;align-items:center;gap:5px;}
+.code-dots i{width:8px;height:8px;border-radius:50%;background:var(--bad);}
+.code-dots i:nth-child(2){background:var(--deco-gold-2);}
+.code-dots i:nth-child(3){background:var(--ok);}
+.code-name{margin-left:4px;font-size:11.5px;color:#fff;font-family:Menlo,Consolas,monospace;}
+.code-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 14px;font-family:Menlo,Consolas,monospace;font-size:11px;line-height:1.4;color:var(--accent-2);}
+.code-body b{font-weight:700;color:#fff;}
+.code-body span{color:rgba(255,255,255,.55);}
+/* 标题行右侧动作标签：把 .tag 推到标题行最右 */
+.tag-push{margin-left:auto;}
+/* 底部细边提示条：白底细边、横向排布 */
+.strip{flex:none;display:flex;align-items:center;gap:10px;min-width:0;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--ink-2);}
+.strip .note{margin-left:auto;}
+/* 行内卡片：白底细边圆角，横向排布 */
+.row-card{display:flex;align-items:center;gap:10px;min-width:0;min-height:0;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);}
+.row-card p{font-size:12.5px;line-height:1.5;color:var(--ink-2);}
+.row-card .rc-name{flex:0 0 118px;font-size:13.5px;font-weight:800;color:var(--ink);}
+.row-card .rc-fix{flex:1 1 0;font-size:12.5px;line-height:1.5;font-weight:700;color:var(--primary);}
+/* 三列条目 chip：左名称 / 中说明 / 右标签 */
+.chip--3col{display:grid;grid-template-columns:190px 1fr auto;gap:12px;align-items:center;}
+.chip--3col b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chip--3col span{margin-left:0 !important;white-space:normal;font-size:13px;line-height:1.45;}
+.chip--3col .tag{margin-left:0;}
+/* 紧凑卡片：小内边距与紧凑行高，适合一页放多张卡 */
+.card--sm{padding:10px 12px;}
+.card--sm h4{font-size:13.5px;margin-bottom:2px;}
+.card--sm p{font-size:12px;line-height:1.45;}
+.card--sm .note{font-size:11.5px;line-height:1.4;}
+/* 顶部色条：用于结论或决策卡 */
+.card--top-ok{border-top:3px solid var(--ok);}
+.card--top-warn{border-top:3px solid var(--warn);}
+.card--top-bad{border-top:3px solid var(--bad);}
+.card--sm .n-circle{width:22px;height:22px;min-width:22px;font-size:12px;}
+/* 2×2 小格与要点行（说明卡内使用） */
+.mini-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;}
+.mini-cell{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 9px;border-radius:8px;background:var(--primary-soft);font-size:11.5px;line-height:1.35;color:var(--ink-2);}
+.mini-cell b{font-size:12px;color:var(--primary-deep);}
+.mini-cell--teal{background:var(--deco-teal-soft);color:var(--deco-teal-deep);font-weight:700;}
+.blist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.blist-row{display:flex;align-items:center;gap:7px;padding:4px 9px;border-radius:8px;background:var(--card);font-size:11.5px;color:var(--ink-2);}
+.blist-row::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--deco-gold);}
+.blist-row b{flex:none;font-size:11.5px;color:var(--deco-gold-deep);}
+/* 逐层堆叠条：自下而上四层，重点层加描边或深底 */
+.lstack{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;}
+.layer{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:10px;min-width:0;padding:0 14px;border-radius:10px;background:var(--primary-soft);border:1px solid var(--line-strong);}
+.layer > div{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.layer b{font-size:13px;line-height:1.25;color:var(--primary-deep);white-space:nowrap;}
+.layer span{font-size:11px;line-height:1.3;color:var(--ink-2);}
+.layer .n-circle{width:24px;height:24px;min-width:24px;font-size:12px;}
+.layer--pri{background:var(--primary);border-color:transparent;box-shadow:inset 0 0 0 2px var(--deco-gold);}
+.layer--pri b,.layer--pri span{color:#fff;}
+.layer--deep{background:var(--deco-teal-deep);border-color:transparent;}
+.layer--deep b,.layer--deep span{color:#fff;}
+.layer--deep .n-circle{background:#fff;color:var(--deco-teal-deep);}
+/* 无浮动标签的层：仅 .layer--pri 自带金边 */
+.layer--pri .tag{position:absolute;right:12px;}
+.layer{position:relative;}
+/* 竖向流动轨：在 flex 行内保持固定宽度、随容器高度拉伸 */
+.vrail{flex:none;display:flex;align-items:stretch;justify-content:center;width:18px;min-height:0;}
+.vrail .flow-svg{width:18px;height:100%;}
+/* 时间轴：年份 + 小字说明的上下两行样式 */
+.tl-year.tl-cap{height:auto;line-height:1.4;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.tl-year.tl-cap span:last-child{font-size:12.5px;font-weight:600;color:var(--ink-2);}
+/* 居中标题卡：卡片顶部居中悬浮标签 + 5 列图标能力条 */
+.ribbon-card{position:relative;flex:none;padding-top:12px;display:flex;flex-direction:column;}
+.ribbon-card > .tag{position:absolute;left:50%;top:0;transform:translate(-50%,0);z-index:2;padding:2px 18px;font-size:13px;border-radius:8px;}
+.ribbon-card > .card{flex:1 1 auto;min-height:0;padding:14px 6px 4px;}
+.ribbon-card .grid{flex:1 1 0;gap:0;}
+.ribbon-col{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6px;min-width:0;}
+.ribbon-col + .ribbon-col{border-left:1px solid var(--line);}
+.ribbon-col .c-icon{width:28px;height:28px;border-radius:8px;}
+.ribbon-col .c-icon svg{width:15px;height:15px;}
+.ribbon-col h4{justify-content:center;margin:4px 0 1px;font-size:14px;}
+.ribbon-col p{font-size:12.5px;line-height:1.45;}
+/* 柔边容器顶部居中悬浮标签 */
+.pane-label{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:2px 14px;border-radius:8px;z-index:2;}
+.pane--rel{position:relative;}
+/* 泳道图内色块图例 */
+.ix-swatch{fill:#fff;stroke:var(--line-strong);stroke-width:1.3;}
+.ix-swatch--auto{fill:var(--accent-soft);stroke:transparent;}
+.ix-swatch--store{fill:url(#g-pri);stroke:none;}
+.ix-swatch--note{fill:var(--deco-gold-soft);stroke:var(--deco-gold);stroke-width:1.3;stroke-dasharray:5 4;}
+/* 泳道图内左对齐说明文字（图例） */
+.ix-svg .ix-s.ix-s--start{text-anchor:start;}
+/* 关系图节点图标、关系标签与规则胶囊 */
+.dg-ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--primary);}
+.dg-ico path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.dg-ico--w{color:#fff;}
+.dg-label{font-size:11.5px;font-weight:600;fill:var(--ink);}
+.dg-label--gold{fill:var(--deco-gold-deep);font-weight:700;}
+.dg-pill rect{fill:var(--deco-gold);stroke:none;}
+.dg-pill text{font-size:11.5px;font-weight:800;fill:#fff;}
+.rule-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:10px;background:var(--deco-gold-soft);border:1px solid var(--deco-gold);}
+.rule-bar .rb-title{flex:none;font-size:13.5px;font-weight:800;color:var(--deco-gold);white-space:nowrap;}
+.rule-item{display:flex;align-items:center;gap:8px;min-width:0;}
+.rule-item b{flex:none;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;}
+.rule-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--deco-gold-deep),var(--deco-gold-2));}
+.dg-tag-bg{fill:var(--primary-soft);stroke:none;}
+/* 白底细边外框：可交互关系图/泳道图容器 */
+.dg-frame{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line-strong);box-shadow:var(--shadow-sm);}
+/* 蛇形时间轴：2 列 × 3 行交错卡片 + S 形流线 + 卡片内小图示 */
+.snake{position:relative;flex:1 1 auto;min-height:0;}
+.snake-svg{position:absolute;inset:0;width:100%;height:100%;}
+.snake-card{position:absolute;width:460px;height:128px;padding:10px 14px 10px 16px;display:flex;flex-direction:row;gap:10px;align-items:stretch;overflow:hidden;}
+.snake-card .sc-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.snake-card .sc-head{display:flex;align-items:center;gap:6px;flex:none;}
+.snake-card .sc-head b{font-size:14px;color:var(--ink);}
+.snake-card p{font-size:11.5px;line-height:1.35;color:var(--ink-2);margin:0;}
+.snake-card p b{color:var(--primary-deep);}
+.snake-card .sc-foot{margin-top:auto;font-size:11.5px;line-height:1.35;color:var(--ink-3);}
+.snake-card .sc-foot b{color:var(--ink-2);}
+.snake-card svg{flex:none;align-self:center;width:96px;height:96px;}
+.snake-card--1{left:80px;top:18px;height:128px;}
+.snake-card--2{left:600px;top:18px;height:128px;}
+.snake-card--3{left:600px;top:169px;height:124px;}
+.snake-card--4{left:80px;top:169px;height:124px;}
+.snake-card--5{left:80px;top:322px;height:140px;}
+.snake-card--6{left:600px;top:322px;height:140px;}
+.snake-node{fill:var(--card);stroke:var(--primary);stroke-width:2.5;}
+/* 卡片内小图示的图元样式 */
+.sk-axis{fill:none;stroke:var(--line-strong);stroke-width:1;}
+.sk-box{fill:none;stroke:var(--line-strong);stroke-width:1.2;}
+.sk-line{fill:none;stroke:var(--primary);stroke-width:1.8;stroke-linecap:round;}
+.sk-line2{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linecap:round;}
+.sk-line-strong{fill:none;stroke:var(--primary);stroke-width:3;stroke-opacity:.85;stroke-linecap:round;}
+.sk-line-faint{fill:none;stroke:var(--primary);stroke-width:1.2;stroke-opacity:.5;stroke-linecap:round;}
+.sk-gold{fill:none;stroke:var(--deco-gold);stroke-width:1.4;}
+.sk-gold-dash{fill:none;stroke:var(--deco-gold);stroke-width:1.4;stroke-dasharray:3 2;}
+.sk-fill-soft{fill:var(--primary);fill-opacity:.12;stroke:none;}
+.sk-fill-soft2{fill:var(--primary);fill-opacity:.16;stroke:none;}
+.sk-fill-pri{fill:var(--primary);}
+.sk-fill-ps{fill:var(--primary-soft);}
+.sk-fill-p2{fill:var(--primary-2);}
+.sk-fill-gold{fill:var(--deco-gold);fill-opacity:.28;stroke:var(--deco-gold);stroke-width:1.4;}
+.sk-t{font-size:9px;font-weight:700;fill:var(--ink-2);}
+.sk-t--gold{fill:var(--deco-gold-deep);}
+.sk-t--pri{fill:var(--primary-deep);}
+.sk-t--ink3{fill:var(--ink-3);}
+.sk-t--white{fill:#fff;}
+.sk-t--sm{font-size:8.5px;}
+.sk-t--xs{font-size:8px;}
+/* 交错节点足迹时间轴：13 个节点沿波浪主线上下交错卡片 + 底部枢纽框 */
+.il-wrap{position:relative;flex:1 1 auto;min-height:0;}
+.il-svg{position:absolute;inset:0;width:100%;height:100%;}
+.il-ring{fill:var(--primary-soft);}
+.il-dot{fill:url(#g-pri);}
+.il-num{font-size:11.5px;font-weight:800;fill:#fff;}
+.il-card{position:absolute;width:148px;height:100px;padding:7px 12px 7px 14px;}
+.il-card h4{font-size:13.5px;margin:4px 0 3px;}
+.il-card p{font-size:11.5px;line-height:1.4;}
+.il-1{left:10px;top:172px;}
+.il-2{left:93.3px;top:324px;}
+.il-3{left:176.7px;top:124px;}
+.il-4{left:260px;top:288px;}
+.il-5{left:343.3px;top:96px;}
+.il-6{left:426.7px;top:270px;}
+.il-7{left:510px;top:86px;}
+.il-8{left:593.3px;top:270px;}
+.il-9{left:676.7px;top:96px;}
+.il-10{left:760px;top:288px;}
+.il-11{left:843.3px;top:124px;}
+.il-12{left:926.7px;top:324px;}
+.il-13{left:1010px;top:172px;}
+
+/* ==========================================================================
    7. 目录弹层 / 播放模式 / 打印
    ========================================================================== */
 .toc-mask{
@@ -1059,12 +1314,50 @@ body:not(.is-play) .play-hud{display:none;}
     });
   }
 
+  /* ---------- 3D 全景架构：点击层级 / 能力面，高亮对应两层 ---------- */
+  var panoSlides=[];
+  function panoClear(slide){
+    var had=slide.__panoCur!=null;
+    slide.__panoCur=null;
+    var svg=slide.querySelector('.pano-svg');
+    if(svg) svg.classList.remove('is-hl');
+    [].slice.call(slide.querySelectorAll('.pano-layer.hl,.pano-plane.hl')).forEach(function(el){ el.classList.remove('hl'); });
+    return had;
+  }
+  function panoClearAll(){
+    var any=false;
+    panoSlides.forEach(function(s){ if(panoClear(s)) any=true; });
+    return any;
+  }
+  function panoBind(slide){
+    slide.addEventListener('click',function(e){
+      var el=e.target&&e.target.closest?e.target.closest('.pano-layer,.pano-plane'):null;
+      if(!el) return;
+      var plane=el.getAttribute('data-plane')||'';
+      if(!plane) return;
+      e.stopPropagation();
+      if(slide.__panoCur===plane){ panoClear(slide); return; }
+      panoClear(slide);
+      var svg=slide.querySelector('.pano-svg');
+      if(svg){
+        [].slice.call(svg.querySelectorAll('.pano-layer,.pano-plane')).forEach(function(x){
+          if(x.getAttribute('data-plane')===plane) x.classList.add('hl');
+        });
+        svg.classList.add('is-hl');
+      }
+      [].slice.call(slide.querySelectorAll('.pano-plane')).forEach(function(x){
+        if((!svg||!svg.contains(x))&&x.getAttribute('data-plane')===plane) x.classList.add('hl');
+      });
+      slide.__panoCur=plane;
+    });
+  }
+
   /* 点击泳道图以外的任何区域（含图示外框以外）：取消高亮。编辑态与播放态都生效，不拦截翻页与顶栏按钮 */
   document.addEventListener('click',function(e){
     if(!e.target||!e.target.closest) return;
-    if(e.target.closest('.ix-svg')) return;
     if(e.target.closest('[data-act],[data-theme-set],.toc-mask,.play-hud,button,a')) return;
-    ixClearAll();
+    if(!e.target.closest('.ix-svg')) ixClearAll();
+    panoClearAll();
   },false);
 
   /* ---------- 缩放布局：编辑态适配舞台，播放态铺满视口 ---------- */
@@ -1167,6 +1460,7 @@ body:not(.is-play) .play-hud{display:none;}
     slides.forEach(function(s,k){ s.classList.toggle('is-active',k===idx); });
     thumbs.forEach(function(t,k){ t.classList.toggle('is-active',k===idx); });
     ixClearAll();   /* 翻页时清掉上一页的高亮态 */
+    panoClearAll();
     var cur=String(idx+1), tot=String(total);
     document.getElementById('curPage').textContent=cur;
     document.getElementById('totalPage').textContent=tot;
@@ -1245,7 +1539,8 @@ body:not(.is-play) .play-hud{display:none;}
     if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
     var k=e.key;
     if(k==='Escape'){
-      if(ixClearAll()) return;
+      var panoCleared=panoClearAll();
+      if(ixClearAll()||panoCleared) return;
       if(tocOpen()){ closeToc(); return; }
       if(document.body.classList.contains('is-play')){ exitPlay(); }
       return;
@@ -1262,7 +1557,7 @@ body:not(.is-play) .play-hud{display:none;}
   /* 播放模式：点击左 16% 上一页，其余下一页 */
   stage.addEventListener('click',function(e){
     if(!document.body.classList.contains('is-play')) return;
-    if(e.target.closest&&e.target.closest('.play-hud, .toc-mask, .ix-svg, button, a')) return;
+    if(e.target.closest&&e.target.closest('.play-hud, .toc-mask, .ix-svg, .pano-svg, .pano-plane, button, a')) return;
     pokeHud();
     if(e.clientX<window.innerWidth*.16) go(idx-1); else go(idx+1);
   },false);
@@ -1296,6 +1591,8 @@ body:not(.is-play) .play-hud{display:none;}
   buildWatermarks();
   ixSvgs=[].slice.call(slidesEl.querySelectorAll('.ix-svg'));
   ixSvgs.forEach(ixBind);
+  panoSlides=[].slice.call(slidesEl.querySelectorAll('.slide')).filter(function(s){ return !!s.querySelector('.pano-svg'); });
+  panoSlides.forEach(panoBind);
   buildToc();
   setTheme(document.documentElement.getAttribute('data-theme')||'blue');
   layout();
@@ -1311,7 +1608,7 @@ body:not(.is-play) .play-hud{display:none;}
   /* 供自动化自检/截图使用 */
   window.__deck={ show:show, go:go, next:function(){ go(idx+1); }, prev:function(){ go(idx-1); },
     play:enterPlay, exitPlay:exitPlay, theme:setTheme, openToc:openToc, closeToc:closeToc,
-    check:checkOverflow, clearIx:ixClearAll, state:function(){ return {idx:idx,total:total,play:document.body.classList.contains('is-play')}; } };
+    check:checkOverflow, clearIx:ixClearAll, clearPano:panoClearAll, state:function(){ return {idx:idx,total:total,play:document.body.classList.contains('is-play')}; } };
 })();
 </script>
 </body>

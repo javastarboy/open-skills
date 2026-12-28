@@ -1,0 +1,112 @@
+<!-- 组件：诱因对策 + 核对步骤（cause-fix-verify）
+     适用：原因→对策对照 + 补充说明卡 + 底部步骤核对与结论（风险、幻觉、问题归因类页面）
+     关键词：诱因对策、原因分析、对照列表、核对步骤、风险防控、问题归因、对策、检查清单
+     要点：左上 .pane 内 .sub-head + 5 条 .row-card（n-circle + .rc-name + p + .sb-arrow + .rc-fix）；右侧 .col 392px 两张 card--tint；底部 .pane--gold 三步 .row-card + 结果卡；最下 .banner 结论；每条行卡文案两行内即可不溢出。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="大模型为什么会产生幻觉" data-chapter="02 使用风险">
+  <header class="s-head">
+    <div class="s-kicker">02 使用风险 · 幻觉的五类诱因与核对办法</div>
+    <h2 class="s-title">模型按概率生成文字，<span class="hl">缺少依据时</span>也可能给出肯定答复</h2>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="pane" style="flex:1 1 0">
+        <div class="sub-head">
+          <span class="c-icon c-icon--solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
+          <span class="sh-title">五类常见诱因</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">为什么会答错　→　如何降低风险</span>
+        </div>
+        <div class="col grow">
+          <div class="row-card">
+            <span class="n-circle">1</span>
+            <span class="rc-name">概率生成</span>
+            <p>沿用常见表述，<br>可能编出并不存在的依据</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">逐项核对原文，<br>缺少依据时说明不确定</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">2</span>
+            <span class="rc-name">上下文缺失或失真</span>
+            <p>材料过期、相互矛盾，<br>或遗漏关键限制条件</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">核对最新版本的材料，<br>补齐适用条件与例外</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">3</span>
+            <span class="rc-name">检索偏差</span>
+            <p>找到内容相似的材料，<br>却可能不适用于当前问题</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">限定范围筛选，结合关键词<br>检索与重排序</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">4</span>
+            <span class="rc-name">提问有歧义</span>
+            <p>问题有多种解读，<br>模型可能自行假定其中一种</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">先追问缺失的事实，<br>再确认问题</span>
+          </div>
+          <div class="row-card">
+            <span class="n-circle">5</span>
+            <span class="rc-name">垂域语义缺失</span>
+            <p>专业语料不足时，<br>可能混淆相近的专业概念</p>
+            <span class="sb-arrow">→</span>
+            <span class="rc-fix">建设领域语义库，<br>用专业样本微调</span>
+          </div>
+        </div>
+      </div>
+      <div class="col" style="flex:0 0 392px">
+        <div class="card card--tint grow">
+          <h4><span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4zM8 9h8M8 13h5"/></svg></span>两类表现<span class="tag tag--gold tag-push">幻 觉</span></h4>
+          <p><b>忠实性幻觉</b>　未遵循所给材料，答非所问</p>
+          <p><b>事实性幻觉</b>　与客观事实不符，编造出处</p>
+          <p class="note">按这两个维度评测幻觉</p>
+        </div>
+        <div class="card card--tint grow">
+          <h4><span class="c-icon c-icon--teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></span>成因贯穿三个阶段</h4>
+          <div class="row">
+            <span class="tag">数据准备</span>
+            <p>训练语料有错、过期或覆盖不足</p>
+          </div>
+          <div class="row">
+            <span class="tag">模型训练</span>
+            <p>按概率预测语言，不做事实验证</p>
+          </div>
+          <div class="row">
+            <span class="tag">推理生成</span>
+            <p>长链条累积偏差，压缩后更易失真</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pane pane--gold" style="flex:0 0 138px">
+      <div class="sub-head">
+        <span class="c-icon c-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M20 12v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h9"/></svg></span>
+        <span class="sh-title">答复前三步核对</span>
+        <span class="sh-line"></span>
+        <span class="sh-note">依据决定后续动作</span>
+      </div>
+      <div class="row grow">
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">1</span>
+          <span><b>查原文</b><br><span class="note">找到所引的原始出处</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">2</span>
+          <span><b>核版本</b><br><span class="note">确认材料现行有效</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span class="n-circle n-circle--gold">3</span>
+          <span><b>确认适用条件</b><br><span class="note">对照本次问题的情形</span></span>
+        </div>
+        <span class="sb-arrow">→</span>
+        <div class="row-card">
+          <span><span class="tag tag--ok">依据充分且适用</span> 引用原文答复，并标明出处<br><span class="tag tag--warn">依据缺失或冲突</span> 暂停答复，转人工复核</span>
+        </div>
+      </div>
+    </div>
+    <div class="banner"><span class="b-tag">结论</span><span>幻觉难以彻底消除，只能持续降低；答复前先核对，<b>依据不足就转人工</b>。</span></div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{
+  "slug": "platform-swimlane",
+  "name": "平台能力条 + 泳道流程",
+  "when": "应用平台/工具平台的完整案例页（顶部阶段时间轴 + 5 列平台能力条 + 可交互泳道流程图 + 底部持续改进闭环）",
+  "keywords": [
+    "平台能力",
+    "泳道流程",
+    "可交互流程",
+    "应用平台",
+    "业务流程",
+    "案例页",
+    "能力条",
+    "闭环改进"
+  ],
+  "note": "顶部 .timeline 五项 .tl-year.tl-cap（tag--solid 年份 + 小字）；.ribbon-card 100px 5 列 .ribbon-col 能力条；.pane.pane--rel + .pane-label 承载 .ix-svg（viewBox 0 0 1168 296，6 阶段 × 3 泳道，14 节点/14 边，图例 rect 用 .ix-swatch*，图例文字 .ix-s--start）；底部 .row 用 .flow-conn 串联标签；点击联动由外壳 ix 脚本自动绑定（不要改 data-id/data-lane/data-stage/data-from/data-to）。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P7：大模型应用平台与车险询报价",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/platform-swimlane/slide.html",
+    "preview": "components/platform-swimlane/preview.html"
+  }
+}

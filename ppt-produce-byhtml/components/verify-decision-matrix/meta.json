@@ -1,0 +1,24 @@
+{
+  "slug": "verify-decision-matrix",
+  "name": "验证卡 + 对照表 + 三种决策",
+  "when": "试点/推广前的验证与决策页（步骤条 + 顶部承接卡与四项验证卡 + 中部对照表与两张说明卡 + 底部三种决策卡）",
+  "keywords": [
+    "验证决策",
+    "对照表",
+    "推广决策",
+    "四项验证",
+    "三种决策",
+    "试点评估",
+    "验证表",
+    "决策矩阵",
+    "对照"
+  ],
+  "note": ".step-bar；顶部 row 108px（card--tint.card--sm 204px + .grid.cols-4 四张 card--sm）；中部 .row.fill 左 card--tint（flex:2）+ .tbl 4 行表，右 .col 两张卡（card--sm / card--gold）；底部 3 张 card--sm + .card--top-ok/warn/bad；步骤条与验证卡文案精简，保持 574 不溢出。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P22：试点推广前的验证与决策",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/verify-decision-matrix/slide.html",
+    "preview": "components/verify-decision-matrix/preview.html"
+  }
+}

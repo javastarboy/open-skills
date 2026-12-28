@@ -1,0 +1,24 @@
+{
+  "slug": "phase-timeline-cards",
+  "name": "阶段时间轴 + 三卡展开",
+  "when": "多个阶段/里程碑的时间轴 + 3 张重点卡展开（顶部 5 阶段时间轴、中部三卡要点列表、底部结论横幅与来源）",
+  "keywords": [
+    "阶段时间轴",
+    "时间轴",
+    "阶段演进",
+    "发展历程",
+    "三卡",
+    "重点卡片",
+    "里程碑",
+    "演进阶段",
+    "阶段对比"
+  ],
+  "note": "顶部 .timeline 五列（tl-item/tl-dot/tl-year + card--tint）；下方 .grid.cols-3.fill 三张 card--accent（tint/teal/gold）各含 h3 图标+tag（.tag-push）、p、ul、c-top；底部 .banner + .legend；阶段数可增减，保持 3 张重点卡与上方阶段呼应。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P4：人工智能发展的关键阶段与判断方式",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/phase-timeline-cards/slide.html",
+    "preview": "components/phase-timeline-cards/preview.html"
+  }
+}

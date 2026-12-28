@@ -1,0 +1,24 @@
+{
+  "slug": "role-responsibility-matrix",
+  "name": "角色分工 + 责任矩阵",
+  "when": "多角色分工与能力/任务责任矩阵（步骤条 + 角色卡 + 主责/配合/不参与矩阵表 + 底部说明条）",
+  "keywords": [
+    "角色分工",
+    "责任矩阵",
+    "责任分工",
+    "主责配合",
+    "团队分工",
+    "RACI",
+    "职责矩阵",
+    "多方协作",
+    "责任表"
+  ],
+  "note": ".step-bar 五步（sb-item is-cur/is-todo + sb-arrow）；.row 三张角色卡（card--tint/teal/gold + n-circle + note）；.tbl-wrap.fill 5 列 × 5 行责任矩阵（tag--solid 主责 / tag 配合 / note 不参与）；底部 .strip 放说明与图例；角色卡行高 132px，不要压缩。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P19：谁来做：三方分工与五项能力",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/role-responsibility-matrix/slide.html",
+    "preview": "components/role-responsibility-matrix/preview.html"
+  }
+}

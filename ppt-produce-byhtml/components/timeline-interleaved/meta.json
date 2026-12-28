@@ -1,0 +1,23 @@
+{
+  "slug": "timeline-interleaved",
+  "name": "交错节点足迹时间轴",
+  "when": "较长周期（3–5 年）的多节点实践足迹/大事记总览（13 个节点沿波浪主线上下交错卡片 + 底部枢纽框 + 流线）",
+  "keywords": [
+    "足迹时间轴",
+    "交错时间轴",
+    "大事记",
+    "实践足迹",
+    "历程总览",
+    "多节点时间轴",
+    "波浪时间轴",
+    "里程碑总览"
+  ],
+  "note": ".il-wrap 相对定位；.il-svg viewBox 0 0 1168 548（主波浪线 + 13 节点 .il-ring/.il-dot/.il-num + 底部枢纽到 13 卡的向上流线 + 3 个 f-packet）；13 张 .il-card.il-1..13（148×100，left/top 固定坐标）；底部枢纽 dg-node--pri（464,470,240×60）；卡片文字两行内。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P25：中科软实践足迹总览",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/timeline-interleaved/slide.html",
+    "preview": "components/timeline-interleaved/preview.html"
+  }
+}

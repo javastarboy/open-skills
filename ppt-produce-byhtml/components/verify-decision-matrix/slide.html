@@ -1,0 +1,96 @@
+<!-- 组件：验证卡 + 对照表 + 三种决策（verify-decision-matrix）
+     适用：试点/推广前的验证与决策页（步骤条 + 顶部承接卡与四项验证卡 + 中部对照表与两张说明卡 + 底部三种决策卡）
+     关键词：验证决策、对照表、推广决策、四项验证、三种决策、试点评估、验证表、决策矩阵、对照
+     要点：.step-bar；顶部 row 108px（card--tint.card--sm 204px + .grid.cols-4 四张 card--sm）；中部 .row.fill 左 card--tint（flex:2）+ .tbl 4 行表，右 .col 两张卡（card--sm / card--gold）；底部 3 张 card--sm + .card--top-ok/warn/bad；步骤条与验证卡文案精简，保持 574 不溢出。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="试点推广前的验证与决策" data-chapter="02 落地路径">
+  <header class="s-head">
+    <div class="s-kicker">02 落地路径 · 推广前的四项验证与三种决策</div>
+    <h2 class="s-title">质量达标、风险可控、成本合理，<span class="hl">复测通过再推广</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row" style="flex:0 0 108px">
+      <div class="card card--tint card--sm" style="flex:0 0 204px">
+        <h4><span class="n-circle n-circle--teal">承</span>地基就位，小范围试点</h4>
+        <p>验证对象是场景资产在真实任务上的成效</p>
+      </div>
+      <div class="grid cols-4 grow">
+        <div class="card card--sm">
+          <h4><span class="n-circle">1</span>基线与样本</h4>
+          <p>验什么：常规、例外与高风险任务</p>
+          <p class="note">怎么验：先记基线，再定试点样本</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">2</span>业务成效</h4>
+          <p>验什么：效率、质量、人工投入</p>
+          <p class="note">怎么验：同任务与基线逐环节对比</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">3</span>风险与成本</h4>
+          <p>验什么：权限、数据流向、异常接管</p>
+          <p class="note">怎么验：核验调用链、计费与转人工</p>
+        </div>
+        <div class="card card--sm">
+          <h4><span class="n-circle">4</span>独立复测</h4>
+          <p>验什么：改善能否在独立样本重现</p>
+          <p class="note">怎么验：另一团队、另一批样本复测</p>
+        </div>
+      </div>
+    </div>
+    <div class="row fill">
+      <div class="card card--tint" style="flex:2 1 0">
+        <div class="sub-head">
+          <span class="sh-title">统一口径对照</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">任务难度、观察周期与验收标准保持可比</span>
+        </div>
+        <div class="tbl-wrap fill">
+          <table class="tbl">
+            <thead><tr><th style="width:18%">指标</th><th>原流程基线</th><th>试点</th><th>独立复测</th></tr></thead>
+            <tbody>
+              <tr><td>处理时长</td><td>记录从受理到完成的用时</td><td>计入等待、复核与返工</td><td>验证时长改善能否保持</td></tr>
+              <tr><td>差错与返工</td><td>记录差错率和返工率</td><td>按同一标准核对错误与遗漏</td><td>确认关键差错未超限</td></tr>
+              <tr><td>人工复核</td><td>记录复核比例与耗时</td><td>统计复核、转人工及耗时</td><td>确认工作量在承载范围内</td></tr>
+              <tr><td>单件成本</td><td>核算原流程每件合格成本</td><td>计入调用、集成、运维和人工</td><td>验证扩量后成本仍可接受</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col" style="flex:1 1 0">
+        <div class="card card--sm grow">
+          <h4>谁来验：四方各管一段</h4>
+          <p><span class="tag">业务方</span>　定基线、看成效、判断是否值得推广</p>
+          <p><span class="tag">转化团队</span>　冻结口径与案例版本，复测前不再变更</p>
+          <p><span class="tag">研发团队</span>　建样本、跑试点、记录数据与异常</p>
+          <p><span class="tag">复核方</span>　由未参与本场景的团队换样本复测</p>
+        </div>
+        <div class="card card--gold card--sm grow">
+          <h4>何时算过：四项同时达标</h4>
+          <p>① 成效可量化　② 风险有兜底　③ 成本可承受　④ 复测能重现</p>
+          <p class="note">任一项不达标不推广；推广与整改中的问题样本回流，进入 ⑤</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 100px">
+      <div class="card card--sm card--top-ok" style="flex:1 1 0">
+        <h4><span class="tag tag--ok">达标且可复用</span>分批推广<span class="tag tag-push">去向 → ⑤ 如何迭代</span></h4>
+        <p>推广后持续监测，保留回退和人工接管；经验回流数据集</p>
+      </div>
+      <div class="card card--sm card--top-warn" style="flex:1 1 0">
+        <h4><span class="tag tag--warn">证据不足或有差距</span>整改复测<span class="tag tag-push">去向 → 回到复测</span></h4>
+        <p>补齐证据、修正方案后，按同一口径重新验证</p>
+      </div>
+      <div class="card card--sm card--top-bad" style="flex:1 1 0">
+        <h4><span class="tag tag--bad">重大风险未解</span>暂停或退出<span class="tag tag-push">去向 → 风险解除后再议</span></h4>
+        <p>先解除风险，再决定是否继续；运行期的停用与退出条件见 ⑤</p>
+      </div>
+    </div>
+  </div>
+</section>

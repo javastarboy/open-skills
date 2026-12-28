@@ -1,0 +1,121 @@
+<!-- 组件：四层地基 + 语义层示例（foundation-semantic）
+     适用：分层底座/数据地基建设页（步骤条 + 左四层堆叠条 + 右说明卡与代码示例 + 底部总结卡）
+     关键词：四层地基、分层堆叠、语义层、数据地基、分层建设、语义模型、代码示例、数据治理、地基
+     要点：.step-bar；左 card--tint 420px 内 .lstack + 4 个 .layer（layer--deep / layer--pri 强调层）+ .vrail 竖向流动轨（18px）；右 2×2 .grid：.mini-grid/.mini-cell、.blist/.blist-row、.code-box（code-head/code-body）；底部两张 card--sm（tag--gold/teal）。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="数据与知识地基" data-chapter="02 落地路径">
+  <header class="s-head">
+    <div class="s-kicker">02 落地路径 · 四层地基与统一语义层建设</div>
+    <h2 class="s-title">四层地基逐层夯实，<span class="hl">语义层</span>是重中之重</h2>
+  </header>
+  <div class="s-body">
+    <div class="step-bar">
+      <span class="sb-item">① 找场景</span><span class="sb-arrow">→</span>
+      <span class="sb-item">② 谁来做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-cur">③ 怎么做</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">④ 怎么检验</span><span class="sb-arrow">→</span>
+      <span class="sb-item is-todo">⑤ 如何迭代</span>
+    </div>
+    <div class="row fill">
+      <div class="card card--tint" style="flex:0 0 420px">
+        <div class="sub-head">
+          <span class="sh-title">四层地基，逐层向上夯实</span>
+          <span class="sh-line"></span>
+          <span class="sh-note">越往上越难建，也越值钱</span>
+        </div>
+        <div class="row grow">
+          <div class="lstack">
+            <div class="layer layer--deep">
+              <span class="n-circle">4</span>
+              <div><b>知识</b><span>按规矩办事：把经验与规则组装成知识单元</span></div>
+            </div>
+            <div class="layer layer--pri">
+              <span class="n-circle n-circle--gold">3</span>
+              <div><b>语义底座</b><span>定义业务对象与关系，统一口径</span></div>
+            </div>
+            <div class="layer">
+              <span class="n-circle">2</span>
+              <div><b>高质量数据集</b><span>清洗、结构化、打标分级，加工成资产</span></div>
+            </div>
+            <div class="layer">
+              <span class="n-circle">1</span>
+              <div><b>原料数据</b><span>盘清各系统数据资产：明细、限额与单证</span></div>
+            </div>
+          </div>
+          <div class="vrail">
+            <svg class="flow-svg" viewBox="0 0 18 120" preserveAspectRatio="none" aria-hidden="true">
+              <path class="f-glow" d="M9 114 V 8"/>
+              <path class="f-edge" d="M9 114 V 8"/>
+              <path class="f-flow" d="M9 114 V 8" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="col grow">
+        <div class="grid cols-2 grow">
+          <div class="card card--sm">
+            <div class="sub-head"><span class="sh-title">什么是知识</span><span class="sh-line"></span></div>
+            <p>知识＝把业务经验与规则固化成模型<b>可理解、可校验、可调用</b>的判断依据</p>
+            <div class="mini-grid">
+              <div class="mini-cell"><b>事实数据型</b><span>客观、可核对的事实与记录</span></div>
+              <div class="mini-cell"><b>规则制度型</b><span>成文化、可校验的约束</span></div>
+              <div class="mini-cell"><b>案例先例型</b><span>已决事项，可类比参照</span></div>
+              <div class="mini-cell"><b>专家经验型</b><span>资深判断逻辑，需显式化</span></div>
+            </div>
+          </div>
+          <div class="card card--tint card--sm">
+            <div class="sub-head"><span class="sh-title">为什么需要语义层</span><span class="sh-line"></span></div>
+            <p>语义层＝数据与业务语言之间的稳定映射</p>
+            <div class="blist">
+              <div class="blist-row"><b>口径漂移</b><span>同一指标，不同系统各说各话</span></div>
+              <div class="blist-row"><b>AI 幻觉</b><span>口径冲突，导致回答不可靠</span></div>
+              <div class="blist-row"><b>重复对接</b><span>人工对口径成本高，工具间 N×N 对接</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid cols-2 grow">
+          <div class="card card--sm">
+            <div class="sub-head"><span class="sh-title">统一语义层：开放规范（孵化中）</span><span class="sh-line"></span></div>
+            <p class="note">厂商中立的语义模型规范（YAML / JSON，Apache 2.0）：一处定义、处处一致</p>
+            <div class="mini-grid">
+              <div class="mini-cell mini-cell--teal">指标 Metrics</div>
+              <div class="mini-cell mini-cell--teal">维度 Dimensions</div>
+              <div class="mini-cell mini-cell--teal">关系 Relationships</div>
+              <div class="mini-cell mini-cell--teal">ai_context：同义词与说明</div>
+            </div>
+            <p class="note"><b>多方言表达式</b>　可对接现有工具与 BI，不必推倒重来</p>
+          </div>
+          <div class="code-box">
+            <div class="code-head"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-name">semantics.yaml</span></div>
+            <div class="code-body">
+              <p>name: 财险语义模型</p>
+              <p>datasets:</p>
+              <p>　- name: 保单</p>
+              <p>　　fields:</p>
+              <p>　　　- name: 险种</p>
+              <p>　　　　ai_context: { synonyms: ["产品类型", "险别"] }</p>
+              <p>metrics:</p>
+              <p>　- name: 保费收入</p>
+              <p>　　expression: SUM(保单.保费)</p>
+              <p>　　ai_context: { synonyms: ["保费", "保费规模"] }</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="flex:0 0 124px">
+      <div class="card card--tint card--sm" style="flex:1.2 1 0">
+        <h4>第一、二层：原料数据与高质量数据集<span class="tag tag--gold tag-push">地基一、二层</span></h4>
+        <p><span class="tag">① 原料数据</span>　盘清各系统数据资产：明细、限额与单证，源头与口径明确</p>
+        <p><span class="tag">② 高质量数据集</span>　清洗、结构化、打标分级，形成客户实体库、赔案数据集等可复用样本</p>
+        <p class="note">合规底线：来源、授权、脱敏、版本全程可追溯</p>
+      </div>
+      <div class="card card--teal card--sm" style="flex:1 1 0">
+        <h4>落地实践：垂直领域语义建设<span class="tag tag--teal tag-push">进行中</span></h4>
+        <p>① 领域知识与词汇语义化，对齐险种、责任、条款</p>
+        <p>② 微调领域向量化模型，辅助语义层检索与匹配</p>
+        <p>③ 为大模型提供依据锚定，答复带出处；问答与报告共用口径</p>
+      </div>
+    </div>
+  </div>
+</section>

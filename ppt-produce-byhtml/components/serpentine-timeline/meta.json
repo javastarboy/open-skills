@@ -1,0 +1,23 @@
+{
+  "slug": "serpentine-timeline",
+  "name": "蛇形演进时间轴",
+  "when": "技术/产品/模型的演进脉络（6 个里程碑沿 S 形流线交错排布，每张卡含小图示、机制与能力变化）",
+  "keywords": [
+    "蛇形时间轴",
+    "演进时间轴",
+    "技术演进",
+    "里程碑",
+    "路线",
+    "演进节点",
+    "S形时间轴",
+    "历程"
+  ],
+  "note": ".snake 相对定位容器；.snake-svg viewBox 0 0 1168 476 的 S 形路径 + 6 个 .snake-node；6 张 .snake-card--1..6 绝对定位（460×128/124/140，左右列坐标 80/600 与 18/169/322）；卡片内 .sc-main 文本 + 96×96 小图示（.sk-* 图元类）；底部 .banner + .legend。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P5：大模型算法的技术演进",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/serpentine-timeline/slide.html",
+    "preview": "components/serpentine-timeline/preview.html"
+  }
+}

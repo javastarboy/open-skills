@@ -1,0 +1,24 @@
+{
+  "slug": "ontology-relation-flow",
+  "name": "本体关系图 + 规则校验",
+  "when": "对象/实体与关系建模页（顶部 4 类要素卡 + 中部可交互关系网络 + 底部规则校验条 + 成果链）",
+  "keywords": [
+    "本体建模",
+    "关系图",
+    "对象关系",
+    "实体关系",
+    "业务建模",
+    "规则校验",
+    "关系网络",
+    "知识图谱",
+    "可交互关系图"
+  ],
+  "note": ".grid.cols-4 四张 card--tint.card--sm；.dg-frame + .ix-svg（viewBox 0 0 1168 262，11 个 dg-node + 14 条 ix-edge；节点图标 .dg-ico/.dg-ico--w，关系标签 .dg-label/.dg-label--gold，规则胶囊 .dg-pill，标签底框 .dg-tag-bg）；.rule-bar 金底规则条（.rule-no）；底部 card--sm 成果链用 .flow-conn；点击联动由外壳 ix 脚本绑定。",
+  "theme": "blue",
+  "source": "改造自专题汇报 P9：业务本体建模示例：车险从保单到追偿",
+  "created": "2026-12-28",
+  "files": {
+    "slide": "components/ontology-relation-flow/slide.html",
+    "preview": "components/ontology-relation-flow/preview.html"
+  }
+}

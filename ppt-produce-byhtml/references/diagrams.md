@@ -302,3 +302,86 @@
 5. 图示里的文字要用真实业务词，不要写“节点1/节点2”。
 6. 每张图必须有明确的阅读方向（上→下、左→右或中心→外围），并在标题/副标题里点明。
 7. 连线必须三层齐全（`f-glow` + `f-edge` + `f-flow`）；折线拐角用直角（`H` / `V`）并在拐点留出 12px 以上的直线段，箭头才不会歪。
+
+## 10. 3D 全景架构（`.pano`，组件 `arch-3d-panorama`）
+
+等轴测分层能力栈 + 右侧能力面索引 + 底部算力泳道表，适合“一页讲清多层级平台总体架构与底层算力落位”。完整成品见 `components/arch-3d-panorama/slide.html`，先整段复制再改文案。
+
+页面结构（标准内容页，不写 `.s-sub`）：
+
+```html
+<div class="s-body">
+  <div class="row fill">
+    <div class="pano">
+      <svg class="pano-svg dg flow-svg" viewBox="0 0 780 383">…</svg>
+    </div>
+    <div class="col pano-ui" style="flex:0 0 372px">
+      <div class="panel fill">
+        <div class="panel-head">三个能力面<span class="ph-note">点击条目 / 层级高亮对应两层</span></div>
+        <div class="panel-body center">
+          <div class="chips">
+            <div class="chip pano-plane" data-plane="A"><span class="c-icon">…</span><b>智能与开发面</b><span>应用层 · 训练平台</span></div>
+            …
+          </div>
+          <div class="legend"><span><i></i>纵向流线：自下而上逐层支撑</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">…</table></div>
+</div>
+```
+
+画布坐标（`viewBox="0 0 780 383"`，与左栏 780×383 1:1）：
+
+| 元素 | 坐标 |
+|---|---|
+| 等轴测板 | 中心 `x=404`；六层中心 `y=46 / 102 / 158 / 214 / 270 / 326`（步距 56）；半宽 228、半高 38、厚 12；菱形内坐标 `x=404+(u-v)*114`、`y=cy+(u+v)*19` |
+| 模块块 | 放在板面 `cy+9` 一行；宽 28、高 11、抬升 4；数量即该层模块数，间距按可用半宽自动收紧（上限 58） |
+| 左侧层标签 | 徽标 `cx=22 r=12`；层名 `x=42 y=cy-8`（13.5px），副说明 `x=42 y=cy+10`（11.5px）；文字右边界不超过 x≈140 |
+| 纵向流动轨 | `x=156`，`M156 344 V 26`，三层线 `f-glow + f-edge + f-flow` + `marker-end="url(#arr)"`，配 1 个 `.f-packet` 光点 |
+| 能力面括线 | `M638 y1 H648 V y2 H638`；胶囊 `x=654 y=mid-15 w=118 h=30 rx=15`，圆点 `cx=670 r=10`，名称 `x=686`（12px） |
+| 分组 | 每层 `<g class="pano-layer" data-plane="A/B/C" data-layer="01..06">` 自底向上绘制；能力面 `<g class="pano-plane" data-plane="…">` 放最后 |
+
+配色与联动：
+
+- 三面三色：`data-plane="A"` 用主色系（`--primary-2` / `--primary` / `--primary-deep`），`B` 用青绿系（`--deco-teal-*`），`C` 用琥珀金系（`--deco-gold-*`）；顶面最亮、左侧面居中、右侧面最深，白色模块块浮在顶面上。两套主题自动切换，不写死色值。
+- 修改层级或模块数：按上表重算 `CYS`、层标签 y 与模块间距；层名建议 ≤ 6 个汉字、副说明 ≤ 8 个字符，保证文字不越过 x=140。
+- 点击层级 / 能力面 / 右侧 `.pano-ui .pano-plane` 条目：对应两层 + 括线胶囊 + 条目加 `.hl`，其余变淡；再点同一目标、点空白、Esc 或翻页取消（外壳 6.2 脚本按 `data-plane` 自动绑定，层级与条目必须带 `data-plane`）。
+- 底部算力泳道表用标准 `.tbl`（正文 13.5px、表头 13px），≤ 5 列 × 4 行，每格一条短句不折行；不要再用 9–10px 小字。
+- 一份 PPT 最多 1 张；右栏三个 `.chip.pano-plane` 与图中三个能力面一一对应。
+
+## 11. 交互与组合版式组件（外壳 6.3 通用小部件）
+
+以下 10 个历史组件来自专题汇报的定制页，依赖外壳 6.3 的通用小部件；先在 `components/<slug>/slide.html` 找到对应模板整段复用，再改文案与数据。
+
+| 组件 slug | 适用版式 | 关键结构 |
+|---|---|---|
+| `phase-timeline-cards` | 阶段时间轴 + 三卡展开 | `.timeline` 5 列 + `.grid.cols-3.fill` 三张 `card--accent` + `.banner` + `.legend` |
+| `serpentine-timeline` | 蛇形演进时间轴 | `.snake` 内 `.snake-svg`（S 形流线，viewBox 1168×476）+ 6 张 `.snake-card--1..6`；卡片内 96×96 小图示用 `.sk-*` 图元类 |
+| `focus-card-timeline` | 重点卡 + 纵向演进列表 | 左 `card--pri` 400px + 右 `.timeline-v` + `.chip--3col`（190px 1fr auto） |
+| `platform-swimlane` | 平台能力条 + 泳道流程 | `.timeline`（`.tl-year.tl-cap`）+ `.ribbon-card` 5 列 `.ribbon-col` + `.pane.pane--rel` 内 `.ix-svg` + 底部 `.flow-conn` 闭环 |
+| `ontology-relation-flow` | 本体关系图 + 规则校验 | 4 张 `card--tint.card--sm` + `.dg-frame` 内 `.ix-svg` 关系网络 + `.rule-bar`（`.rule-no`）+ 底部成果链 |
+| `cause-fix-verify` | 诱因对策 + 核对步骤 | `.pane` 内 `.sub-head` + 5 条 `.row-card`（`.rc-name` / `.rc-fix`）；右栏两张 `card--tint`；底部 `.pane--gold` 三步核对 + `.banner` |
+| `role-responsibility-matrix` | 角色分工 + 责任矩阵 | `.step-bar` + 三张角色卡 + `.tbl` 责任矩阵（`tag--solid` 主责 / `tag` 配合 / `.note` 不参与）+ `.strip` |
+| `foundation-semantic` | 四层地基 + 语义层示例 | `.step-bar` + `.lstack`（`.layer` / `.layer--pri` / `.layer--deep`）+ `.vrail` + `.mini-grid` / `.mini-cell` / `.blist` / `.code-box` |
+| `verify-decision-matrix` | 验证卡 + 对照表 + 三种决策 | `.step-bar` + 四张 `card--sm` + `.tbl` 对照表 + 底部 `card--top-ok/warn/bad` 决策卡 |
+| `timeline-interleaved` | 交错节点足迹时间轴 | `.il-wrap` 内 `.il-svg`（viewBox 1168×548，13 节点 `.il-ring/.il-dot/.il-num` + 流线）+ 13 张 `.il-card.il-1..13`（148×100 绝对定位）+ 底部枢纽框 |
+
+外壳 6.3 通用小部件速查（页面里直接用这些 class，不要写内联样式）：
+
+- `.step-bar` / `.sb-item`（`.is-cur` 当前实心，`.is-todo` 未进行描边）/ `.sb-arrow`：五步路径条，P19/P21/P22 一类页面共用，高度 26px。
+- `.sub-head` / `.sh-title` / `.sh-line` / `.sh-note`：卡片或面板内的小节标题行（主色粗体 + 横线 + 右侧说明）。
+- `.pane`（主色淡底 + 主色细边，可加 `.pane--teal` / `.pane--gold`）/ `.pane-label`：柔边信息容器与顶部居中悬浮标签。
+- `.card--sm`：紧凑卡片（小内边距、13.5px 标题、12px 正文），适合一页多卡；`.card--top-ok` / `.card--top-warn` / `.card--top-bad` 顶部色条用于决策卡。
+- `.mini-grid` / `.mini-cell`（`--teal`）与 `.blist` / `.blist-row`：2×2 小格与要点行。
+- `.layer`（`--pri` 金边深底，`--deep` 青绿底）/ `.lstack`：自下而上的堆叠层条。
+- `.row-card` / `.rc-name` / `.rc-fix`：行内白底细边卡片（原因→对策对照行）。
+- `.code-box` / `.code-head` / `.code-dots` / `.code-name` / `.code-body`：深色等宽代码块。
+- `.strip`：底部白底细边提示条；`.tag-push`：把标题行里的 `.tag` 推到最右侧。
+- `.ribbon-card` / `.ribbon-col`：顶部居中标签 + 5 列图标能力条。
+- `.dg-frame`：白底细边外框，承载 `.ix-svg` 可交互关系图/泳道图（**不要用 `.frame`，与外壳舞台类冲突**）。
+- `.tl-year.tl-cap`：时间轴年份 + 小字说明上下两行。
+- `.dg-ico`（白图标加 `.dg-ico--w`）/ `.dg-label`（金色加 `--gold`）/ `.dg-pill` / `.dg-tag-bg`：关系图节点图标、关系标签、规则胶囊与标签底框。
+- `.ix-swatch`（`--auto` / `--store` / `--note`）与 `.ix-s--start`：可交互泳道图内的色块图例与左对齐说明文字。
+- `.snake*`、`.sk-*`、`.il-*`、`.vrail`：蛇形时间轴、卡片小图示、交错时间轴、竖向流动轨专用类，坐标见对应组件模板。

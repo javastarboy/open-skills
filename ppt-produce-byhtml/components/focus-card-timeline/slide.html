@@ -1,0 +1,82 @@
+<!-- 组件：重点卡 + 纵向演进列表（focus-card-timeline）
+     适用：左侧一张深色重点卡（日期、指标、要点、意义）+ 右侧纵向时间线列表（版本 + 说明 + 标签）
+     关键词：重点卡、纵向时间线、纵向列表、版本演进、时间线列表、重点事件、模型迭代、纵向演进
+     要点：.row.fill 内左 card--pri flex:0 0 400px（h3 tag、p、c-metric、h4+ul、c-top）；右 .col.grow 内 s-kicker + .timeline-v（tv-item/tv-year/tv-body）+ .chip--3col（190px 1fr auto），8 项条目；条目右侧 .tag。
+     用法：整段复制到 slides 片段，只替换文案与数据；结构、坐标、类名保持不变。 -->
+<section class="slide" data-title="重点模型发布与能力迭代" data-chapter="01 行业观察">
+  <header class="s-head">
+    <div class="s-kicker">01 行业观察 · 推理模型的开源进展与迭代节奏</div>
+    <h2 class="s-title">算法创新带动模型能力在春节后<span class="hl">集体提速</span></h2>
+  </header>
+  <div class="s-body">
+    <div class="row fill">
+      <div class="card card--pri" style="flex:0 0 400px">
+        <h3><span class="tag tag--gold">2025 年 1 月</span>推理模型开源发布</h3>
+        <p>开源发布后一周内登顶多国应用商店，随后在约 140 个国家和地区登顶，带动同类模型进入密集迭代期。</p>
+        <div class="c-metric"><b>21<span class="u">天</span></b><span>上线 21 天日活突破千万</span></div>
+        <h4>架构创新</h4>
+        <ul>
+          <li>纯强化学习：不依赖人工标注的推理轨迹，模型自行涌现验证能力</li>
+          <li>冷启动加多阶段强化学习：先用少量样本，再做大规模强化学习</li>
+          <li>开放权重并蒸馏出多个小模型，降低部署门槛</li>
+        </ul>
+        <h4>对业务的意义</h4>
+        <p>混合推理让同一模型兼顾快速答复与深入分析，机构可按任务难度选择思考深度，不必为每类任务各建一套模型。</p>
+        <div class="c-top"><span class="tag">官方表述</span><span class="note">推理与代码能力接近第一梯队闭源模型</span></div>
+      </div>
+      <div class="col grow">
+        <div class="s-kicker">关键版本与带来的应用</div>
+        <div class="timeline-v">
+          <div class="tv-item">
+            <div class="tv-year">2025.04</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 A1</b><span>混合推理：快慢思考同模型</span><span class="tag">按任务切换思考深度</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2025.07</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 系列</b><span>原生融合推理、编码、智能体</span><span class="tag">智能体进业务系统</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2025.08</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 增强版</b><span>混合推理架构，响应更快</span><span class="tag">编程与搜索智能体</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.04</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 旗舰版</b><span>思考与非思考统一到同一版本</span><span class="tag">智能体框架直连</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.06</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 新版</b><span>发布当天适配多家国产算力</span><span class="tag">国产算力直接部署</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.08</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 B 轻量版</b><span>稀疏与线性注意力混合架构</span><span class="tag">低成本长上下文</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.11</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 D 超大版</b><span>万亿参数，支持百万上下文</span><span class="tag">复杂专业工作场景</span></div>
+            </div>
+          </div>
+          <div class="tv-item">
+            <div class="tv-year">2026.12</div>
+            <div class="tv-body">
+              <div class="chip chip--3col"><b>模型 C 轻量版</b><span>国产算力联合训练</span><span class="tag tag--gold">信创环境可部署</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
